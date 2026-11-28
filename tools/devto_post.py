@@ -12,6 +12,7 @@ TAGS = {
     'translate-videos-ukrainian-subtitles-api': ['video', 'ai', 'python', 'tutorial'],
     'extract-frames-from-video-api': ['video', 'python', 'ai', 'tutorial'],
     'google-news-scrapers-compared': ['news', 'python', 'webscraping', 'ai'],
+    'transcribe-audio-podcasts-api': ['ai', 'python', 'podcast', 'tutorial'],
 }
 # dev.to-specific titles (differ from the blog on purpose)
 TITLES = {
