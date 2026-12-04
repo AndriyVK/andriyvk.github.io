@@ -78,14 +78,14 @@ read: a site that blocks robots or a paywall costs nothing beyond the headline a
 ## Price compared with the six most used Google News Actors
 
 Prices for one article with the direct link, the page details and the text, as the Actors' Store pages showed them on
-16 November 2026, per 1,000 articles. Apify plans: Free, and Bronze as the entry paid plan.
+16 November 2026 (automation-lab: 4 December 2026), per 1,000 articles. Apify plans: Free, and Bronze as the entry paid plan.
 
 | Actor | Users a month | Free plan | Bronze | Per-run fee | Several queries and editions per run |
 |---|---|---|---|---|---|
 | **ai_admin/google-news-scraper** | new | $3.50 | $3 ($2.50 from Gold) | minimal | **yes** |
 | data_xplorer/google-news-scraper-fast | 533 | $4 | $4 | - | one keyword, one edition |
 | lhotanova/google-news-scraper | 413 | $2 + $1 link + $1 page = $4 | $4 | $5 per 1,000 runs | one query, one edition |
-| automation-lab/google-news-scraper | 201 | $2.30, no article text option | $2 | $5 per 1,000 runs | several queries, one edition |
+| automation-lab/google-news-scraper | 201 | $2.50, no article text option | $2.50 | $5 per 1,000 runs | several queries, one edition |
 | easyapi/google-news-scraper | 104 | $5 | $5 | $90 per 1,000 runs | - |
 | memo23/google-news-scraper | 42 | $2.50 + $0.50 link + $0.50 text = $3.50 | $3.31 | $5 per 1,000 runs | - |
 
