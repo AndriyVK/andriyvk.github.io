@@ -76,9 +76,9 @@ when it is almost one flat dark colour.
 | Tool | Frames | Black frames | Run time | Price of this video by price list (paid plan) |
 |---|---|---|---|---|
 | [ai_admin/video-frame-extractor](https://apify.com/ai_admin/video-frame-extractor) | 7 | 0 | 10.8 s | $0.015 |
-| [automation-lab/video-thumbnail-frame-extractor](https://apify.com/automation-lab/video-thumbnail-frame-extractor) | 7 | 3 | 17.2 s | $0.015 |
-| [seemuapps/video-frame-extractor](https://apify.com/seemuapps/video-frame-extractor) | 7 | 3 | 13.1 s* | $0.29 |
-| [frameprobe/video-scene-splitter](https://apify.com/frameprobe/video-scene-splitter) | 5 | 0 | 8.3 s | $0.03 |
+| automation-lab/video-thumbnail-frame-extractor | 7 | 3 | 17.2 s | $0.015 |
+| seemuapps/video-frame-extractor | 7 | 3 | 13.1 s* | $0.29 |
+| frameprobe/video-scene-splitter | 5 | 0 | 8.3 s | $0.03 |
 
 *\* seemuapps did not read the first link, so it ran on the same trailer from media.w3.org; its time is measured on
 that source. Prices are computed from each tool's price list on 16 December 2026, Bronze plan.*

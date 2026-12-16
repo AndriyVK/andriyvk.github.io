@@ -74,9 +74,9 @@ frames = [f["url"] for item in client.dataset(run["defaultDatasetId"]).iterate_i
 | Інструмент | Кадрів | Чорних кадрів | Час роботи | Ціна цього відео за прайсом (платний план) |
 |---|---|---|---|---|
 | [ai_admin/video-frame-extractor](https://apify.com/ai_admin/video-frame-extractor) | 7 | 0 | 10,8 с | $0,015 |
-| [automation-lab/video-thumbnail-frame-extractor](https://apify.com/automation-lab/video-thumbnail-frame-extractor) | 7 | 3 | 17,2 с | $0,015 |
-| [seemuapps/video-frame-extractor](https://apify.com/seemuapps/video-frame-extractor) | 7 | 3 | 13,1 с* | $0,29 |
-| [frameprobe/video-scene-splitter](https://apify.com/frameprobe/video-scene-splitter) | 5 | 0 | 8,3 с | $0,03 |
+| automation-lab/video-thumbnail-frame-extractor | 7 | 3 | 17,2 с | $0,015 |
+| seemuapps/video-frame-extractor | 7 | 3 | 13,1 с* | $0,29 |
+| frameprobe/video-scene-splitter | 5 | 0 | 8,3 с | $0,03 |
 
 *\* seemuapps не прочитав перше посилання, тож працював з тим самим трейлером з media.w3.org; його час виміряно на
 цьому джерелі. Ціни пораховано за прайсом кожного інструмента на 16 грудня 2026 року, план Bronze.*
