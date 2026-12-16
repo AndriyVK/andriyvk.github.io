@@ -13,6 +13,7 @@ TAGS = {
     'extract-frames-from-video-api': ['video', 'python', 'ai', 'tutorial'],
     'google-news-scrapers-compared': ['news', 'python', 'webscraping', 'ai'],
     'transcribe-audio-podcasts-api': ['ai', 'python', 'podcast', 'tutorial'],
+    'video-frames-thumbnails-ai-n8n-compared': ['video', 'ai', 'n8n', 'python'],
 }
 # dev.to-specific titles (differ from the blog on purpose)
 TITLES = {
