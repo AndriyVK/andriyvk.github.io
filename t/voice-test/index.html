@@ -72,7 +72,7 @@ async function probe() {
   for (const [name, url, opt] of PROBES) {
     const a = performance.now();
     let res;
-    try { const r = await fetch(url, opt); await r.arrayBuffer(); res = 'так (' + r.status + ')'; }
+    try { const r = await fetch(url, { ...opt, cache: 'no-store' }); await r.arrayBuffer(); res = 'так (' + r.status + ')'; }
     catch (e) { res = 'НІ: ' + (e && e.message || e); }
     const line = name + ': ' + res + ', ' + Math.round(performance.now() - a) + ' мс';
     R.net.push(line); log(line);
@@ -127,8 +127,10 @@ async function run() {
       const part = await getBytes('v/part' + k + '.bin', (n) => {
         stage('Завантажую голос: ' + ((got + n) / 1e6).toFixed(0) + ' з 114 МБ', (got + n) / MODEL_BYTES * 60);
       });
+      if (got + part.length > MODEL_BYTES) throw new Error('голос: частина ' + k + ' завелика');
       model.set(part, got); got += part.length;
     }
+    if (got !== MODEL_BYTES) throw new Error('голос завантажився не повністю: ' + got + ' з ' + MODEL_BYTES + ' байт');
     const dl = (t0() - a) / 1000;
     R.download_s = +dl.toFixed(1); R.download_MBps = +(MODEL_BYTES / 1e6 / dl).toFixed(1);
     log('голос 114 МБ: ' + dl.toFixed(1) + ' с (' + R.download_MBps + ' МБ/с)');
