@@ -55,12 +55,36 @@ function save() {
     'голос: ' + (R.download_s || '-') + ' с, ' + (R.download_MBps || '-') + ' МБ/с'];
   for (const [ep, e] of Object.entries(R.engines || {})) lines.push(ep + ': ' + (e.rtf ? 'rtf ' + e.rtf + ', запуск ' + e.start_s + ' с' : 'помилка ' + (e.error || '').slice(0, 120)));
   if (R.error) lines.push('помилка: ' + R.error);
+  for (const l of R.net || []) lines.push(l);
   lines.push('ядер: ' + (R.cores || '?') + ', ' + R.ua);
   $('saved').textContent = lines.join('\n');
 }
 
+
+const PROBES = [
+  ['Hugging Face: опис голосу', 'https://huggingface.co/rhasspy/piper-voices/resolve/main/uk/uk_UA/mykyta/high/uk_UA-mykyta-high.onnx.json', {}],
+  ['Hugging Face: голос (перші байти)', 'https://huggingface.co/rhasspy/piper-voices/resolve/main/uk/uk_UA/mykyta/high/uk_UA-mykyta-high.onnx', { headers: { Range: 'bytes=0-999' } }],
+  ['jsDelivr: рушій мови', 'https://cdn.jsdelivr.net/npm/@diffusionstudio/piper-wasm@1.0.0/build/piper_phonemize.wasm', { headers: { Range: 'bytes=0-999' } }],
+  ['jsDelivr: рушій голосу', 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort-wasm-simd-threaded.jsep.mjs', {}],
+];
+async function probe() {
+  R.net = [];
+  for (const [name, url, opt] of PROBES) {
+    const a = performance.now();
+    let res;
+    try { const r = await fetch(url, opt); await r.arrayBuffer(); res = 'так (' + r.status + ')'; }
+    catch (e) { res = 'НІ: ' + (e && e.message || e); }
+    const line = name + ': ' + res + ', ' + Math.round(performance.now() - a) + ' мс';
+    R.net.push(line); log(line);
+  }
+}
+
+async function fetchOr(url) {
+  try { return await fetch(url); } catch (e) { throw new Error(url.replace(/^https:\/\/([^/]+).*\/([^/?]+)$/, '$1 … $2') + ': ' + (e && e.message || e)); }
+}
 async function getBytes(url, onChunk) {
-  const r = await fetch(url);
+  let r;
+  try { r = await fetch(url); } catch (e) { throw new Error(url.replace(/^https:\/\/([^/]+).*\/([^/?]+)$/, '$1 … $2') + ': ' + (e && e.message || e)); }
   if (!r.ok) throw new Error(url.split('/').pop() + ' HTTP ' + r.status);
   const rd = r.body.getReader(); const chunks = []; let n = 0;
   for (;;) { const { done, value } = await rd.read(); if (done) break; chunks.push(value); n += value.length; onChunk && onChunk(value.length); }
@@ -92,9 +116,11 @@ function wav(pcm, rate) {
 async function run() {
   $('go').disabled = true;
   try {
+    stage('Перевіряю зв\'язок із серверами…', 2);
+    await probe();
     // 1. the voice and the engine
     let a = t0();
-    const cfg = await (await fetch('https://huggingface.co/rhasspy/piper-voices/resolve/main/uk/uk_UA/mykyta/high/uk_UA-mykyta-high.onnx.json')).json();
+    const cfg = await (await fetchOr('https://huggingface.co/rhasspy/piper-voices/resolve/main/uk/uk_UA/mykyta/high/uk_UA-mykyta-high.onnx.json')).json();
     let got = 0;
     const model = await getBytes('https://huggingface.co/rhasspy/piper-voices/resolve/main/uk/uk_UA/mykyta/high/uk_UA-mykyta-high.onnx', (n) => {
       got += n; stage('Завантажую голос: ' + (got / 1e6).toFixed(0) + ' з 114 МБ', got / MODEL_BYTES * 60);
