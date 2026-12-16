@@ -8,8 +8,7 @@ pair: kadry-z-video-praktyka-porivniannia
 Most jobs that need frames from a video come down to three: a thumbnail grid for a catalogue, a short set of
 frames for an AI vision model, and the same step inside a no-code flow. This post shows each one with real output,
 then runs four frame extractors from the Apify Store on the same video and compares what came back. All runs are
-from 16 December 2026. This is not a full market review - the Store has more frame extractors, and you can test any
-of them on your own videos.
+from 16 December 2026.
 
 > Disclosure: I built one of the tools, [Video Frame Extractor](https://apify.com/ai_admin/video-frame-extractor).
 > The others are listed with their names and prices as the Store showed them on the same day.
