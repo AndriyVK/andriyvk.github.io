@@ -3,104 +3,106 @@
 <title>Тест голосу в браузері</title>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--ink:light-dark(#111,#eee);--mut:light-dark(#555,#aaa);--acc:#ff4f00;--line:light-dark(#c9ccd1,#2c2f33);--card:light-dark(#f6f6f7,#1c1e21)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,system-ui,sans-serif;margin:0}
-.band{padding-block:28px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:760px;margin:0 auto}
-h1{font-size:32px;line-height:1.1;margin:0 0 8px}
+.band{padding:24px max(5vw,16px);max-width:760px;margin:0 auto}
+h1{font-size:30px;line-height:1.1;margin:0 0 8px}
 p{margin:0 0 12px;color:var(--mut)}
-button{font-family:inherit;font-weight:600;font-size:18px;line-height:1;min-height:52px;padding:0 24px;border:0;border-radius:12px;background:var(--acc);color:#fff;width:100%;margin:8px 0}
+button{font-family:inherit;font-weight:600;font-size:18px;min-height:52px;padding:0 20px;border:0;border-radius:12px;background:var(--acc);color:#fff;width:100%;margin:8px 0}
 button:disabled{opacity:.45}
 button.sec{background:var(--ink);color:var(--bg)}
 .meter{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin:10px 0}
-.meter i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
-#big{font-weight:700;font-size:40px;line-height:1.1;margin:16px 0 4px}
-#verdict{font-weight:600;margin-bottom:12px;color:var(--ink)}
-ol{padding-left:20px;margin:8px 0}li{margin:4px 0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:16px}
-pre{overflow-x:auto;font-size:13px;white-space:pre-wrap;word-break:break-word;margin:0}
-</style>
+.meter i{display:block;height:100%;width:0;background:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:14px;white-space:pre-wrap;word-break:break-word}
+#res{font-size:15px}
+#log{font:13px/1.45 ui-monospace,Menlo,monospace}
+</style></head><body>
 <div class="band">
-  <h1>Голос Микита у браузері</h1>
-  <p>Перевірка: чи може телефон сам озвучувати переклад без сервера. Краще через Wi-Fi: завантажиться близько 160 МБ (голос і рушій). Займе 1-3 хвилини. Екран не вимикайте. Наприкінці зробіть знімок екрана.</p>
+  <h1>Голос у браузері, тест 3</h1>
+  <p>Два голоси по черзі: Микита, як у перекладачі, і важчий голос, як Олекса. Краще через Wi-Fi (близько 210 МБ). Якщо сторінка сама перезавантажиться, натисніть кнопку ще раз: вона продовжить і запише, на чому зупинилась. Наприкінці зробіть знімок блоку «Результат».</p>
   <button id="go">Почати тест</button>
   <div class="meter"><i id="bar"></i></div>
   <div id="stage">Натисніть «Почати тест».</div>
-  <div id="big"></div>
-  <div id="verdict"></div>
   <button id="play" class="sec" hidden>Прослухати, як звучить</button>
-  <div id="saved" class="card" style="white-space:pre-wrap;font-size:15px"></div>
-  <div class="card"><pre id="log"></pre></div>
+  <div id="res" class="card"></div>
+  <div id="log" class="card"></div>
+  <button id="reset" class="sec">Почати все заново</button>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort.wasm.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@diffusionstudio/piper-wasm@1.0.0/build/piper_phonemize.js"></script>
 <script>
 {
 const $ = (id) => document.getElementById(id);
-const MODEL_BYTES = 114204024;
+const PW = 'https://cdn.jsdelivr.net/npm/@diffusionstudio/piper-wasm@1.0.0/build/';
+const VOICES = [
+  { key: 'medium', name: 'Микита, як у перекладачі (77 МБ)', cfg: 'v/medium.json', parts: ['v/m0.bin', 'v/m1.bin', 'v/m2.bin', 'v/m3.bin'], bytes: 76735663, sid: 1 },
+  { key: 'high', name: 'Високий голос, як Олекса (114 МБ)', cfg: 'v/voice.json', parts: ['v/part0.bin', 'v/part1.bin', 'v/part2.bin', 'v/part3.bin', 'v/part4.bin', 'v/part5.bin'], bytes: 114204024 },
+];
 const TEXTS = [
   'Привіт! Сьогодні ми подивимося, як працює цей пристрій і навіщо він потрібен.',
   "Батарея на шість банок дає достатньо енергії для польоту протягом п'ятнадцяти хвилин.",
   'Якщо двигун перегрівається, варто зменшити навантаження або поставити інший пропелер.',
 ];
-const R = { started: new Date().toString(), ua: navigator.userAgent, cores: navigator.hardwareConcurrency || null,
-  memGB: navigator.deviceMemory || null, steps: [] };
-let wavs = [];
+const KEY = 'voicetest3';
+let S;
+try { S = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (_) { S = null; }
+if (!S) S = { voices: {}, now: null };
+const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (_) {} };
 const log = (s) => { $('log').textContent += s + '\n'; };
 const stage = (s, pct) => { $('stage').textContent = s; if (pct !== undefined) $('bar').style.width = pct + '%'; };
-const t0 = () => performance.now();
+const step = (v, what) => { S.now = { voice: v.key, what }; keep(); };
+let wavs = [];
 
-function save() {
-  const lines = ['Результат (зробіть знімок екрана):', 'швидкість: ' + (R.rtf ? (R.rtf <= 1 ? (1 / R.rtf).toFixed(2) + '× швидше за мовлення' : R.rtf.toFixed(2) + '× повільніше') : '-'),
-    'голос: ' + (R.download_s || '-') + ' с, ' + (R.download_MBps || '-') + ' МБ/с'];
-  for (const [ep, e] of Object.entries(R.engines || {})) lines.push(ep + ': ' + (e.rtf ? 'rtf ' + e.rtf + ', запуск ' + e.start_s + ' с' : 'помилка ' + (e.error || '').slice(0, 120)));
-  if (R.error) lines.push('помилка: ' + R.error);
-  for (const l of R.net || []) lines.push(l);
-  lines.push('ядер: ' + (R.cores || '?') + ', ' + R.ua);
-  $('saved').textContent = lines.join('\n');
-}
-
-
-const PROBES = [
-  ['Сайт: голос (перші байти)', 'v/part0.bin', { headers: { Range: 'bytes=0-999' } }],
-  ['Hugging Face CDN (для порівняння)', 'https://huggingface.co/rhasspy/piper-voices/resolve/main/uk/uk_UA/mykyta/high/uk_UA-mykyta-high.onnx', { headers: { Range: 'bytes=0-999' } }],
-  ['jsDelivr: рушій мови', 'https://cdn.jsdelivr.net/npm/@diffusionstudio/piper-wasm@1.0.0/build/piper_phonemize.wasm', { headers: { Range: 'bytes=0-999' } }],
-  ['jsDelivr: рушій голосу', 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort-wasm-simd-threaded.jsep.mjs', {}],
-];
-async function probe() {
-  R.net = [];
-  for (const [name, url, opt] of PROBES) {
-    const a = performance.now();
-    let res;
-    try { const r = await fetch(url, { ...opt, cache: 'no-store' }); await r.arrayBuffer(); res = 'так (' + r.status + ')'; }
-    catch (e) { res = 'НІ: ' + (e && e.message || e); }
-    const line = name + ': ' + res + ', ' + Math.round(performance.now() - a) + ' мс';
-    R.net.push(line); log(line);
+function show() {
+  const L = ['Результат (знімок цього блоку):'];
+  for (const v of VOICES) {
+    const r = S.voices[v.key];
+    let t = '-';
+    if (r && r.crash) t = 'сторінка впала на кроці «' + r.crash + '» (найімовірніше, не вистачило пам\'яті)';
+    else if (r && r.error) t = 'помилка: ' + r.error;
+    else if (r && r.rtf) t = (r.rtf <= 1 ? (1 / r.rtf).toFixed(2) + '× швидше за мовлення' : r.rtf.toFixed(2) + '× повільніше за мовлення')
+      + '; завантаження ' + r.dl_s + ' с, запуск ' + r.start_s + ' с';
+    L.push(v.name + ': ' + t);
   }
+  L.push('WebGPU: ' + (navigator.gpu ? 'є' : 'немає') + ', ядер: ' + (navigator.hardwareConcurrency || '?'));
+  L.push(navigator.userAgent);
+  $('res').textContent = L.join('\n');
 }
 
-async function fetchOr(url) {
-  try { return await fetch(url); } catch (e) { throw new Error(url.replace(/^https:\/\/([^/]+).*\/([^/?]+)$/, '$1 … $2') + ': ' + (e && e.message || e)); }
+// a reload in the middle of a step: the tab was closed by the system
+if (S.now) {
+  const r = S.voices[S.now.voice] = S.voices[S.now.voice] || {};
+  if (!r.rtf && !r.error) r.crash = S.now.what;
+  S.now = null; keep();
 }
+show();
+
 async function getBytes(url, onChunk) {
   let r;
-  try { r = await fetch(url); } catch (e) { throw new Error(url.replace(/^https:\/\/([^/]+).*\/([^/?]+)$/, '$1 … $2') + ': ' + (e && e.message || e)); }
-  if (!r.ok) throw new Error(url.split('/').pop() + ' HTTP ' + r.status);
+  try { r = await fetch(url, { cache: 'no-store' }); } catch (e) { throw new Error(url + ': ' + (e && e.message || e)); }
+  if (!r.ok) throw new Error(url + ' HTTP ' + r.status);
   const rd = r.body.getReader(); const chunks = []; let n = 0;
   for (;;) { const { done, value } = await rd.read(); if (done) break; chunks.push(value); n += value.length; onChunk && onChunk(value.length); }
   const out = new Uint8Array(n); let o = 0; for (const c of chunks) { out.set(c, o); o += c.length; } return out;
 }
 
-function phonemize(text, cfg, data) {
+let pdata = null;
+function espeakIds(text, cfg) {
   return new Promise((resolve, reject) => {
     createPiperPhonemize({
       print: (d) => resolve(JSON.parse(d).phoneme_ids),
       printErr: (m) => reject(new Error(m)),
-      locateFile: (u) => u.endsWith('.wasm') ? 'https://cdn.jsdelivr.net/npm/@diffusionstudio/piper-wasm@1.0.0/build/piper_phonemize.wasm' : u.endsWith('.data') ? 'https://cdn.jsdelivr.net/npm/@diffusionstudio/piper-wasm@1.0.0/build/piper_phonemize.data' : u,
-      getPreloadedPackage: data ? () => data.buffer : undefined,
+      locateFile: (u) => u.endsWith('.wasm') ? PW + 'piper_phonemize.wasm' : u.endsWith('.data') ? PW + 'piper_phonemize.data' : u,
+      getPreloadedPackage: () => pdata.buffer,
     }).then((m) => m.callMain(['-l', cfg.espeak.voice, '--input', JSON.stringify([{ text }]), '--espeak_data', '/espeak-ng-data']))
       .catch(reject);
   });
+}
+function textIds(text, cfg) { // a voice that reads letters (as the server: lower case, NFD, ids with a pad after each)
+  const m = cfg.phoneme_id_map, ids = [...m['^'], ...m['_']];
+  for (const c of text.toLowerCase().replace(/[’ʼ]/g, "'").normalize('NFD')) if (m[c]) ids.push(...m[c], ...m['_']);
+  ids.push(...m['$']);
+  return ids;
 }
 
 function wav(pcm, rate) {
@@ -109,91 +111,74 @@ function wav(pcm, rate) {
   w(0, 'RIFF'); v.setUint32(4, 36 + pcm.length * 2, true); w(8, 'WAVEfmt '); v.setUint32(16, 16, true);
   v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true);
   v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, pcm.length * 2, true);
-  for (let i = 0; i < pcm.length; i++) v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, pcm[i])) * 32767, true);
+  let peak = 0; for (const x of pcm) peak = Math.max(peak, Math.abs(x)); peak = peak || 1;
+  for (let i = 0; i < pcm.length; i++) v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, pcm[i] / peak)) * 32767, true);
   return new Blob([b], { type: 'audio/wav' });
+}
+
+async function runVoice(v, vi) {
+  const R = S.voices[v.key] = {};
+  const t0 = performance.now;
+  step(v, 'завантаження');
+  const cfg = await (await fetch(v.cfg, { cache: 'no-store' })).json();
+  let a = performance.now(), got = 0;
+  let model = new Uint8Array(v.bytes);
+  for (const u of v.parts) {
+    const part = await getBytes(u, (n) => stage(v.name + ': завантажую ' + ((got + n) / 1e6).toFixed(0) + ' МБ', (vi + (got + n) / v.bytes * 0.5) / 2 * 100));
+    if (got + part.length > v.bytes) throw new Error('частина завелика');
+    model.set(part, got); got += part.length;
+  }
+  if (got !== v.bytes) throw new Error('завантажено ' + got + ' з ' + v.bytes + ' байт');
+  R.dl_s = +((performance.now() - a) / 1000).toFixed(1);
+  log(v.name + ': завантажено за ' + R.dl_s + ' с');
+  step(v, 'запуск рушія'); stage(v.name + ': запускаю рушій…', (vi + 0.55) / 2 * 100);
+  a = performance.now();
+  let session = await ort.InferenceSession.create(model, { executionProviders: ['wasm'], enableCpuMemArena: false, enableMemPattern: false });
+  model = null;
+  R.start_s = +((performance.now() - a) / 1000).toFixed(1);
+  log(v.name + ': рушій запущено за ' + R.start_s + ' с');
+  const rate = cfg.audio.sample_rate; let made = 0, sounds = 0;
+  for (let i = 0; i < TEXTS.length; i++) {
+    step(v, 'озвучення речення ' + (i + 1)); stage(v.name + ': озвучую речення ' + (i + 1) + ' з 3…', (vi + 0.6 + i * 0.13) / 2 * 100);
+    a = performance.now();
+    const ids = cfg.phoneme_type === 'text' ? textIds(TEXTS[i], cfg) : await espeakIds(TEXTS[i], cfg);
+    const feeds = { input: new ort.Tensor('int64', ids, [1, ids.length]), input_lengths: new ort.Tensor('int64', [ids.length]),
+      scales: new ort.Tensor('float32', [cfg.inference.noise_scale, cfg.inference.length_scale, cfg.inference.noise_w]) };
+    if (cfg.num_speakers > 1) feeds.sid = new ort.Tensor('int64', [v.sid || 0]);
+    const out = await session.run(feeds);
+    const took = (performance.now() - a) / 1000, pcm = out.output.data, secs = pcm.length / rate;
+    wavs.push(wav(pcm, rate));
+    log(v.name + ', речення ' + (i + 1) + ': звучить ' + secs.toFixed(1) + ' с, озвучено за ' + took.toFixed(1) + ' с');
+    if (i > 0) { made += took; sounds += secs; }
+  }
+  R.rtf = +(made / sounds).toFixed(2);
+  try { await session.release(); } catch (_) {}
+  session = null;
 }
 
 async function run() {
   $('go').disabled = true;
   try {
-    stage('Перевіряю зв\'язок із серверами…', 2);
-    await probe();
-    // 1. the voice and the engine
-    let a = t0();
-    const cfg = await (await fetchOr('v/voice.json')).json();
-    // the voice lies beside this page (Safari did not load it from the Hugging Face CDN), in 6 parts
-    const model = new Uint8Array(MODEL_BYTES); let got = 0;
-    for (let k = 0; k < 6; k++) {
-      const part = await getBytes('v/part' + k + '.bin', (n) => {
-        stage('Завантажую голос: ' + ((got + n) / 1e6).toFixed(0) + ' з 114 МБ', (got + n) / MODEL_BYTES * 60);
-      });
-      if (got + part.length > MODEL_BYTES) throw new Error('голос: частина ' + k + ' завелика');
-      model.set(part, got); got += part.length;
-    }
-    if (got !== MODEL_BYTES) throw new Error('голос завантажився не повністю: ' + got + ' з ' + MODEL_BYTES + ' байт');
-    const dl = (t0() - a) / 1000;
-    R.download_s = +dl.toFixed(1); R.download_MBps = +(MODEL_BYTES / 1e6 / dl).toFixed(1);
-    log('голос 114 МБ: ' + dl.toFixed(1) + ' с (' + R.download_MBps + ' МБ/с)');
-    stage('Завантажую рушій мови…', 65);
-    a = t0();
-    const pdata = await getBytes('https://cdn.jsdelivr.net/npm/@diffusionstudio/piper-wasm@1.0.0/build/piper_phonemize.data');
-    R.phonemizer_dl_s = +((t0() - a) / 1000).toFixed(1);
     ort.env.wasm.numThreads = 1;
     ort.env.wasm.wasmPaths = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/';
-    const rate = cfg.audio.sample_rate;
-    const engines = [['wasm', 'процесор']];
-    if (navigator.gpu) engines.push(['webgpu', 'відеокарта']);
-    else log('відеокарта (WebGPU) у цьому браузері недоступна');
-    R.engines = {};
-    for (const [ep, name] of engines) {
-      stage('Запускаю рушій: ' + name + '…', 70);
-      const E = R.engines[ep] = { steps: [] };
-      try {
-        a = t0();
-        const session = await ort.InferenceSession.create(model, { executionProviders: [ep] });
-        E.start_s = +((t0() - a) / 1000).toFixed(1);
-        log(name + ': рушій запущено за ' + E.start_s + ' с');
-        let made = 0, sounds = 0;
-        for (let i = 0; i < TEXTS.length; i++) {
-          stage('Озвучую (' + name + ') речення ' + (i + 1) + ' з ' + TEXTS.length + '…', 72 + i * 9);
-          a = t0();
-          const ids = await phonemize(TEXTS[i], cfg, pdata);
-          const ph = (t0() - a) / 1000; a = t0();
-          const feeds = { input: new ort.Tensor('int64', ids, [1, ids.length]),
-            input_lengths: new ort.Tensor('int64', [ids.length]),
-            scales: new ort.Tensor('float32', [cfg.inference.noise_scale, cfg.inference.length_scale, cfg.inference.noise_w]) };
-          const out = await session.run(feeds);
-          const syn = (t0() - a) / 1000;
-          const pcm = out.output.data, secs = pcm.length / rate;
-          if (ep === 'wasm') wavs.push(wav(pcm, rate));
-          E.steps.push({ sentence: i + 1, audio_s: +secs.toFixed(2), phonemes_s: +ph.toFixed(2), synth_s: +syn.toFixed(2) });
-          log(name + ', речення ' + (i + 1) + ': звучить ' + secs.toFixed(1) + ' с, озвучено за ' + (ph + syn).toFixed(1) + ' с');
-          if (i > 0) { made += ph + syn; sounds += secs; }
-        }
-        E.rtf = +(made / sounds).toFixed(2);
-        try { await session.release(); } catch (_) {}
-      } catch (e) { E.error = String(e && (e.message || e)).slice(0, 300); log(name + ': помилка ' + E.error); }
+    stage('Завантажую рушій мови…', 1);
+    pdata = await getBytes(PW + 'piper_phonemize.data');
+    for (let vi = 0; vi < VOICES.length; vi++) {
+      const v = VOICES[vi], r = S.voices[v.key];
+      if (r && (r.rtf || r.crash || r.error)) continue; // done, or the tab fell on it before
+      try { await runVoice(v, vi); }
+      catch (e) { S.voices[v.key] = Object.assign(S.voices[v.key] || {}, { error: String(e && (e.message || e)).slice(0, 200) }); log(v.name + ': помилка ' + S.voices[v.key].error); }
+      S.now = null; keep(); show();
     }
-    // the first sentence warms the engine up: the speed is taken from the others
-    const best = Object.values(R.engines).filter((e) => e.rtf).sort((x, y) => x.rtf - y.rtf)[0];
-    if (!best) throw new Error('жоден рушій не озвучив');
-    R.rtf = best.rtf;
-    // the first sentence warms the engine up: the speed is taken from the others
     stage('Готово.', 100);
-    $('big').textContent = R.rtf <= 1 ? (1 / R.rtf).toFixed(1) + '× швидше за мовлення' : R.rtf.toFixed(1) + '× повільніше за мовлення';
-    $('verdict').textContent = R.rtf < 0.5 ? 'Телефон встигає озвучувати сам, із запасом.'
-      : R.rtf < 1 ? 'Телефон встигає, але запас невеликий.' : 'Телефон не встигає озвучувати в реальному часі.';
-    $('play').hidden = false;
-    R.ok = true;
-  } catch (e) {
-    R.ok = false; R.error = String(e && (e.message || e)).slice(0, 300);
-    stage('Помилка: ' + R.error); log('помилка: ' + R.error);
-  }
-  R.finished = new Date().toString();
-  save();
+    if (wavs.length) $('play').hidden = false;
+  } catch (e) { stage('Помилка: ' + (e && e.message || e)); }
+  S.now = null; keep(); show();
+  $('go').disabled = false;
 }
 
 $('go').addEventListener('click', run);
+$('reset').addEventListener('click', () => { S = { voices: {}, now: null }; keep(); $('log').textContent = ''; show(); stage('Натисніть «Почати тест».', 0); });
 $('play').addEventListener('click', async () => {
   for (const w of wavs) {
     const au = new Audio(URL.createObjectURL(w));
@@ -202,5 +187,4 @@ $('play').addEventListener('click', async () => {
 });
 }
 </script>
-
 </body></html>
