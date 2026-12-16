@@ -3,25 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Video frames for thumbnails, AI vision and n8n - 5 Apify tools compared on the same video</title>
-<meta name="description" content="Three practical jobs for frames from video - a thumbnail grid, scene frames for an AI vision model and a no-code flow in n8n or Make - and five frame extractors on Apify run on the same trailer, with frame counts, black frames, run time and the price of that one video.">
+<title>Video frames for thumbnails, AI vision and n8n - 4 Apify tools compared on the same video</title>
+<meta name="description" content="Three practical jobs for frames from video - a thumbnail grid, scene frames for an AI vision model and a no-code flow in n8n or Make - and four frame extractors on Apify run on the same trailer, with frame counts, black frames, run time and the price of that one video.">
 <link rel="canonical" href="https://andriyvk.github.io/video-frames-thumbnails-ai-n8n-compared/"><link rel="alternate" hreflang="en" href="https://andriyvk.github.io/video-frames-thumbnails-ai-n8n-compared/"><link rel="alternate" hreflang="uk" href="https://andriyvk.github.io/uk/kadry-z-video-praktyka-porivniannia/">
-<meta property="og:title" content="Video frames for thumbnails, AI vision and n8n - 5 Apify tools compared on the same video">
-<meta property="og:description" content="Three practical jobs for frames from video - a thumbnail grid, scene frames for an AI vision model and a no-code flow in n8n or Make - and five frame extractors on Apify run on the same trailer, with frame counts, black frames, run time and the price of that one video.">
+<meta property="og:title" content="Video frames for thumbnails, AI vision and n8n - 4 Apify tools compared on the same video">
+<meta property="og:description" content="Three practical jobs for frames from video - a thumbnail grid, scene frames for an AI vision model and a no-code flow in n8n or Make - and four frame extractors on Apify run on the same trailer, with frame counts, black frames, run time and the price of that one video.">
 <meta property="og:url" content="https://andriyvk.github.io/video-frames-thumbnails-ai-n8n-compared/">
 <meta property="og:type" content="article">
 <link rel="alternate" type="application/rss+xml" title="AndriyVK Tools" href="https://andriyvk.github.io/feed.xml">
 <link rel="stylesheet" href="/assets/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Video frames for thumbnails, AI vision and n8n - 5 Apify tools compared on the same video", "description": "Three practical jobs for frames from video - a thumbnail grid, scene frames for an AI vision model and a no-code flow in n8n or Make - and five frame extractors on Apify run on the same trailer, with frame counts, black frames, run time and the price of that one video.", "datePublished": "2026-12-16", "inLanguage": "en", "author": {"@type": "Person", "name": "AndriyVK", "url": "https://github.com/AndriyVK"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Video frames for thumbnails, AI vision and n8n - 4 Apify tools compared on the same video", "description": "Three practical jobs for frames from video - a thumbnail grid, scene frames for an AI vision model and a no-code flow in n8n or Make - and four frame extractors on Apify run on the same trailer, with frame counts, black frames, run time and the price of that one video.", "datePublished": "2026-12-16", "inLanguage": "en", "author": {"@type": "Person", "name": "AndriyVK", "url": "https://github.com/AndriyVK"}}</script>
 </head>
 <body>
 <header class="top"><a class="brand" href="/">AndriyVK Tools</a>
 <nav><a href="/uk/kadry-z-video-praktyka-porivniannia/">Українською</a> <a href="https://github.com/AndriyVK/-apify-document-tools">GitHub</a></nav></header>
 <main>
-<article><p class="date">16.12.2026</p><h1>Video frames for thumbnails, AI vision and n8n - 5 Apify tools compared on the same video</h1><p class="lead">Three practical jobs for frames from video - a thumbnail grid, scene frames for an AI vision model and a no-code flow in n8n or Make - and five frame extractors on Apify run on the same trailer, with frame counts, black frames, run time and the price of that one video.</p><p>Most jobs that need frames from a video come down to three: a thumbnail grid for a catalogue, a short set of
+<article><p class="date">16.12.2026</p><h1>Video frames for thumbnails, AI vision and n8n - 4 Apify tools compared on the same video</h1><p class="lead">Three practical jobs for frames from video - a thumbnail grid, scene frames for an AI vision model and a no-code flow in n8n or Make - and four frame extractors on Apify run on the same trailer, with frame counts, black frames, run time and the price of that one video.</p><p>Most jobs that need frames from a video come down to three: a thumbnail grid for a catalogue, a short set of
 frames for an AI vision model, and the same step inside a no-code flow. This post shows each one with real output,
-then runs five frame extractors from the Apify Store on the same video and compares what came back. All runs are
-from 16 December 2026.</p>
+then runs four frame extractors from the Apify Store on the same video and compares what came back. All runs are
+from 16 December 2026. This is not a full market review - the Store has more frame extractors, and you can test any
+of them on your own videos.</p>
 <blockquote>
 <p>Disclosure: I built one of the tools, <a href="https://apify.com/ai_admin/video-frame-extractor">Video Frame Extractor</a>.
 The others are listed with their names and prices as the Store showed them on the same day.</p>
@@ -69,7 +70,7 @@ request.</p>
 </ul>
 <p>The response is a list with one record per video; <code>frames[].url</code> and <code>frames[].timecode</code> go straight to the next
 step - a spreadsheet, a CMS, a vision model. The 4-frame call above returned in about 18 seconds.</p>
-<h2 id="five-tools-one-video">Five tools, one video</h2>
+<h2 id="four-tools-one-video">Four tools, one video</h2>
 <p>The same trailer (52 s, 854 x 480) in scene mode with the default sensitivity of each tool. A frame counts as black
 when it is almost one flat dark colour.</p>
 <table>
@@ -89,13 +90,6 @@ when it is almost one flat dark colour.</p>
 <td>0</td>
 <td>10.8 s</td>
 <td>$0.015</td>
-</tr>
-<tr>
-<td><a href="https://apify.com/kantolabs/video-frame-extractor">kantolabs/video-frame-extractor</a></td>
-<td>7</td>
-<td>0</td>
-<td>12.1 s</td>
-<td>$0.014 (+$0.005 per YouTube or TikTok video)</td>
 </tr>
 <tr>
 <td><a href="https://apify.com/automation-lab/video-thumbnail-frame-extractor">automation-lab/video-thumbnail-frame-extractor</a></td>
@@ -127,17 +121,16 @@ that source. Prices are computed from each tool's price list on 16 December 2026
 Foundation, durian.blender.org, CC BY 3.0.</em></p>
 <p>What the numbers mean:</p>
 <ul>
-<li><strong>Black frames cost twice.</strong> Four tools found the same 7 scene changes. Two of them returned the frames at 0, 17.5
+<li><strong>Black frames cost twice.</strong> Three tools found the same 7 scene changes. Two of them returned the frames at 0, 17.5
   and 28 seconds as pure black - the trailer has black frames right at those cuts. You pay for those frames, and you have to
-  filter them out before a thumbnail page or a vision model. Two tools check for this: kantolabs replaced them with frames at 2, 18.75 and
-  28.5 seconds, and Video Frame Extractor with <code>skipBlankFrames</code> takes a frame a moment later in the same scene (2,
-  19.5 and 28.7 seconds above) - the check itself is free.</li>
-<li><strong>Look at the whole price list, not the frame price.</strong> Four of the five charge $0.0014-0.002 per frame, but the
+  filter them out before a thumbnail page or a vision model. With <code>skipBlankFrames</code> Video Frame Extractor takes a frame
+  a moment later in the same scene (2, 19.5 and 28.7 seconds above) - the check itself is free.</li>
+<li><strong>Look at the whole price list, not the frame price.</strong> Three of the four charge $0.0014-0.002 per frame, but the
   totals for this one video differ by about 20 times. seemuapps adds $0.06 per downloaded megabyte: this 4.76 MB trailer would cost $0.29 by its price list, and
   the same rate on a 100 MB video adds $6 for the download alone. frameprobe charges $0.01 per run and $0.02 per
   minute of video.</li>
-<li><strong>Each tool has its own strength.</strong> kantolabs also takes YouTube and TikTok links. frameprobe returns the start,
-  end and length of every scene, which helps when you cut a video.</li>
+<li><strong>frameprobe has its own strength.</strong> It returns the start, end and length of every scene, which helps when you cut
+  a video.</li>
 </ul>
 <p>Video Frame Extractor costs $0.0015-0.002 per saved frame on paid plans ($0.0025 on the free plan) and $0.001 per started
 minute of video analysed in scene mode. No fee per video, per megabyte or for the contact sheet: a fair price with
