@@ -79,7 +79,7 @@ when it is almost one flat dark colour.</p>
 <th>Frames</th>
 <th>Black frames</th>
 <th>Run time</th>
-<th>Price of this video (paid plan)</th>
+<th>Price of this video by price list (paid plan)</th>
 </tr>
 </thead>
 <tbody>
@@ -108,7 +108,7 @@ when it is almost one flat dark colour.</p>
 <td><a href="https://apify.com/seemuapps/video-frame-extractor">seemuapps/video-frame-extractor</a></td>
 <td>7</td>
 <td>3</td>
-<td>13.1 s</td>
+<td>13.1 s*</td>
 <td>$0.29</td>
 </tr>
 <tr>
@@ -120,6 +120,8 @@ when it is almost one flat dark colour.</p>
 </tr>
 </tbody>
 </table>
+<p><em>* seemuapps did not read the first link, so it ran on the same trailer from media.w3.org; its time is measured on
+that source. Prices are computed from each tool's price list on 16 December 2026, Bronze plan.</em></p>
 <p><img alt="The same 7 scene changes: black frames without a blank-frame check, scene frames with skipBlankFrames" src="/assets/img/frames-blank-vs-skip.jpg" /></p>
 <p><em>Top: a tool without a blank-frame check. Bottom: Video Frame Extractor with <code>skipBlankFrames</code>. Sintel, (c) Blender
 Foundation, durian.blender.org, CC BY 3.0.</em></p>
@@ -127,16 +129,17 @@ Foundation, durian.blender.org, CC BY 3.0.</em></p>
 <ul>
 <li><strong>Black frames cost twice.</strong> Four tools found the same 7 scene changes. Two of them returned the frames at 0, 17.5
   and 28 seconds as pure black - the trailer has black frames right at those cuts. You pay for those frames, and you have to
-  filter them out before a thumbnail page or a vision model. With <code>skipBlankFrames</code> the frame is taken a moment later
-  in the same scene (2, 19.5 and 28.7 seconds above), and the check itself is free.</li>
+  filter them out before a thumbnail page or a vision model. Two tools check for this: kantolabs replaced them with frames at 2, 18.75 and
+  28.5 seconds, and Video Frame Extractor with <code>skipBlankFrames</code> takes a frame a moment later in the same scene (2,
+  19.5 and 28.7 seconds above) - the check itself is free.</li>
 <li><strong>Look at the whole price list, not the frame price.</strong> Four of the five charge $0.0014-0.002 per frame, but the
-  totals for this one video differ by about 20 times. seemuapps adds $0.06 per downloaded megabyte: this 4.76 MB trailer cost $0.29, and
+  totals for this one video differ by about 20 times. seemuapps adds $0.06 per downloaded megabyte: this 4.76 MB trailer would cost $0.29 by its price list, and
   the same rate on a 100 MB video adds $6 for the download alone. frameprobe charges $0.01 per run and $0.02 per
   minute of video.</li>
 <li><strong>Each tool has its own strength.</strong> kantolabs also takes YouTube and TikTok links. frameprobe returns the start,
   end and length of every scene, which helps when you cut a video.</li>
 </ul>
-<p>Video Frame Extractor costs $0.002 per saved frame on paid plans ($0.0025 on the free plan) and $0.001 per started
+<p>Video Frame Extractor costs $0.0015-0.002 per saved frame on paid plans ($0.0025 on the free plan) and $0.001 per started
 minute of video analysed in scene mode. No fee per video, per megabyte or for the contact sheet: a fair price with
 no hidden extras.</p>
 <h2 id="try-it-in-two-minutes">Try it in two minutes</h2>
