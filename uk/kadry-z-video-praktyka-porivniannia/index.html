@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кадри з відео для превʼю, ШІ та n8n - 5 інструментів Apify на одному відео</title>
+<meta name="description" content="Три практичні задачі для кадрів з відео - сітка превʼю для каталогу, кадри сцен для моделі комп&#x27;ютерного зору і крок у n8n або Make без коду - та пʼять інструментів Apify, запущених на одному трейлері: кількість кадрів, чорні кадри, час і ціна цього відео.">
+<link rel="canonical" href="https://andriyvk.github.io/uk/kadry-z-video-praktyka-porivniannia/"><link rel="alternate" hreflang="uk" href="https://andriyvk.github.io/uk/kadry-z-video-praktyka-porivniannia/"><link rel="alternate" hreflang="en" href="https://andriyvk.github.io/video-frames-thumbnails-ai-n8n-compared/">
+<meta property="og:title" content="Кадри з відео для превʼю, ШІ та n8n - 5 інструментів Apify на одному відео">
+<meta property="og:description" content="Три практичні задачі для кадрів з відео - сітка превʼю для каталогу, кадри сцен для моделі комп&#x27;ютерного зору і крок у n8n або Make без коду - та пʼять інструментів Apify, запущених на одному трейлері: кількість кадрів, чорні кадри, час і ціна цього відео.">
+<meta property="og:url" content="https://andriyvk.github.io/uk/kadry-z-video-praktyka-porivniannia/">
+<meta property="og:type" content="article">
+<link rel="alternate" type="application/rss+xml" title="AndriyVK Tools" href="https://andriyvk.github.io/feed.xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Кадри з відео для превʼю, ШІ та n8n - 5 інструментів Apify на одному відео", "description": "Три практичні задачі для кадрів з відео - сітка превʼю для каталогу, кадри сцен для моделі комп'ютерного зору і крок у n8n або Make без коду - та пʼять інструментів Apify, запущених на одному трейлері: кількість кадрів, чорні кадри, час і ціна цього відео.", "datePublished": "2026-12-16", "inLanguage": "uk", "author": {"@type": "Person", "name": "AndriyVK", "url": "https://github.com/AndriyVK"}}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/uk/">AndriyVK Tools</a>
+<nav><a href="/video-frames-thumbnails-ai-n8n-compared/">English</a> <a href="https://github.com/AndriyVK/-apify-document-tools">GitHub</a></nav></header>
+<main>
+<article><p class="date">16.12.2026</p><h1>Кадри з відео для превʼю, ШІ та n8n - 5 інструментів Apify на одному відео</h1><p class="lead">Три практичні задачі для кадрів з відео - сітка превʼю для каталогу, кадри сцен для моделі комп&#x27;ютерного зору і крок у n8n або Make без коду - та пʼять інструментів Apify, запущених на одному трейлері: кількість кадрів, чорні кадри, час і ціна цього відео.</p><p>Більшість задач, де потрібні кадри з відео, зводяться до трьох: сітка превʼю для каталогу, короткий набір кадрів
+для моделі комп'ютерного зору і той самий крок у сценарії без коду. Нижче кожна з них з реальним результатом, а
+потім пʼять інструментів з Apify Store на одному відео і порівняння того, що вони повернули. Усі запуски - 16
+грудня 2026 року.</p>
+<blockquote>
+<p>Розкриття: один з інструментів зробив я, <a href="https://apify.com/ai_admin/video-frame-extractor">Video Frame Extractor</a>.
+Інші наведено з назвами і цінами, як їх показував Store того ж дня.</p>
+</blockquote>
+<h2 id="1">1. Сітка превʼю одним викликом</h2>
+<p>Для превʼю зазвичай потрібні N кадрів, рівномірно розподілених по відео, невеликого розміру для сторінки, і одне
+зображення з усіма ними. На 52-секундному трейлері <a href="https://durian.blender.org/">Sintel</a>:</p>
+<pre><code class="language-json">{
+  &quot;sources&quot;: [{&quot;url&quot;: &quot;https://api.apify.com/v2/key-value-stores/FloomuI2DrQCJazY8/records/sintel-trailer-480p.mp4&quot;}],
+  &quot;mode&quot;: &quot;count&quot;,
+  &quot;frameCount&quot;: 4,
+  &quot;maxWidth&quot;: 640,
+  &quot;skipBlankFrames&quot;: true,
+  &quot;contactSheet&quot;: true
+}
+</code></pre>
+<p>Чотири кадри повернулися на 00:00:06.526, 00:00:19.578, 00:00:32.630 і 00:00:45.682 - посередині кожної чверті
+відео, - а також посилання на контактний аркуш з усіма кадрами. Контактний аркуш безкоштовний.</p>
+<h2 id="2">2. Кадри для моделі комп'ютерного зору</h2>
+<p>Моделі зору працюють із зображеннями, тож відео спершу треба перетворити на кадри. Одного кадру на сцену зазвичай
+досить, щоб описати відео, знайти товар чи прочитати текст на екрані. Важливі два параметри: <code>mode: "scenes"</code> - один
+кадр на кожну зміну сцени, і <code>skipBlankFrames</code> - щоб затемнення і чорні вставки не потрапляли до моделі.</p>
+<pre><code class="language-python">from apify_client import ApifyClient
+
+client = ApifyClient(&quot;&lt;YOUR_APIFY_TOKEN&gt;&quot;)
+run = client.actor(&quot;ai_admin/video-frame-extractor&quot;).call(run_input={
+    &quot;sources&quot;: [{&quot;url&quot;: &quot;https://example.com/your-video.mp4&quot;}],
+    &quot;mode&quot;: &quot;scenes&quot;,
+    &quot;skipBlankFrames&quot;: True,
+})
+frames = [f[&quot;url&quot;] for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items()
+          for f in item[&quot;frames&quot;]]
+# передайте `frames` обраній моделі зору як посилання на зображення
+</code></pre>
+<p>На трейлері Sintel це 7 кадрів, кожен з таймкодом, тож відповідь моделі можна привʼязати до моменту у відео.</p>
+<h2 id="3-n8n-make">3. Той самий крок у n8n або Make</h2>
+<p>Без коду: вузол HTTP Request (n8n) або модуль HTTP (Make) викликає Actor і чекає результату в одному запиті.</p>
+<ul>
+<li>Метод: <code>POST</code></li>
+<li>Адреса: <code>https://api.apify.com/v2/acts/ai_admin~video-frame-extractor/run-sync-get-dataset-items</code></li>
+<li>Заголовок: <code>Authorization: Bearer &lt;YOUR_APIFY_TOKEN&gt;</code></li>
+<li>Тіло (JSON): вхідні дані з розділу 1 або 2.</li>
+</ul>
+<p>У відповіді - список з одним записом на відео; <code>frames[].url</code> і <code>frames[].timecode</code> одразу йдуть у наступний крок -
+таблицю, CMS, модель зору. Виклик на 4 кадри вище повернувся приблизно за 18 секунд.</p>
+<h2 id="_1">Пʼять інструментів, одне відео</h2>
+<p>Той самий трейлер (52 с, 854 x 480) у режимі сцен з типовою чутливістю кожного інструмента. Чорним вважаємо кадр,
+що майже повністю одного темного кольору.</p>
+<table>
+<thead>
+<tr>
+<th>Інструмент</th>
+<th>Кадрів</th>
+<th>Чорних кадрів</th>
+<th>Час роботи</th>
+<th>Ціна цього відео (платний план)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://apify.com/ai_admin/video-frame-extractor">ai_admin/video-frame-extractor</a></td>
+<td>7</td>
+<td>0</td>
+<td>10,8 с</td>
+<td>$0,015</td>
+</tr>
+<tr>
+<td><a href="https://apify.com/kantolabs/video-frame-extractor">kantolabs/video-frame-extractor</a></td>
+<td>7</td>
+<td>0</td>
+<td>12,1 с</td>
+<td>$0,014 (+$0,005 за відео YouTube чи TikTok)</td>
+</tr>
+<tr>
+<td><a href="https://apify.com/automation-lab/video-thumbnail-frame-extractor">automation-lab/video-thumbnail-frame-extractor</a></td>
+<td>7</td>
+<td>3</td>
+<td>17,2 с</td>
+<td>$0,015</td>
+</tr>
+<tr>
+<td><a href="https://apify.com/seemuapps/video-frame-extractor">seemuapps/video-frame-extractor</a></td>
+<td>7</td>
+<td>3</td>
+<td>13,1 с</td>
+<td>$0,29</td>
+</tr>
+<tr>
+<td><a href="https://apify.com/frameprobe/video-scene-splitter">frameprobe/video-scene-splitter</a></td>
+<td>5</td>
+<td>0</td>
+<td>8,3 с</td>
+<td>$0,03</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Ті самі 7 змін сцени: чорні кадри без перевірки і кадри сцени з skipBlankFrames" src="/assets/img/frames-blank-vs-skip.jpg" /></p>
+<p><em>Угорі: інструмент без перевірки порожніх кадрів. Унизу: Video Frame Extractor з <code>skipBlankFrames</code>. Sintel, (c)
+Blender Foundation, durian.blender.org, CC BY 3.0.</em></p>
+<p>Що означають ці цифри:</p>
+<ul>
+<li><strong>Чорний кадр коштує двічі.</strong> Чотири інструменти знайшли ті самі 7 змін сцени. Два з них повернули кадри на 0, 17,5
+  і 28 секундах суцільно чорними - саме на цих склейках у трейлері чорні кадри. За них ви платите, і їх ще треба
+  відфільтрувати перед сторінкою превʼю чи моделлю. З <code>skipBlankFrames</code> кадр береться трохи пізніше в тій самій
+  сцені (2, 19,5 і 28,7 секунди вище), а сама перевірка безкоштовна.</li>
+<li><strong>Дивіться на весь прайс, а не лише на ціну кадру.</strong> Чотири з пʼяти беруть $0,0014-0,002 за кадр, але підсумок за
+  це одне відео відрізняється приблизно у 20 разів. seemuapps додає $0,06 за кожен завантажений мегабайт: цей
+  трейлер на 4,76 МБ коштував $0,29, а за тією ж ставкою відео на 100 МБ додасть $6 лише за завантаження. frameprobe
+  бере $0,01 за запуск і $0,02 за хвилину відео.</li>
+<li><strong>У кожного своя сильна сторона.</strong> kantolabs приймає також посилання YouTube і TikTok. frameprobe повертає початок,
+  кінець і тривалість кожної сцени - це зручно для монтажу.</li>
+</ul>
+<p>Video Frame Extractor коштує $0,002 за збережений кадр на платних планах ($0,0025 на безкоштовному) і $0,001 за
+кожну почату хвилину відео в режимі сцен. Жодної плати за відео, за мегабайт чи за контактний аркуш: справедлива
+ціна без прихованих доплат.</p>
+<h2 id="_2">Спробуйте за дві хвилини</h2>
+<ol>
+<li>Відкрийте <a href="https://apify.com/ai_admin/video-frame-extractor">Video Frame Extractor</a> і натисніть <strong>Try for free</strong>.</li>
+<li>Вхідні дані вже заповнені робочим прикладом: натисніть <strong>Start</strong> або вставте посилання на свої відео.</li>
+<li>Безкоштовний план Apify щомісяця дає $5 - цього вистачить, щоб перевірити на своїх відео.</li>
+</ol>
+<p>Більше про пʼять режимів і контактний аркуш: <a href="/uk/kadry-z-video-api/">Кадри з відео через API</a>.
+Куди ви передали б кадри насамперед - у каталог, модель зору чи сценарій? Напишіть у коментарях.</p></article>
+</main>
+<footer><p>Кожну інструкцію перевірено на справжніх файлах. Apify Actors, про які тут ідеться, зробив я; їхній код відкритий на GitHub.</p>
+<p><a href="https://apify.com/ai_admin">Apify Store</a> · <a href="https://github.com/AndriyVK/-apify-document-tools">GitHub</a> · <a href="/feed.xml">RSS</a></p></footer>
+<script data-goatcounter="https://andriyvk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
