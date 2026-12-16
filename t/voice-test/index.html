@@ -62,8 +62,8 @@ function save() {
 
 
 const PROBES = [
-  ['Hugging Face: опис голосу', 'https://huggingface.co/rhasspy/piper-voices/resolve/main/uk/uk_UA/mykyta/high/uk_UA-mykyta-high.onnx.json', {}],
-  ['Hugging Face: голос (перші байти)', 'https://huggingface.co/rhasspy/piper-voices/resolve/main/uk/uk_UA/mykyta/high/uk_UA-mykyta-high.onnx', { headers: { Range: 'bytes=0-999' } }],
+  ['Сайт: голос (перші байти)', 'v/part0.bin', { headers: { Range: 'bytes=0-999' } }],
+  ['Hugging Face CDN (для порівняння)', 'https://huggingface.co/rhasspy/piper-voices/resolve/main/uk/uk_UA/mykyta/high/uk_UA-mykyta-high.onnx', { headers: { Range: 'bytes=0-999' } }],
   ['jsDelivr: рушій мови', 'https://cdn.jsdelivr.net/npm/@diffusionstudio/piper-wasm@1.0.0/build/piper_phonemize.wasm', { headers: { Range: 'bytes=0-999' } }],
   ['jsDelivr: рушій голосу', 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort-wasm-simd-threaded.jsep.mjs', {}],
 ];
@@ -120,11 +120,15 @@ async function run() {
     await probe();
     // 1. the voice and the engine
     let a = t0();
-    const cfg = await (await fetchOr('https://huggingface.co/rhasspy/piper-voices/resolve/main/uk/uk_UA/mykyta/high/uk_UA-mykyta-high.onnx.json')).json();
-    let got = 0;
-    const model = await getBytes('https://huggingface.co/rhasspy/piper-voices/resolve/main/uk/uk_UA/mykyta/high/uk_UA-mykyta-high.onnx', (n) => {
-      got += n; stage('Завантажую голос: ' + (got / 1e6).toFixed(0) + ' з 114 МБ', got / MODEL_BYTES * 60);
-    });
+    const cfg = await (await fetchOr('v/voice.json')).json();
+    // the voice lies beside this page (Safari did not load it from the Hugging Face CDN), in 6 parts
+    const model = new Uint8Array(MODEL_BYTES); let got = 0;
+    for (let k = 0; k < 6; k++) {
+      const part = await getBytes('v/part' + k + '.bin', (n) => {
+        stage('Завантажую голос: ' + ((got + n) / 1e6).toFixed(0) + ' з 114 МБ', (got + n) / MODEL_BYTES * 60);
+      });
+      model.set(part, got); got += part.length;
+    }
     const dl = (t0() - a) / 1000;
     R.download_s = +dl.toFixed(1); R.download_MBps = +(MODEL_BYTES / 1e6 / dl).toFixed(1);
     log('голос 114 МБ: ' + dl.toFixed(1) + ' с (' + R.download_MBps + ' МБ/с)');
