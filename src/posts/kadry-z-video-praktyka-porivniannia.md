@@ -58,7 +58,7 @@ frames = [f["url"] for item in client.dataset(run["defaultDatasetId"]).iterate_i
 вказує, до якої сцени належить. У трейлері 7 сцен, від 0-16,5 с до 28-52,208 с. Одна з них:
 
 ```json
-{"index": 3, "start": 17.5, "end": 23.792, "duration": 6.292, "frameTime": 19.5}
+{"index": 3, "start": 17.5, "end": 23.792, "duration": 6.292, "frameIndex": 3, "frameTime": 19.5}
 ```
 
 Сцена починається на склейці (17,5 с), а її кадр - на 19,5 с, бо кадр на склейці був чорним і його пропущено.

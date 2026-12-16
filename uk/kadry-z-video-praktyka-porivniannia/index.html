@@ -59,7 +59,7 @@ frames = [f[&quot;url&quot;] for item in client.dataset(run[&quot;defaultDataset
 <p>На трейлері Sintel це 7 кадрів, кожен з таймкодом, тож відповідь моделі можна привʼязати до моменту у відео.</p>
 <p>Режим сцен повертає і самі сцени - початок, кінець і тривалість кожної, від склейки до склейки, - а кожен кадр
 вказує, до якої сцени належить. У трейлері 7 сцен, від 0-16,5 с до 28-52,208 с. Одна з них:</p>
-<pre><code class="language-json">{&quot;index&quot;: 3, &quot;start&quot;: 17.5, &quot;end&quot;: 23.792, &quot;duration&quot;: 6.292, &quot;frameTime&quot;: 19.5}
+<pre><code class="language-json">{&quot;index&quot;: 3, &quot;start&quot;: 17.5, &quot;end&quot;: 23.792, &quot;duration&quot;: 6.292, &quot;frameIndex&quot;: 3, &quot;frameTime&quot;: 19.5}
 </code></pre>
 <p>Сцена починається на склейці (17,5 с), а її кадр - на 19,5 с, бо кадр на склейці був чорним і його пропущено.
 Зручно для монтажу або щоб отримати відповідь моделі по кожній сцені. Список сцен безкоштовний.</p>
