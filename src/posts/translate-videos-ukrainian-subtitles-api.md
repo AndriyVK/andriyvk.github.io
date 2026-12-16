@@ -96,8 +96,9 @@ where the two disagree are listed, figures first (recognition is then charged tw
 |---|---|---|
 | One video: captions of any length, or up to 3 minutes of recognised speech | **$0.006** | $0.008 |
 | Translation, per started minute of video | $0.007 | $0.01 |
+| Run start | $0.0015 | $0.0015 |
 
-The 45-second TikTok above with its Ukrainian translation costs $0.013 on a paid plan. Subtitles are free.
+The 45-second TikTok above with its Ukrainian translation costs $0.0145 on a paid plan, run start included. Subtitles are free.
 
 ## Ideas
 

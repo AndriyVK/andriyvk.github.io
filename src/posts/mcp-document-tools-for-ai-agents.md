@@ -134,8 +134,8 @@ result says so instead of pretending the subdomain has its own WHOIS record. For
 
 For a buyer on a paid plan the two calls above cost:
 
-- scan to Markdown: 1 OCR page $0.004 plus run starts $0.0001 = **$0.0041**;
-- two domains: 2 x $0.003 plus a run start $0.00005 = **$0.00605**.
+- scan to Markdown: 1 OCR page $0.004 plus a run start $0.001 = **$0.005**;
+- two domains: 2 x $0.003 plus a run start $0.0005 = **$0.0065**.
 
 About one cent together. You pay Apify at the Actors' prices; the MCP server itself is free and adds no
 fee.

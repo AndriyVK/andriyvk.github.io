@@ -112,7 +112,7 @@ All five Actors charge per event. For a scanned page:
 | fabrikit | $0.0105 | $0.0005 |
 | lergassy | $0.0111 | $0.0031 |
 
-My run of all seven files costs **$0.022** on a paid plan at today's prices and took 11 seconds.
+My run of all seven files costs **$0.023** on a paid plan at today's prices and took 11 seconds.
 
 ## About the test
 

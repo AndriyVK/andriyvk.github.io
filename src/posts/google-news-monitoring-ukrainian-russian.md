@@ -82,7 +82,7 @@ Prices for one article with the direct link, the page details and the text, as t
 
 | Actor | Users a month | Free plan | Bronze | Per-run fee | Several queries and editions per run |
 |---|---|---|---|---|---|
-| **ai_admin/google-news-scraper** | new | $3.50 | $3 ($2.50 from Gold) | minimal | **yes** |
+| **ai_admin/google-news-scraper** | new | $3.50 | $3 ($2.50 from Gold) | $0.50 per 1,000 runs | **yes** |
 | data_xplorer/google-news-scraper-fast | 533 | $4 | $4 | - | one keyword, one edition |
 | lhotanova/google-news-scraper | 413 | $2 + $1 link + $1 page = $4 | $4 | $5 per 1,000 runs | one query, one edition |
 | automation-lab/google-news-scraper | 201 | $2.50, no article text option | $2.50 | $5 per 1,000 runs | several queries, one edition |

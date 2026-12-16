@@ -155,14 +155,14 @@ One word is wrong: «зросифіковували» should be «русифік
 segments (up to 20 seconds) follow the speaker's sentences; for subtitles on a phone screen you may want to split them.
 
 What the run costs a user on a paid plan today: four videos at $0.006 plus two started minutes of translation at
-$0.007, so **$0.038** in total ($0.013 for each English video with translation, $0.006 for each Ukrainian one). Videos
+$0.007 plus the run start $0.0015, so **$0.0395** in total ($0.013 for each English video with translation, $0.006 for each Ukrainian one). Videos
 up to three minutes cost the same flat $0.006 with speech recognition as with captions.
 
 ## Price
 
-On a paid Apify plan: **$6 per 1,000 videos**, plus **$7 per 1,000 minutes** translated. The video above: one video
-plus one started minute of translation, $0.013. On the free plan: $8 per 1,000 videos and $10 per 1,000 minutes
-translated, so $0.018. A YouTube video without
+On a paid Apify plan: **$6 per 1,000 videos**, plus **$7 per 1,000 minutes** translated, plus $0.0015 per run. The
+video above: one video plus one started minute of translation and the run start, $0.0145. On the free plan: $8 per
+1,000 videos and $10 per 1,000 minutes translated, so $0.0195. A YouTube video without
 captions is $10 per 1,000 minutes instead. Failed videos are free.
 
 ## Limits

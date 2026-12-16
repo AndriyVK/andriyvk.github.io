@@ -92,7 +92,7 @@ steadydata got 7 of the 12 numbers and none of the Cyrillic words right.
 
 | Actor | One image | Notes |
 |---|---|---|
-| **mine** | **$0.004** | plus $0.0001 per run |
+| **mine** | **$0.004** | plus $0.001 per run |
 | getascraper | $0.004 | |
 | steadydata | $0.004 | $0.003 read + $0.001 check, plus a start fee per run |
 | zen-studio | about $0.007 | $0.005 per image plus $0.002 per run, and one run takes one image |

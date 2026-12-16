@@ -81,7 +81,7 @@ for item in client.dataset(run["defaultDatasetId"]).iterate_items():
 
 | Actor | Користувачів на місяць | Безкоштовний | Bronze | Плата за запуск | Кілька запитів і видань за запуск |
 |---|---|---|---|---|---|
-| **ai_admin/google-news-scraper** | новий | $3,50 | $3 ($2,50 від Gold) | мінімальна | **так** |
+| **ai_admin/google-news-scraper** | новий | $3,50 | $3 ($2,50 від Gold) | $0,50 за 1000 запусків | **так** |
 | data_xplorer/google-news-scraper-fast | 533 | $4 | $4 | - | одне ключове слово, одне видання |
 | lhotanova/google-news-scraper | 413 | $2 + $1 посилання + $1 сторінка = $4 | $4 | $5 за 1000 запусків | один запит, одне видання |
 | automation-lab/google-news-scraper | 201 | $2,50, тексту статті немає | $2,50 | $5 за 1000 запусків | кілька запитів, одне видання |
