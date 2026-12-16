@@ -58,6 +58,12 @@ frames = [f[&quot;url&quot;] for item in client.dataset(run[&quot;defaultDataset
 </code></pre>
 <p>On the Sintel trailer this gives 7 frames, each with its timecode, so the model's answer can point back to a moment
 in the video.</p>
+<p>Scene mode also returns the scenes themselves - start, end and length of each, cut by cut - and every frame says
+which scene it belongs to. The trailer has 7 scenes, from 0-16.5 s to 28-52.208 s. One of them:</p>
+<pre><code class="language-json">{&quot;index&quot;: 3, &quot;start&quot;: 17.5, &quot;end&quot;: 23.792, &quot;duration&quot;: 6.292, &quot;frameTime&quot;: 19.5}
+</code></pre>
+<p>The scene starts at the cut (17.5 s); its frame is at 19.5 s because the frame at the cut was black and was skipped.
+Handy for editing a video or for getting the model's answer scene by scene. The scene list is free.</p>
 <h2 id="3-the-same-step-in-n8n-or-make">3. The same step in n8n or Make</h2>
 <p>No code needed: an HTTP Request node (n8n) or HTTP module (Make) calls the Actor and waits for the result in one
 request.</p>
