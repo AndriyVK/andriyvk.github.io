@@ -100,7 +100,7 @@ Foundation, durian.blender.org, CC BY 3.0.*
 
 What the numbers mean:
 
-- **Black frames cost twice.** Three tools found the same 7 scene changes. Two of them returned the frames at 0, 17.5
+- **Black frames from two competitors cost twice.** Three tools found the same 7 scene changes. Two competitors returned the frames at 0, 17.5
   and 28 seconds as pure black - the trailer has black frames right at those cuts. You pay for those frames, and you have to
   filter them out before a thumbnail page or a vision model. With `skipBlankFrames` Video Frame Extractor takes a frame
   a moment later in the same scene (2, 19.5 and 28.7 seconds above) - the check itself is free.
