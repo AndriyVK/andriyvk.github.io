@@ -1,5 +1,5 @@
-title: DOCX or PDF to MP3 with subtitles - a Ukrainian voice by API
-description: Send a link to a Word or PDF document and get an MP3 read by a Ukrainian neural voice plus SRT subtitles. A real run on a one-page memo - the call, the audio, the subtitles and the price.
+title: Word (DOCX) to MP3 with subtitles - a Ukrainian voice by API
+description: Send a link to a Word document and get an MP3 read by a Ukrainian neural voice plus SRT subtitles. A real run on a one-page memo - the call, the audio, the subtitles and the price.
 date: 2026-12-23
 lang: en
 slug: docx-to-mp3-ukrainian-voice-subtitles
@@ -34,7 +34,7 @@ run = client.actor("ai_admin/text-to-speech").call(run_input={
     "format": "mp3",          # mp3, wav or ogg
     "subtitles": True,        # SRT and VTT, free
 })
-for item in client.dataset(run["defaultDatasetId"]).iterate_items():
+for item in client.dataset(run.default_dataset_id).iterate_items():
     print(item["durationSeconds"], item["audioUrl"], item["srtUrl"])
 ```
 
@@ -72,19 +72,18 @@ The whole run took 22 seconds.
 
 ## Names and stress
 
-If the voice says a brand or a word the wrong way, add it to `pronunciations`, one per line:
+If the voice says a brand or a word the wrong way, add it to `pronunciations`:
 
-```text
-Nova Poshta = Нова Пошта
-замок = з+амок
+```python
+"pronunciations": ["Nova Poshta = Нова Пошта", "замок = з+амок"],
 ```
 
-The `+` goes before the stressed vowel. The subtitles keep the original spelling.
+For Ukrainian voices the `+` goes before the stressed vowel. The subtitles keep the original spelling.
 
 ## Price
 
-The voice `uk_UA-mykyta-medium` costs $0.01 per started minute of audio, plus a start fee of $0.0015 per GB of run
-memory. Subtitles are free. Three more Ukrainian voices (`tetiana`, `mykyta`, `oleksa` in `high` quality) cost $0.04
+The voice `uk_UA-mykyta-medium` costs $0.01 for each started minute of each file, plus $0.006 per run with the
+default memory. The memo above is 2 minutes: $0.02 + $0.006. Subtitles are free. Three more Ukrainian voices (`tetiana`, `mykyta`, `oleksa` in `high` quality) cost $0.04
 per minute.
 
 ## From n8n, Make or an AI agent

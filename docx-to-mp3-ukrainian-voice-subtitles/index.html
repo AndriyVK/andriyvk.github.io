@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DOCX or PDF to MP3 with subtitles - a Ukrainian voice by API</title>
-<meta name="description" content="Send a link to a Word or PDF document and get an MP3 read by a Ukrainian neural voice plus SRT subtitles. A real run on a one-page memo - the call, the audio, the subtitles and the price.">
+<title>Word (DOCX) to MP3 with subtitles - a Ukrainian voice by API</title>
+<meta name="description" content="Send a link to a Word document and get an MP3 read by a Ukrainian neural voice plus SRT subtitles. A real run on a one-page memo - the call, the audio, the subtitles and the price.">
 <link rel="canonical" href="https://andriyvk.github.io/docx-to-mp3-ukrainian-voice-subtitles/"><link rel="alternate" hreflang="en" href="https://andriyvk.github.io/docx-to-mp3-ukrainian-voice-subtitles/"><link rel="alternate" hreflang="uk" href="https://andriyvk.github.io/uk/ozvuchka-docx-pdf-mp3-subtytry/">
-<meta property="og:title" content="DOCX or PDF to MP3 with subtitles - a Ukrainian voice by API">
-<meta property="og:description" content="Send a link to a Word or PDF document and get an MP3 read by a Ukrainian neural voice plus SRT subtitles. A real run on a one-page memo - the call, the audio, the subtitles and the price.">
+<meta property="og:title" content="Word (DOCX) to MP3 with subtitles - a Ukrainian voice by API">
+<meta property="og:description" content="Send a link to a Word document and get an MP3 read by a Ukrainian neural voice plus SRT subtitles. A real run on a one-page memo - the call, the audio, the subtitles and the price.">
 <meta property="og:url" content="https://andriyvk.github.io/docx-to-mp3-ukrainian-voice-subtitles/">
 <meta property="og:type" content="article">
 <link rel="alternate" type="application/rss+xml" title="AndriyVK Tools" href="https://andriyvk.github.io/feed.xml">
 <link rel="stylesheet" href="/assets/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "DOCX or PDF to MP3 with subtitles - a Ukrainian voice by API", "description": "Send a link to a Word or PDF document and get an MP3 read by a Ukrainian neural voice plus SRT subtitles. A real run on a one-page memo - the call, the audio, the subtitles and the price.", "datePublished": "2026-12-23", "inLanguage": "en", "author": {"@type": "Person", "name": "AndriyVK", "url": "https://github.com/AndriyVK"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Word (DOCX) to MP3 with subtitles - a Ukrainian voice by API", "description": "Send a link to a Word document and get an MP3 read by a Ukrainian neural voice plus SRT subtitles. A real run on a one-page memo - the call, the audio, the subtitles and the price.", "datePublished": "2026-12-23", "inLanguage": "en", "author": {"@type": "Person", "name": "AndriyVK", "url": "https://github.com/AndriyVK"}}</script>
 </head>
 <body>
 <header class="top"><a class="brand" href="/">AndriyVK Tools</a>
 <nav><a href="/uk/ozvuchka-docx-pdf-mp3-subtytry/">Українською</a> <a href="https://github.com/AndriyVK/-apify-document-tools">GitHub</a></nav></header>
 <main>
-<article><p class="date">23.12.2026</p><h1>DOCX or PDF to MP3 with subtitles - a Ukrainian voice by API</h1><p class="lead">Send a link to a Word or PDF document and get an MP3 read by a Ukrainian neural voice plus SRT subtitles. A real run on a one-page memo - the call, the audio, the subtitles and the price.</p><p>A memo, an instruction or a chapter of a course often exists only as a Word file. This guide turns such a file into an
+<article><p class="date">23.12.2026</p><h1>Word (DOCX) to MP3 with subtitles - a Ukrainian voice by API</h1><p class="lead">Send a link to a Word document and get an MP3 read by a Ukrainian neural voice plus SRT subtitles. A real run on a one-page memo - the call, the audio, the subtitles and the price.</p><p>A memo, an instruction or a chapter of a course often exists only as a Word file. This guide turns such a file into an
 MP3 read by a Ukrainian voice, with subtitles timed to every sentence - in one API call, without copying the text out
 of the document. The run below is from 23 December 2026.</p>
 <blockquote>
@@ -42,7 +42,7 @@ run = client.actor(&quot;ai_admin/text-to-speech&quot;).call(run_input={
     &quot;format&quot;: &quot;mp3&quot;,          # mp3, wav or ogg
     &quot;subtitles&quot;: True,        # SRT and VTT, free
 })
-for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
+for item in client.dataset(run.default_dataset_id).iterate_items():
     print(item[&quot;durationSeconds&quot;], item[&quot;audioUrl&quot;], item[&quot;srtUrl&quot;])
 </code></pre>
 <p>Each link in <code>sources</code> is an object with a <code>url</code>. A share link from Google Drive or Google Docs works as it is - set
@@ -70,14 +70,13 @@ page. The subtitles, first cues:</p>
 </code></pre>
 <p>The whole run took 22 seconds.</p>
 <h2 id="names-and-stress">Names and stress</h2>
-<p>If the voice says a brand or a word the wrong way, add it to <code>pronunciations</code>, one per line:</p>
-<pre><code class="language-text">Nova Poshta = Нова Пошта
-замок = з+амок
+<p>If the voice says a brand or a word the wrong way, add it to <code>pronunciations</code>:</p>
+<pre><code class="language-python">&quot;pronunciations&quot;: [&quot;Nova Poshta = Нова Пошта&quot;, &quot;замок = з+амок&quot;],
 </code></pre>
-<p>The <code>+</code> goes before the stressed vowel. The subtitles keep the original spelling.</p>
+<p>For Ukrainian voices the <code>+</code> goes before the stressed vowel. The subtitles keep the original spelling.</p>
 <h2 id="price">Price</h2>
-<p>The voice <code>uk_UA-mykyta-medium</code> costs $0.01 per started minute of audio, plus a start fee of $0.0015 per GB of run
-memory. Subtitles are free. Three more Ukrainian voices (<code>tetiana</code>, <code>mykyta</code>, <code>oleksa</code> in <code>high</code> quality) cost $0.04
+<p>The voice <code>uk_UA-mykyta-medium</code> costs $0.01 for each started minute of each file, plus $0.006 per run with the
+default memory. The memo above is 2 minutes: $0.02 + $0.006. Subtitles are free. Three more Ukrainian voices (<code>tetiana</code>, <code>mykyta</code>, <code>oleksa</code> in <code>high</code> quality) cost $0.04
 per minute.</p>
 <h2 id="from-n8n-make-or-an-ai-agent">From n8n, Make or an AI agent</h2>
 <p>Call the Actor from the Apify node in n8n or Make with the same input. <code>https://mcp.apify.com?tools=ai_admin/text-to-speech</code>
