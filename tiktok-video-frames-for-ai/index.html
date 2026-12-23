@@ -41,9 +41,8 @@ for item in client.dataset(run.default_dataset_id).iterate_items():
     for f in item[&quot;frames&quot;]:
         print(f[&quot;timecode&quot;], f[&quot;url&quot;])
 </code></pre>
-<p>The link goes in as it is. Facebook video links and direct video files (MP4, MOV, WebM and others) work the same way,
-and so do share links from Google Drive and Dropbox with access set to "Anyone with the link". TikTok and Facebook
-videos need to be public.</p>
+<p>A public TikTok link goes in as it is. Public Facebook videos and direct video files (MP4, MOV, WebM and others) work
+the same way, and so do share links from Google Drive and Dropbox with access set to "Anyone with the link".</p>
 <h2 id="the-real-output">The real output</h2>
 <pre><code class="language-text">duration: 45.8 s   1080 x 1920   frames: 27   sceneCount: 27   run: 37 s
 00:00:00.700  00:00:03.467  00:00:04.600  00:00:05.533  00:00:07.767  ...  00:00:44.133
@@ -55,9 +54,8 @@ the video.</p>
 <h2 id="into-a-vision-model-or-n8n">Into a vision model or n8n</h2>
 <ul>
 <li><strong>One request per video:</strong> send <code>contactSheetUrl</code> to a vision model and ask what happens in the video - one image
-  holds the whole story with timecodes. For small text inside the frames, send the frames themselves or fewer frames
-  per sheet.</li>
-<li><strong>One request per scene:</strong> loop over <code>frames</code> when you need details from each shot.</li>
+  holds the whole story with timecodes.</li>
+<li><strong>One request per scene:</strong> loop over <code>frames</code> when you need details from each shot, such as text on screen.</li>
 <li><strong>n8n or Make:</strong> call the Actor from the Apify node with the same input; the frame URLs go straight into the next
   node.</li>
 <li><strong>AI agents:</strong> <code>https://mcp.apify.com?tools=ai_admin/video-frame-extractor</code> with your Apify token adds it as an MCP tool.</li>
