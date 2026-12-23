@@ -21,7 +21,7 @@
 <article><p class="date">26.11.2026</p><h1>Extract frames from video by API - scene detection, blank-frame skipping and a free contact sheet</h1><p class="lead">Turn MP4, MOV, WebM, MKV or AVI files into still images in one API call - evenly spaced, every N seconds, at exact timestamps, at scene changes or at keyframes. Real runs, the output with timecodes, and how blank frames and long shots are handled.</p><p>Thumbnails for a video catalogue, screenshots for a report, stills for an AI vision model, a quick look at what is in
 a 3-hour recording - all of these need the same step: get the right frames out of a video as images. This post
 shows a tool that does it in one call, with five ways to choose the frames. Every output below is from real runs on
-26 November 2026.</p>
+26 November 2026; the batch example is from 23 December 2026.</p>
 <blockquote>
 <p>Disclosure: I built the tool, <a href="https://apify.com/ai_admin/video-frame-extractor">Video Frame Extractor</a> on Apify.
 The code is open: <a href="https://github.com/AndriyVK/-apify-document-tools">AndriyVK/-apify-document-tools</a>.</p>
@@ -96,6 +96,21 @@ moments.</p>
 </table>
 <p>Any mode can be limited to a part of the video with <code>startTime</code> and <code>endTime</code>. In a run on a 3-minute 1080p video,
 <code>interval</code> every 10 seconds between 00:30 and 01:30 returned exactly 7 frames, at 30, 40, ... 90 seconds.</p>
+<h2 id="many-videos-in-one-run">Many videos in one run</h2>
+<p>Put all the links into <code>sources</code> - each video is processed on its own and gets its own record. A real batch of three:
+a screen recording made in the browser (WebM), a link that leads nowhere, and the Sintel trailer, four frames per video:</p>
+<pre><code class="language-text">screen-recording.webm      4 frames   00:00:01.496  00:00:04.487  00:00:07.478  00:00:10.469
+missing-video.mp4          error: download failed: HTTP 404
+sintel-trailer-480p.mp4    4 frames   00:00:06.526  00:00:19.578  00:00:32.630  00:00:45.682
+</code></pre>
+<p>The run finished successfully in 5 seconds, both videos came back in full, and only the 8 saved frames were counted.
+In code or in n8n, one check sorts the results:</p>
+<pre><code class="language-python">for item in client.dataset(run.default_dataset_id).iterate_items():
+    if &quot;error&quot; in item:
+        print(&quot;check this link:&quot;, item[&quot;url&quot;], item[&quot;error&quot;])
+    else:
+        print(item[&quot;fileName&quot;], len(item[&quot;frames&quot;]))
+</code></pre>
 <h2 id="the-details-that-save-you-time">The details that save you time</h2>
 <ul>
 <li><strong>Blank frames are skipped, and the scene is kept.</strong> Fade-ins, black inserts and flat-colour frames are not useful
@@ -105,14 +120,18 @@ moments.</p>
 <li><strong>Long shots get a clear hint.</strong> An interview, a lecture or a screen recording has no hard cuts. In scene mode such
   a video still returns its frame, with a note to lower <code>sceneThreshold</code> or switch to <code>interval</code>.</li>
 <li><strong>Contact sheet for free.</strong> One image with all frames and their timecodes, to check a video at a glance.</li>
-<li><strong>Formats.</strong> MP4, MOV, WebM, MKV and AVI in; JPG, PNG or WebP out, with an optional maximum width.</li>
+<li><strong>Formats.</strong> MP4, MOV, WebM (browser recordings included), MKV and AVI in; JPG, PNG or WebP out, with an optional
+  maximum width.</li>
+<li><strong>Links as you have them.</strong> Public TikTok and Facebook videos, Google Drive and Dropbox share links ("Anyone with
+  the link") go into <code>sources</code> as they are. A full example:
+  <a href="/tiktok-video-frames-for-ai/">frames from a TikTok link</a>.</li>
 <li><strong>Clear errors, no charge.</strong> If a link fails or every frame in a video is blank, you get an error that says why,
   and that video is not charged.</li>
 </ul>
 <h2 id="price">Price</h2>
-<p>You pay per saved frame: $0.002 on paid plans, $0.0025 on the free plan, plus $0.001 per started minute of video
+<p>You pay per saved frame: $0.0015-0.002 on paid plans, $0.0025 on the free plan, plus $0.001 per started minute of video
 analysed in scene mode. The contact sheet and the blank-frame check are free. A fair price, with no hidden extras:
-the 7 scene frames of the Sintel trailer above cost $0.015.</p>
+the 7 scene frames of the Sintel trailer above cost $0.015 at the $0.002 rate.</p>
 <h2 id="ideas">Ideas</h2>
 <ul>
 <li><strong>Thumbnails and previews</strong> for a video library, a course or a marketplace.</li>
