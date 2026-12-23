@@ -76,7 +76,18 @@ characters: 930   sentences: 16   durationSeconds: 80.23   truncated: false
 
 ## Назви і наголоси
 
-Щоб точно задати, як звучить назва бренду чи наголос у слові, використайте `pronunciations`:
+Голос `uk_UA-mykyta-medium` уже знає 144 поширені назви - WhatsApp, Viber, monobank, Privat24, Nova Poshta,
+Google Drive, PDF, IBAN та інші - без жодних налаштувань. Справжній запуск 23 грудня (версія 0.1.21) на такому тексті:
+
+```text
+Надішліть номер накладної Nova Poshta у WhatsApp або Viber. Оплатити можна через monobank
+чи Privat24 за IBAN, а рахунок прийде у PDF на Google Drive.
+```
+
+Щоб перевірити звук незалежно, я пропустив його через розпізнавання мовлення Whisper: воно почуло «нова пошта»,
+WhatsApp, Viber, «Монобанк», «Приват 24», PDF і Google Drive.
+
+Для власних назв, термінів і наголосів використайте `pronunciations`:
 
 ```python
 "pronunciations": ["Nova Poshta = Нова Пошта", "замок = з+амок"],

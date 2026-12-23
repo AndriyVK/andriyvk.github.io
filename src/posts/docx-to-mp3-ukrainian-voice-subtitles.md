@@ -76,7 +76,18 @@ of audio (run of 23 December, version 0.1.20).
 
 ## Names and stress
 
-To set exactly how a brand name or a stressed word is said, use `pronunciations`:
+The voice `uk_UA-mykyta-medium` already knows 144 common names - WhatsApp, Viber, monobank, Privat24, Nova Poshta,
+Google Drive, PDF, IBAN and more - with no settings. A real run of 23 December (version 0.1.21) on this text:
+
+```text
+Надішліть номер накладної Nova Poshta у WhatsApp або Viber. Оплатити можна через monobank
+чи Privat24 за IBAN, а рахунок прийде у PDF на Google Drive.
+```
+
+To check the audio independently, I ran it through Whisper speech recognition: it heard «нова пошта», WhatsApp,
+Viber, «Монобанк», «Приват 24», PDF and Google Drive.
+
+For your own names, terms and stress, use `pronunciations`:
 
 ```python
 "pronunciations": ["Nova Poshta = Нова Пошта", "замок = з+амок"],

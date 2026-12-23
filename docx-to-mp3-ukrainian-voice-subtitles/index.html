@@ -73,7 +73,14 @@ page. The subtitles, first cues:</p>
 <p>The same memo saved as PDF gave the same 930 characters and the same 16 sentences, 79.4 seconds
 of audio (run of 23 December, version 0.1.20).</p>
 <h2 id="names-and-stress">Names and stress</h2>
-<p>To set exactly how a brand name or a stressed word is said, use <code>pronunciations</code>:</p>
+<p>The voice <code>uk_UA-mykyta-medium</code> already knows 144 common names - WhatsApp, Viber, monobank, Privat24, Nova Poshta,
+Google Drive, PDF, IBAN and more - with no settings. A real run of 23 December (version 0.1.21) on this text:</p>
+<pre><code class="language-text">Надішліть номер накладної Nova Poshta у WhatsApp або Viber. Оплатити можна через monobank
+чи Privat24 за IBAN, а рахунок прийде у PDF на Google Drive.
+</code></pre>
+<p>To check the audio independently, I ran it through Whisper speech recognition: it heard «нова пошта», WhatsApp,
+Viber, «Монобанк», «Приват 24», PDF and Google Drive.</p>
+<p>For your own names, terms and stress, use <code>pronunciations</code>:</p>
 <pre><code class="language-python">&quot;pronunciations&quot;: [&quot;Nova Poshta = Нова Пошта&quot;, &quot;замок = з+амок&quot;],
 </code></pre>
 <p>For Ukrainian voices the <code>+</code> goes before the stressed vowel. The subtitles keep the original spelling.</p>
