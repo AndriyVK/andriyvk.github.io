@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Word (DOCX) to MP3 with subtitles - a Ukrainian voice by API</title>
-<meta name="description" content="Send a link to a Word document and get an MP3 read by a Ukrainian neural voice plus SRT subtitles. A real run on a one-page memo - the call, the audio, the subtitles and the price.">
+<title>DOCX or PDF to MP3 with subtitles - a Ukrainian voice by API</title>
+<meta name="description" content="Send a link to a Word or PDF document and get an MP3 read by a Ukrainian neural voice plus SRT subtitles. A real run on a one-page memo - the call, the audio, the subtitles and the price.">
 <link rel="canonical" href="https://andriyvk.github.io/docx-to-mp3-ukrainian-voice-subtitles/"><link rel="alternate" hreflang="en" href="https://andriyvk.github.io/docx-to-mp3-ukrainian-voice-subtitles/"><link rel="alternate" hreflang="uk" href="https://andriyvk.github.io/uk/ozvuchka-docx-pdf-mp3-subtytry/">
-<meta property="og:title" content="Word (DOCX) to MP3 with subtitles - a Ukrainian voice by API">
-<meta property="og:description" content="Send a link to a Word document and get an MP3 read by a Ukrainian neural voice plus SRT subtitles. A real run on a one-page memo - the call, the audio, the subtitles and the price.">
+<meta property="og:title" content="DOCX or PDF to MP3 with subtitles - a Ukrainian voice by API">
+<meta property="og:description" content="Send a link to a Word or PDF document and get an MP3 read by a Ukrainian neural voice plus SRT subtitles. A real run on a one-page memo - the call, the audio, the subtitles and the price.">
 <meta property="og:url" content="https://andriyvk.github.io/docx-to-mp3-ukrainian-voice-subtitles/">
 <meta property="og:type" content="article">
 <link rel="alternate" type="application/rss+xml" title="AndriyVK Tools" href="https://andriyvk.github.io/feed.xml">
 <link rel="stylesheet" href="/assets/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Word (DOCX) to MP3 with subtitles - a Ukrainian voice by API", "description": "Send a link to a Word document and get an MP3 read by a Ukrainian neural voice plus SRT subtitles. A real run on a one-page memo - the call, the audio, the subtitles and the price.", "datePublished": "2026-12-23", "inLanguage": "en", "author": {"@type": "Person", "name": "AndriyVK", "url": "https://github.com/AndriyVK"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "DOCX or PDF to MP3 with subtitles - a Ukrainian voice by API", "description": "Send a link to a Word or PDF document and get an MP3 read by a Ukrainian neural voice plus SRT subtitles. A real run on a one-page memo - the call, the audio, the subtitles and the price.", "datePublished": "2026-12-23", "inLanguage": "en", "author": {"@type": "Person", "name": "AndriyVK", "url": "https://github.com/AndriyVK"}}</script>
 </head>
 <body>
 <header class="top"><a class="brand" href="/">AndriyVK Tools</a>
 <nav><a href="/uk/ozvuchka-docx-pdf-mp3-subtytry/">Українською</a> <a href="https://github.com/AndriyVK/-apify-document-tools">GitHub</a></nav></header>
 <main>
-<article><p class="date">23.12.2026</p><h1>Word (DOCX) to MP3 with subtitles - a Ukrainian voice by API</h1><p class="lead">Send a link to a Word document and get an MP3 read by a Ukrainian neural voice plus SRT subtitles. A real run on a one-page memo - the call, the audio, the subtitles and the price.</p><p>A memo, an instruction or a chapter of a course often exists only as a Word file. This guide turns such a file into an
+<article><p class="date">23.12.2026</p><h1>DOCX or PDF to MP3 with subtitles - a Ukrainian voice by API</h1><p class="lead">Send a link to a Word or PDF document and get an MP3 read by a Ukrainian neural voice plus SRT subtitles. A real run on a one-page memo - the call, the audio, the subtitles and the price.</p><p>A memo, an instruction or a chapter of a course often exists only as a Word file. This guide turns such a file into an
 MP3 read by a Ukrainian voice, with subtitles timed to every sentence - in one API call, without copying the text out
 of the document. The run below is from 23 December 2026.</p>
 <blockquote>
@@ -37,6 +37,7 @@ client = ApifyClient(&quot;&lt;YOUR_APIFY_TOKEN&gt;&quot;)
 run = client.actor(&quot;ai_admin/text-to-speech&quot;).call(run_input={
     &quot;sources&quot;: [
         {&quot;url&quot;: &quot;https://example.com/memo.docx&quot;},   # one audio file per link
+        {&quot;url&quot;: &quot;https://example.com/memo.pdf&quot;},
     ],
     &quot;voice&quot;: &quot;uk_UA-mykyta-medium&quot;,
     &quot;format&quot;: &quot;mp3&quot;,          # mp3, wav or ogg
@@ -45,7 +46,7 @@ run = client.actor(&quot;ai_admin/text-to-speech&quot;).call(run_input={
 for item in client.dataset(run.default_dataset_id).iterate_items():
     print(item[&quot;durationSeconds&quot;], item[&quot;audioUrl&quot;], item[&quot;srtUrl&quot;])
 </code></pre>
-<p>Each link in <code>sources</code> is an object with a <code>url</code>. A share link from Google Drive or Google Docs works as it is - set
+<p>Each link in <code>sources</code> is an object with a <code>url</code>. A share link from Google Drive, Google Docs or Dropbox works as it is - set
 access to "Anyone with the link". A file in your own Apify key-value store works too.</p>
 <h2 id="the-real-output">The real output</h2>
 <pre><code class="language-text">characters: 930   sentences: 16   durationSeconds: 80.23   truncated: false
@@ -69,6 +70,8 @@ page. The subtitles, first cues:</p>
 Заряд і зв'язок
 </code></pre>
 <p>The whole run took 22 seconds.</p>
+<p>The same memo saved as PDF (with a text layer) gave the same 930 characters and the same 16 sentences, 79.4 seconds
+of audio (run of 23 December, version 0.1.20).</p>
 <h2 id="names-and-stress">Names and stress</h2>
 <p>If the voice says a brand or a word the wrong way, add it to <code>pronunciations</code>:</p>
 <pre><code class="language-python">&quot;pronunciations&quot;: [&quot;Nova Poshta = Нова Пошта&quot;, &quot;замок = з+амок&quot;],
@@ -84,7 +87,7 @@ adds it as an MCP tool, so an agent can hand back the audio of a document it has
 <h2 id="try-it-in-two-minutes">Try it in two minutes</h2>
 <ol>
 <li>Open <a href="https://apify.com/ai_admin/text-to-speech">Text to Speech</a> and press <strong>Try for free</strong>.</li>
-<li>Put a link to your DOCX in <strong>Sources</strong>, pick <code>uk_UA-mykyta-medium</code> and press <strong>Start</strong>.</li>
+<li>Put a link to your DOCX or PDF in <strong>Sources</strong>, pick <code>uk_UA-mykyta-medium</code> and press <strong>Start</strong>.</li>
 <li>Apify's free plan includes $5 of usage every month - enough to voice your own documents.</li>
 </ol>
 <p>Which document would you turn into audio first?</p></article>

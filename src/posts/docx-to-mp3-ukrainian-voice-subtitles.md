@@ -1,5 +1,5 @@
-title: Word (DOCX) to MP3 with subtitles - a Ukrainian voice by API
-description: Send a link to a Word document and get an MP3 read by a Ukrainian neural voice plus SRT subtitles. A real run on a one-page memo - the call, the audio, the subtitles and the price.
+title: DOCX or PDF to MP3 with subtitles - a Ukrainian voice by API
+description: Send a link to a Word or PDF document and get an MP3 read by a Ukrainian neural voice plus SRT subtitles. A real run on a one-page memo - the call, the audio, the subtitles and the price.
 date: 2026-12-23
 lang: en
 slug: docx-to-mp3-ukrainian-voice-subtitles
@@ -29,6 +29,7 @@ client = ApifyClient("<YOUR_APIFY_TOKEN>")
 run = client.actor("ai_admin/text-to-speech").call(run_input={
     "sources": [
         {"url": "https://example.com/memo.docx"},   # one audio file per link
+        {"url": "https://example.com/memo.pdf"},
     ],
     "voice": "uk_UA-mykyta-medium",
     "format": "mp3",          # mp3, wav or ogg
@@ -38,7 +39,7 @@ for item in client.dataset(run.default_dataset_id).iterate_items():
     print(item["durationSeconds"], item["audioUrl"], item["srtUrl"])
 ```
 
-Each link in `sources` is an object with a `url`. A share link from Google Drive or Google Docs works as it is - set
+Each link in `sources` is an object with a `url`. A share link from Google Drive, Google Docs or Dropbox works as it is - set
 access to "Anyone with the link". A file in your own Apify key-value store works too.
 
 ## The real output
@@ -70,6 +71,9 @@ page. The subtitles, first cues:
 
 The whole run took 22 seconds.
 
+The same memo saved as PDF (with a text layer) gave the same 930 characters and the same 16 sentences, 79.4 seconds
+of audio (run of 23 December, version 0.1.20).
+
 ## Names and stress
 
 If the voice says a brand or a word the wrong way, add it to `pronunciations`:
@@ -94,7 +98,7 @@ adds it as an MCP tool, so an agent can hand back the audio of a document it has
 ## Try it in two minutes
 
 1. Open [Text to Speech](https://apify.com/ai_admin/text-to-speech) and press **Try for free**.
-2. Put a link to your DOCX in **Sources**, pick `uk_UA-mykyta-medium` and press **Start**.
+2. Put a link to your DOCX or PDF in **Sources**, pick `uk_UA-mykyta-medium` and press **Start**.
 3. Apify's free plan includes $5 of usage every month - enough to voice your own documents.
 
 Which document would you turn into audio first?

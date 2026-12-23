@@ -1,5 +1,5 @@
-title: Word (DOCX) у MP3 із субтитрами - український голос через API
-description: Надішліть посилання на документ Word і отримайте MP3, начитаний українським нейроголосом, та субтитри SRT. Справжній запуск на одній сторінці пам'ятки - виклик, аудіо, субтитри і ціна.
+title: DOCX або PDF у MP3 із субтитрами - український голос через API
+description: Надішліть посилання на документ Word або PDF і отримайте MP3, начитаний українським нейроголосом, та субтитри SRT. Справжній запуск на одній сторінці пам'ятки - виклик, аудіо, субтитри і ціна.
 date: 2026-12-23
 lang: uk
 slug: ozvuchka-docx-pdf-mp3-subtytry
@@ -29,6 +29,7 @@ client = ApifyClient("<YOUR_APIFY_TOKEN>")
 run = client.actor("ai_admin/text-to-speech").call(run_input={
     "sources": [
         {"url": "https://example.com/memo.docx"},   # один аудіофайл на посилання
+        {"url": "https://example.com/memo.pdf"},
     ],
     "voice": "uk_UA-mykyta-medium",
     "format": "mp3",          # mp3, wav або ogg
@@ -38,7 +39,7 @@ for item in client.dataset(run.default_dataset_id).iterate_items():
     print(item["durationSeconds"], item["audioUrl"], item["srtUrl"])
 ```
 
-Кожне посилання в `sources` - це об'єкт із полем `url`. Посилання «Поділитися» з Google Drive або Google Docs
+Кожне посилання в `sources` - це об'єкт із полем `url`. Посилання «Поділитися» з Google Drive, Google Docs або Dropbox
 працює як є - відкрийте доступ «Усі, хто має посилання». Файл у вашому сховищі Apify теж підходить.
 
 ## Справжній результат
@@ -70,6 +71,9 @@ characters: 930   sentences: 16   durationSeconds: 80.23   truncated: false
 
 Увесь запуск тривав 22 секунди.
 
+Та сама пам'ятка, збережена як PDF (з текстовим шаром), дала ті самі 930 знаків і 16 речень, 79,4 секунди аудіо
+(запуск 23 грудня, версія 0.1.20).
+
 ## Назви і наголоси
 
 Якщо голос вимовляє назву чи слово не так, додайте його в `pronunciations`:
@@ -94,7 +98,7 @@ characters: 930   sentences: 16   durationSeconds: 80.23   truncated: false
 ## Спробуйте за дві хвилини
 
 1. Відкрийте [Text to Speech](https://apify.com/ai_admin/text-to-speech) і натисніть **Try for free**.
-2. Вставте посилання на свій DOCX у **Sources**, виберіть `uk_UA-mykyta-medium` і натисніть **Start**.
+2. Вставте посилання на свій DOCX або PDF у **Sources**, виберіть `uk_UA-mykyta-medium` і натисніть **Start**.
 3. Безкоштовний план Apify щомісяця дає $5 - цього вистачить, щоб озвучити власні документи.
 
 Який документ ви озвучили б першим?
