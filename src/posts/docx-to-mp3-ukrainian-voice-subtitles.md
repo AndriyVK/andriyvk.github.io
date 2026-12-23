@@ -71,12 +71,12 @@ page. The subtitles, first cues:
 
 The whole run took 22 seconds.
 
-The same memo saved as PDF (with a text layer) gave the same 930 characters and the same 16 sentences, 79.4 seconds
+The same memo saved as PDF gave the same 930 characters and the same 16 sentences, 79.4 seconds
 of audio (run of 23 December, version 0.1.20).
 
 ## Names and stress
 
-If the voice says a brand or a word the wrong way, add it to `pronunciations`:
+To set exactly how a brand name or a stressed word is said, use `pronunciations`:
 
 ```python
 "pronunciations": ["Nova Poshta = Нова Пошта", "замок = з+амок"],

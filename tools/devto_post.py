@@ -4,6 +4,7 @@ TAGS = {
     'ukrainian-scans-to-markdown': ['ocr', 'python', 'rag', 'ai'],
     'office-to-pdf-a-archive': ['pdf', 'python', 'tutorial', 'automation'],
     'ukrainian-text-to-speech-api': ['tts', 'python', 'api', 'ukrainian'],
+    'docx-to-mp3-ukrainian-voice-subtitles': ['tts', 'python', 'automation', 'tutorial'],
     'youtube-subtitles-in-ukrainian': ['youtube', 'python', 'api', 'ai'],
     'mcp-document-tools-for-ai-agents': ['mcp', 'ai', 'python', 'tutorial'],
     'ukrainian-documents-to-markdown-5-actors-compared': ['ocr', 'pdf', 'rag', 'python'],
