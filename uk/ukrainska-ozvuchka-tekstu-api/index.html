@@ -42,7 +42,7 @@ run = client.actor(&quot;ai_admin/text-to-speech&quot;).call(run_input={
     &quot;format&quot;: &quot;mp3&quot;,                 # mp3, wav або ogg
     &quot;subtitles&quot;: True,               # SRT і VTT, безкоштовно
 })
-item = next(client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items())
+item = next(client.dataset(run.default_dataset_id).iterate_items())
 print(item[&quot;durationSeconds&quot;], item[&quot;audioUrl&quot;], item[&quot;srtUrl&quot;])
 </code></pre>
 <p>Замість <code>text</code> можна передати <code>sources</code> - посилання на файли TXT, Markdown, HTML, DOCX чи PDF (з текстовим шаром),

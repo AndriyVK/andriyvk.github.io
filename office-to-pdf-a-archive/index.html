@@ -40,7 +40,7 @@ run = client.actor(&quot;ai_admin/office-to-pdf&quot;).call(run_input={
     &quot;pdfA&quot;: True,          # PDF/A-2b instead of a plain PDF
     &quot;mergeIntoOne&quot;: True,  # also one merged.pdf in input order (free)
 })
-for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
+for item in client.dataset(run.default_dataset_id).iterate_items():
     print(item.get(&quot;fileName&quot;, &quot;merged&quot;), item[&quot;pages&quot;], &quot;pages&quot;, item[&quot;pdfUrl&quot;])
 </code></pre>
 <p>The two sample files are public, so the code runs as is. Formats: DOCX, DOC, ODT, RTF, TXT, HTML, XLSX, XLS, ODS,

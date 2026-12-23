@@ -47,7 +47,7 @@ run = client.actor("ai_admin/video-frame-extractor").call(run_input={
     "mode": "scenes",
     "skipBlankFrames": True,
 })
-frames = [f["url"] for item in client.dataset(run["defaultDatasetId"]).iterate_items()
+frames = [f["url"] for item in client.dataset(run.default_dataset_id).iterate_items()
           for f in item["frames"]]
 # передайте `frames` обраній моделі зору як посилання на зображення
 ```

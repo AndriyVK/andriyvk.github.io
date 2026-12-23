@@ -30,7 +30,7 @@ run = client.actor("ai_admin/google-news-scraper").call(run_input={
     "articleDetails": True,
     "fullText": True,
 })
-for item in client.dataset(run["defaultDatasetId"]).iterate_items():
+for item in client.dataset(run.default_dataset_id).iterate_items():
     print(item["edition"], item["source"], item["url"])
 ```
 

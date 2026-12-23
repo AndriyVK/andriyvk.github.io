@@ -31,7 +31,7 @@ run = client.actor("ai_admin/office-to-pdf").call(run_input={
     "pdfA": True,          # PDF/A-2b замість звичайного PDF
     "mergeIntoOne": True,  # ще й один merged.pdf у порядку списку (безкоштовно)
 })
-for item in client.dataset(run["defaultDatasetId"]).iterate_items():
+for item in client.dataset(run.default_dataset_id).iterate_items():
     print(item.get("fileName", "merged"), item["pages"], "сторінок", item["pdfUrl"])
 ```
 

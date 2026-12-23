@@ -26,7 +26,7 @@ run = client.actor("ai_admin/audio-transcriber").call(run_input={
     "wordTimestamps": True,
     "summarize": True,
 })
-for item in client.dataset(run["defaultDatasetId"]).iterate_items():
+for item in client.dataset(run.default_dataset_id).iterate_items():
     print(item["language"], item["text"])
     print(item["summary"]["actionItems"])
 ```

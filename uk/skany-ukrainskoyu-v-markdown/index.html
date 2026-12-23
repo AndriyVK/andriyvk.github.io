@@ -49,7 +49,7 @@ run = client.actor(&quot;ai_admin/document-to-markdown&quot;).call(run_input={
     &quot;includeTables&quot;: True,
     &quot;chunkSize&quot;: 800,           # символів у фрагменті, 0 - без фрагментів
 })
-for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
+for item in client.dataset(run.default_dataset_id).iterate_items():
     print(item[&quot;fileName&quot;], item[&quot;ocrPages&quot;], &quot;сторінок OCR&quot;)
     print(item[&quot;markdown&quot;])
 </code></pre>

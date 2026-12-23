@@ -120,7 +120,7 @@ run = client.actor("ai_admin/image-to-text-ocr").call(run_input={
     "sources": [{"url": "https://api.apify.com/v2/key-value-stores/FloomuI2DrQCJazY8/records/invoice-noisy-uk.png"}],
     "languages": ["ukr", "rus"],
 })
-for item in client.dataset(run["defaultDatasetId"]).iterate_items():
+for item in client.dataset(run.default_dataset_id).iterate_items():
     print(item["markdown"])
     print(item["tables"])
 ```

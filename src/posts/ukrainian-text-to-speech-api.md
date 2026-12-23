@@ -34,7 +34,7 @@ run = client.actor("ai_admin/text-to-speech").call(run_input={
     "format": "mp3",                 # mp3, wav or ogg
     "subtitles": True,               # SRT and VTT, free
 })
-item = next(client.dataset(run["defaultDatasetId"]).iterate_items())
+item = next(client.dataset(run.default_dataset_id).iterate_items())
 print(item["durationSeconds"], item["audioUrl"], item["srtUrl"])
 ```
 

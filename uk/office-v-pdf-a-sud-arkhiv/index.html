@@ -40,7 +40,7 @@ run = client.actor(&quot;ai_admin/office-to-pdf&quot;).call(run_input={
     &quot;pdfA&quot;: True,          # PDF/A-2b замість звичайного PDF
     &quot;mergeIntoOne&quot;: True,  # ще й один merged.pdf у порядку списку (безкоштовно)
 })
-for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
+for item in client.dataset(run.default_dataset_id).iterate_items():
     print(item.get(&quot;fileName&quot;, &quot;merged&quot;), item[&quot;pages&quot;], &quot;сторінок&quot;, item[&quot;pdfUrl&quot;])
 </code></pre>
 <p>Два файли-зразки публічні, тож код працює як є. Формати: DOCX, DOC, ODT, RTF, TXT, HTML, XLSX, XLS, ODS, CSV, PPTX,

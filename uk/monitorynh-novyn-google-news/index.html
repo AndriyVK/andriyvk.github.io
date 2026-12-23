@@ -40,7 +40,7 @@ run = client.actor(&quot;ai_admin/google-news-scraper&quot;).call(run_input={
     &quot;articleDetails&quot;: True,
     &quot;fullText&quot;: True,
 })
-for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
+for item in client.dataset(run.default_dataset_id).iterate_items():
     print(item[&quot;edition&quot;], item[&quot;source&quot;], item[&quot;url&quot;])
 </code></pre>
 <p>Запуск тривав 9 секунд і повернув 19 статей: 10 з українського видання і 9 з російського, без повторів. Кожна з

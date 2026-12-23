@@ -25,7 +25,7 @@ run = client.actor("ai_admin/video-frame-extractor").call(run_input={
     "skipBlankFrames": True,
     "contactSheet": True,
 })
-for item in client.dataset(run["defaultDatasetId"]).iterate_items():
+for item in client.dataset(run.default_dataset_id).iterate_items():
     for frame in item["frames"]:
         print(frame["timecode"], frame["url"])
     print(item["contactSheetUrl"])

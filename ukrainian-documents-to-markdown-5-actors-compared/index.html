@@ -284,7 +284,7 @@ run = client.actor(&quot;ai_admin/document-to-markdown&quot;).call(run_input={
     &quot;sources&quot;: [{&quot;url&quot;: &quot;https://api.apify.com/v2/key-value-stores/FloomuI2DrQCJazY8/records/scan-noisy-borderless-uk.pdf&quot;}],
     &quot;ocrLanguages&quot;: [&quot;ukr&quot;],
 })
-for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
+for item in client.dataset(run.default_dataset_id).iterate_items():
     print(item[&quot;markdown&quot;])
     print(item[&quot;tables&quot;])
 </code></pre>

@@ -45,7 +45,7 @@ run = client.actor("ai_admin/document-to-markdown").call(run_input={
     "includeTables": True,
     "chunkSize": 800,           # characters per chunk, 0 = no chunks
 })
-for item in client.dataset(run["defaultDatasetId"]).iterate_items():
+for item in client.dataset(run.default_dataset_id).iterate_items():
     print(item["fileName"], item["ocrPages"], "OCR pages")
     print(item["markdown"])
 ```

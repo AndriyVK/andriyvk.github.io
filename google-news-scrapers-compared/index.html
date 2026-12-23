@@ -169,7 +169,7 @@ run = client.actor(&quot;ai_admin/google-news-scraper&quot;).call(run_input={
     &quot;fullText&quot;: True,
     &quot;sortBy&quot;: &quot;relevance&quot;,
 })
-for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
+for item in client.dataset(run.default_dataset_id).iterate_items():
     print(item[&quot;source&quot;], item[&quot;wordCount&quot;], item[&quot;url&quot;])
 </code></pre>
 <p>More ideas - a morning digest, Ukrainian and Russian coverage side by side, a news dataset for RAG - are in

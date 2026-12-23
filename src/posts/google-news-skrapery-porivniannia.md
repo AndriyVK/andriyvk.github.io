@@ -97,7 +97,7 @@ run = client.actor("ai_admin/google-news-scraper").call(run_input={
     "fullText": True,
     "sortBy": "relevance",
 })
-for item in client.dataset(run["defaultDatasetId"]).iterate_items():
+for item in client.dataset(run.default_dataset_id).iterate_items():
     print(item["source"], item["wordCount"], item["url"])
 ```
 
