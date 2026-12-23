@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кадри з посилання TikTok для аналізу ШІ - один виклик API, сцена за сценою</title>
+<meta name="description" content="Вставте посилання TikTok і отримайте кадр на кожній зміні сцени з таймкодами та одним аркушем-зведенням - готово для моделі із зором або сценарію n8n. Справжній запуск на TikTok NASA, із ціною.">
+<link rel="canonical" href="https://andriyvk.github.io/uk/kadry-z-tiktok-dlia-shi/"><link rel="alternate" hreflang="uk" href="https://andriyvk.github.io/uk/kadry-z-tiktok-dlia-shi/"><link rel="alternate" hreflang="en" href="https://andriyvk.github.io/tiktok-video-frames-for-ai/">
+<meta property="og:title" content="Кадри з посилання TikTok для аналізу ШІ - один виклик API, сцена за сценою">
+<meta property="og:description" content="Вставте посилання TikTok і отримайте кадр на кожній зміні сцени з таймкодами та одним аркушем-зведенням - готово для моделі із зором або сценарію n8n. Справжній запуск на TikTok NASA, із ціною.">
+<meta property="og:url" content="https://andriyvk.github.io/uk/kadry-z-tiktok-dlia-shi/">
+<meta property="og:type" content="article">
+<link rel="alternate" type="application/rss+xml" title="AndriyVK Tools" href="https://andriyvk.github.io/feed.xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Кадри з посилання TikTok для аналізу ШІ - один виклик API, сцена за сценою", "description": "Вставте посилання TikTok і отримайте кадр на кожній зміні сцени з таймкодами та одним аркушем-зведенням - готово для моделі із зором або сценарію n8n. Справжній запуск на TikTok NASA, із ціною.", "datePublished": "2026-12-23", "inLanguage": "uk", "author": {"@type": "Person", "name": "AndriyVK", "url": "https://github.com/AndriyVK"}}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/uk/">AndriyVK Tools</a>
+<nav><a href="/tiktok-video-frames-for-ai/">English</a> <a href="https://github.com/AndriyVK/-apify-document-tools">GitHub</a></nav></header>
+<main>
+<article><p class="date">23.12.2026</p><h1>Кадри з посилання TikTok для аналізу ШІ - один виклик API, сцена за сценою</h1><p class="lead">Вставте посилання TikTok і отримайте кадр на кожній зміні сцени з таймкодами та одним аркушем-зведенням - готово для моделі із зором або сценарію n8n. Справжній запуск на TikTok NASA, із ціною.</p><p>Щоб модель ШІ «подивилася» TikTok, спершу потрібні кадри: модель із зором приймає зображення, а не посилання на
+сторінку. Тут посилання TikTok перетворюється на кадр на кожній зміні сцени з таймкодами - одним викликом API.
+Запуск нижче зроблено 23 грудня 2026 року.</p>
+<blockquote>
+<p>Розкриття: інструмент, який тут використано, <a href="https://apify.com/ai_admin/video-frame-extractor">Video Frame Extractor</a>
+на Apify, зробив я.</p>
+</blockquote>
+<h2 id="_1">Виклик</h2>
+<pre><code class="language-python">from apify_client import ApifyClient
+
+client = ApifyClient(&quot;&lt;YOUR_APIFY_TOKEN&gt;&quot;)
+run = client.actor(&quot;ai_admin/video-frame-extractor&quot;).call(run_input={
+    &quot;sources&quot;: [{&quot;url&quot;: &quot;https://www.tiktok.com/@nasa/video/7698805564884733198&quot;}],
+    &quot;mode&quot;: &quot;scenes&quot;,          # кадр на кожній зміні сцени
+    &quot;skipBlankFrames&quot;: True,   # без чорних і однотонних переходів
+    &quot;maxWidth&quot;: 720,           # менші зображення для моделі
+    &quot;contactSheet&quot;: True,      # одне зображення з усіма кадрами, безкоштовно
+})
+for item in client.dataset(run.default_dataset_id).iterate_items():
+    print(item[&quot;sceneCount&quot;], item[&quot;contactSheetUrl&quot;])
+    for f in item[&quot;frames&quot;]:
+        print(f[&quot;timecode&quot;], f[&quot;url&quot;])
+</code></pre>
+<p>Посилання передається як є. Так само працюють посилання на відео Facebook і прямі файли відео (MP4, MOV, WebM та
+інші), а також посилання «Поділитися» з Google Drive і Dropbox.</p>
+<h2 id="_2">Справжній результат</h2>
+<pre><code class="language-text">duration: 45.8 s   1080 x 1920   frames: 27   sceneCount: 27   run: 37 s
+00:00:00.700  00:00:03.467  00:00:04.600  00:00:05.533  00:00:07.767  ...  00:00:44.133
+</code></pre>
+<p>Перший ряд аркуша-зведення, який повернувся із запуском (відео NASA, суспільне надбання):</p>
+<p><img alt="Аркуш-зведення: кадри з TikTok NASA з таймкодами" src="/assets/img/tiktok-frames-nasa.jpg" /></p>
+<p>У кожного кадру своє посилання, час і номер сцени, тож відповідь моделі можна прив'язати до точного моменту відео.</p>
+<h2 id="n8n">У модель із зором або n8n</h2>
+<ul>
+<li><strong>Один запит на відео:</strong> надішліть <code>contactSheetUrl</code> моделі із зором і спитайте, що відбувається у відео - одне
+  зображення вміщує всю історію з таймкодами.</li>
+<li><strong>Один запит на сцену:</strong> пройдіться по <code>frames</code>, коли потрібні деталі кожного плану.</li>
+<li><strong>n8n або Make:</strong> викликайте Actor вузлом Apify з тим самим входом; посилання на кадри йдуть одразу в наступний вузол.</li>
+<li><strong>ШІ-агенти:</strong> <code>https://mcp.apify.com?tools=ai_admin/video-frame-extractor</code> додає його як інструмент MCP.</li>
+</ul>
+<p>Менше кадрів - одне налаштування: <code>"mode": "count", "frameCount": 6</code> дає шість рівномірних кадрів,
+<code>"mode": "interval"</code> - один кадр кожні N секунд.</p>
+<h2 id="_3">Ціна</h2>
+<p>За прайсом: $0,0025 за кадр на безкоштовному плані ($0,002 і $0,0015 на платних) плюс $0,001 за кожну розпочату
+хвилину в режимі сцен. Аркуш-зведення безкоштовний. Запуск вище - 27 кадрів із 46-секундного TikTok - близько $0,069
+на безкоштовному плані; шість кадрів у режимі count коштували б $0,015.</p>
+<h2 id="_4">Спробуйте за дві хвилини</h2>
+<ol>
+<li>Відкрийте <a href="https://apify.com/ai_admin/video-frame-extractor">Video Frame Extractor</a> і натисніть <strong>Try for free</strong>.</li>
+<li>Вставте посилання TikTok у <strong>Sources</strong>, виберіть <strong>scenes</strong> і натисніть <strong>Start</strong>.</li>
+<li>Безкоштовний план Apify щомісяця дає $5 - цього вистачить для ваших власних відео.</li>
+</ol>
+<p>Який TikTok ви першим передали б ШІ?</p></article>
+</main>
+<footer><p>Кожну інструкцію перевірено на справжніх файлах. Apify Actors, про які тут ідеться, зробив я; їхній код відкритий на GitHub.</p>
+<p><a href="https://apify.com/ai_admin">Apify Store</a> · <a href="https://github.com/AndriyVK/-apify-document-tools">GitHub</a> · <a href="/feed.xml">RSS</a></p></footer>
+<script data-goatcounter="https://andriyvk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

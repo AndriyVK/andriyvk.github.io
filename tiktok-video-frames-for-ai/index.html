@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frames from a TikTok link for AI analysis - one API call, scene by scene</title>
+<meta name="description" content="Paste a TikTok link and get a still frame at every scene change, with timecodes and one contact sheet - ready for a vision model or an n8n workflow. A real run on a NASA TikTok, with the price.">
+<link rel="canonical" href="https://andriyvk.github.io/tiktok-video-frames-for-ai/"><link rel="alternate" hreflang="en" href="https://andriyvk.github.io/tiktok-video-frames-for-ai/"><link rel="alternate" hreflang="uk" href="https://andriyvk.github.io/uk/kadry-z-tiktok-dlia-shi/">
+<meta property="og:title" content="Frames from a TikTok link for AI analysis - one API call, scene by scene">
+<meta property="og:description" content="Paste a TikTok link and get a still frame at every scene change, with timecodes and one contact sheet - ready for a vision model or an n8n workflow. A real run on a NASA TikTok, with the price.">
+<meta property="og:url" content="https://andriyvk.github.io/tiktok-video-frames-for-ai/">
+<meta property="og:type" content="article">
+<link rel="alternate" type="application/rss+xml" title="AndriyVK Tools" href="https://andriyvk.github.io/feed.xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Frames from a TikTok link for AI analysis - one API call, scene by scene", "description": "Paste a TikTok link and get a still frame at every scene change, with timecodes and one contact sheet - ready for a vision model or an n8n workflow. A real run on a NASA TikTok, with the price.", "datePublished": "2026-12-23", "inLanguage": "en", "author": {"@type": "Person", "name": "AndriyVK", "url": "https://github.com/AndriyVK"}}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">AndriyVK Tools</a>
+<nav><a href="/uk/kadry-z-tiktok-dlia-shi/">Українською</a> <a href="https://github.com/AndriyVK/-apify-document-tools">GitHub</a></nav></header>
+<main>
+<article><p class="date">23.12.2026</p><h1>Frames from a TikTok link for AI analysis - one API call, scene by scene</h1><p class="lead">Paste a TikTok link and get a still frame at every scene change, with timecodes and one contact sheet - ready for a vision model or an n8n workflow. A real run on a NASA TikTok, with the price.</p><p>To let an AI model "watch" a TikTok, you first need its frames: a vision model takes pictures, not a page link. This
+guide turns a TikTok link into a frame at every scene change, with timecodes, in one API call. The run below is from
+23 December 2026.</p>
+<blockquote>
+<p>Disclosure: I built the tool used here, <a href="https://apify.com/ai_admin/video-frame-extractor">Video Frame Extractor</a>
+on Apify.</p>
+</blockquote>
+<h2 id="the-call">The call</h2>
+<pre><code class="language-python">from apify_client import ApifyClient
+
+client = ApifyClient(&quot;&lt;YOUR_APIFY_TOKEN&gt;&quot;)
+run = client.actor(&quot;ai_admin/video-frame-extractor&quot;).call(run_input={
+    &quot;sources&quot;: [{&quot;url&quot;: &quot;https://www.tiktok.com/@nasa/video/7698805564884733198&quot;}],
+    &quot;mode&quot;: &quot;scenes&quot;,          # a frame at every scene change
+    &quot;skipBlankFrames&quot;: True,   # no black or flat fades
+    &quot;maxWidth&quot;: 720,           # smaller images for the model
+    &quot;contactSheet&quot;: True,      # one image with all frames, free
+})
+for item in client.dataset(run.default_dataset_id).iterate_items():
+    print(item[&quot;sceneCount&quot;], item[&quot;contactSheetUrl&quot;])
+    for f in item[&quot;frames&quot;]:
+        print(f[&quot;timecode&quot;], f[&quot;url&quot;])
+</code></pre>
+<p>The link goes in as it is. Facebook video links and direct video files (MP4, MOV, WebM and others) work the same way,
+and so do share links from Google Drive and Dropbox.</p>
+<h2 id="the-real-output">The real output</h2>
+<pre><code class="language-text">duration: 45.8 s   1080 x 1920   frames: 27   sceneCount: 27   run: 37 s
+00:00:00.700  00:00:03.467  00:00:04.600  00:00:05.533  00:00:07.767  ...  00:00:44.133
+</code></pre>
+<p>The first row of the contact sheet that came back with the run (NASA video, public domain):</p>
+<p><img alt="Contact sheet: frames from a NASA TikTok with timecodes" src="/assets/img/tiktok-frames-nasa.jpg" /></p>
+<p>Each frame has its own URL, its time and its scene number, so a model's answer can point back to the exact moment in
+the video.</p>
+<h2 id="into-a-vision-model-or-n8n">Into a vision model or n8n</h2>
+<ul>
+<li><strong>One request per video:</strong> send <code>contactSheetUrl</code> to a vision model and ask what happens in the video - one image
+  holds the whole story with timecodes.</li>
+<li><strong>One request per scene:</strong> loop over <code>frames</code> when you need details from each shot.</li>
+<li><strong>n8n or Make:</strong> call the Actor from the Apify node with the same input; the frame URLs go straight into the next
+  node.</li>
+<li><strong>AI agents:</strong> <code>https://mcp.apify.com?tools=ai_admin/video-frame-extractor</code> adds it as an MCP tool.</li>
+</ul>
+<p>Fewer frames are one setting away: <code>"mode": "count", "frameCount": 6</code> gives six evenly spaced frames,
+<code>"mode": "interval"</code> gives one every N seconds.</p>
+<h2 id="price">Price</h2>
+<p>By the price list: $0.0025 per frame on the free plan ($0.002 and $0.0015 on paid plans), plus $0.001 per started
+minute in scene mode. The contact sheet is free. The run above - 27 frames from a 46-second TikTok - is about
+$0.069 on the free plan; six frames in count mode would be $0.015.</p>
+<h2 id="try-it-in-two-minutes">Try it in two minutes</h2>
+<ol>
+<li>Open <a href="https://apify.com/ai_admin/video-frame-extractor">Video Frame Extractor</a> and press <strong>Try for free</strong>.</li>
+<li>Paste a TikTok link into <strong>Sources</strong>, choose <strong>scenes</strong> and press <strong>Start</strong>.</li>
+<li>Apify's free plan includes $5 of usage every month - enough for your own videos.</li>
+</ol>
+<p>Which TikTok would you hand to an AI first?</p></article>
+</main>
+<footer><p>Every guide is tested on real files. I build the Apify Actors shown here; their source code is open on GitHub.</p>
+<p><a href="https://apify.com/ai_admin">Apify Store</a> · <a href="https://github.com/AndriyVK/-apify-document-tools">GitHub</a> · <a href="/feed.xml">RSS</a></p></footer>
+<script data-goatcounter="https://andriyvk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
