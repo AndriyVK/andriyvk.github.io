@@ -45,8 +45,8 @@ run = client.actor(&quot;ai_admin/text-to-speech&quot;).call(run_input={
 item = next(client.dataset(run.default_dataset_id).iterate_items())
 print(item[&quot;durationSeconds&quot;], item[&quot;audioUrl&quot;], item[&quot;srtUrl&quot;])
 </code></pre>
-<p>Замість <code>text</code> можна передати <code>sources</code> - посилання на файли TXT, Markdown, HTML, DOCX чи PDF (з текстовим шаром),
-по одному аудіофайлу на кожен.</p>
+<p>Замість <code>text</code> можна передати <code>sources</code> - посилання на файли TXT, Markdown, HTML, DOCX чи PDF,
+по одному аудіофайлу на кожен. Повний приклад із файлами Word і PDF: <a href="/uk/ozvuchka-docx-pdf-mp3-subtytry/">DOCX або PDF у MP3 із субтитрами</a>.</p>
 <h2 id="_3">Справжній результат</h2>
 <pre><code class="language-text">voice: uk_UA-tetiana-high   characters: 120   sentences: 3   durationSeconds: 10.59
 </code></pre>
@@ -66,21 +66,12 @@ print(item[&quot;durationSeconds&quot;], item[&quot;audioUrl&quot;], item[&quot;
 <p>Увесь запуск зайняв 30 секунд, переважно запуск контейнера. Орієнтир: 750-900 знаків - це хвилина мовлення.</p>
 <h2 id="_4">Ціна</h2>
 <p>За кожну розпочату хвилину звуку: <strong>$40 за 1000 хвилин для голосів <code>high</code></strong> (4 центи за хвилину) і $10 за 1000 для
-голосів <code>medium</code>/<code>low</code>. Усі три українські голоси - <code>high</code>. Кожен запуск - ще $0,006. Зразок вище - одна розпочата хвилина, 4,6 цента разом із запуском. Субтитри
+голосів <code>medium</code>/<code>low</code>. Українські голоси: <code>tetiana</code>, <code>mykyta</code> і <code>oleksa</code> якості <code>high</code> і <code>mykyta</code> якості <code>medium</code>. Кожен запуск - ще $0,006. Зразок вище - одна розпочата хвилина, 4,6 цента разом із запуском. Субтитри
 безкоштовні.</p>
-<h2 id="_5">Обмеження</h2>
-<ul>
-<li>Числа, скорочення й іншомовні слова читаються за правилами голосу і можуть звучати дивно: пишіть «двадцять п'ять»
-  або перевіряйте, як звучить «25».</li>
-<li>Скановані PDF без текстового шару не читаються - спершу OCR (див.
-  <a href="/uk/skany-ukrainskoyu-v-markdown/">Скани українською - у Markdown</a>).</li>
-<li>Це синтезований голос. Для чернетки аудіокниги чи доступності - добре; для фінального релізу професійний диктор
-  поки кращий.</li>
-</ul>
 <h2 id="-">Для ШІ-агентів</h2>
 <p><code>https://mcp.apify.com?tools=ai_admin/text-to-speech</code> додає голос як інструмент MCP - агент може написати текст і
 віддати готовий звук.</p>
-<h2 id="_6">Спробувати за дві хвилини</h2>
+<h2 id="_5">Спробувати за дві хвилини</h2>
 <ol>
 <li>Відкрийте <a href="https://apify.com/ai_admin/text-to-speech">Text to Speech</a> і натисніть <strong>Try for free</strong>.</li>
 <li>Поле вводу вже заповнене робочим прикладом: натисніть <strong>Start</strong> або вставте власний текст.</li>

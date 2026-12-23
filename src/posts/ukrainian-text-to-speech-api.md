@@ -38,8 +38,8 @@ item = next(client.dataset(run.default_dataset_id).iterate_items())
 print(item["durationSeconds"], item["audioUrl"], item["srtUrl"])
 ```
 
-Instead of `text` you can pass `sources`: links to TXT, Markdown, HTML, DOCX or PDF files (with a text layer), one
-audio file each.
+Instead of `text` you can pass `sources`: links to TXT, Markdown, HTML, DOCX or PDF files, one
+audio file each. A full example with a Word and a PDF file: [DOCX or PDF to MP3 with subtitles](/docx-to-mp3-ukrainian-voice-subtitles/).
 
 ## The real output
 
@@ -69,17 +69,8 @@ of speech.
 ## Price
 
 Per started minute of audio: **$40 per 1,000 minutes with the `high` voices** (4 cents a minute) and $10 per 1,000
-with `medium`/`low` voices. All three Ukrainian voices are `high`. Each run adds $0.006. The sample above is one started minute - 4.6 cents with the run.
+with `medium`/`low` voices. Ukrainian voices: `tetiana`, `mykyta` and `oleksa` in `high` quality, and `mykyta` in `medium` quality. Each run adds $0.006. The sample above is one started minute - 4.6 cents with the run.
 Subtitles are free.
-
-## Limits
-
-- Numbers, abbreviations and foreign words are read by the voice's rules and may sound odd: write «двадцять п'ять»
-  or check how «25» sounds.
-- Scanned PDFs without a text layer are not read - run them through OCR first (see
-  [Ukrainian scans to Markdown](/ukrainian-scans-to-markdown/)).
-- It is a synthetic voice. For an audiobook it is fine for drafts and accessibility; a professional narrator is still
-  better for a final release.
 
 ## From an AI agent
 
