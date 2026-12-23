@@ -32,7 +32,8 @@ for item in client.dataset(run.default_dataset_id).iterate_items():
 ```
 
 The link goes in as it is. Facebook video links and direct video files (MP4, MOV, WebM and others) work the same way,
-and so do share links from Google Drive and Dropbox.
+and so do share links from Google Drive and Dropbox with access set to "Anyone with the link". TikTok and Facebook
+videos need to be public.
 
 ## The real output
 
@@ -41,7 +42,7 @@ duration: 45.8 s   1080 x 1920   frames: 27   sceneCount: 27   run: 37 s
 00:00:00.700  00:00:03.467  00:00:04.600  00:00:05.533  00:00:07.767  ...  00:00:44.133
 ```
 
-The first row of the contact sheet that came back with the run (NASA video, public domain):
+The top of the contact sheet that came back with the run (video: NASA):
 
 ![Contact sheet: frames from a NASA TikTok with timecodes](/assets/img/tiktok-frames-nasa.jpg)
 
@@ -51,11 +52,12 @@ the video.
 ## Into a vision model or n8n
 
 - **One request per video:** send `contactSheetUrl` to a vision model and ask what happens in the video - one image
-  holds the whole story with timecodes.
+  holds the whole story with timecodes. For small text inside the frames, send the frames themselves or fewer frames
+  per sheet.
 - **One request per scene:** loop over `frames` when you need details from each shot.
 - **n8n or Make:** call the Actor from the Apify node with the same input; the frame URLs go straight into the next
   node.
-- **AI agents:** `https://mcp.apify.com?tools=ai_admin/video-frame-extractor` adds it as an MCP tool.
+- **AI agents:** `https://mcp.apify.com?tools=ai_admin/video-frame-extractor` with your Apify token adds it as an MCP tool.
 
 Fewer frames are one setting away: `"mode": "count", "frameCount": 6` gives six evenly spaced frames,
 `"mode": "interval"` gives one every N seconds.

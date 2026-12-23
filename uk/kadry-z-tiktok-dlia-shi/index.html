@@ -42,21 +42,24 @@ for item in client.dataset(run.default_dataset_id).iterate_items():
         print(f[&quot;timecode&quot;], f[&quot;url&quot;])
 </code></pre>
 <p>Посилання передається як є. Так само працюють посилання на відео Facebook і прямі файли відео (MP4, MOV, WebM та
-інші), а також посилання «Поділитися» з Google Drive і Dropbox.</p>
+інші), а також посилання «Поділитися» з Google Drive і Dropbox з доступом «Усі, хто має посилання». Відео TikTok і
+Facebook мають бути публічними.</p>
 <h2 id="_2">Справжній результат</h2>
 <pre><code class="language-text">duration: 45.8 s   1080 x 1920   frames: 27   sceneCount: 27   run: 37 s
 00:00:00.700  00:00:03.467  00:00:04.600  00:00:05.533  00:00:07.767  ...  00:00:44.133
 </code></pre>
-<p>Перший ряд аркуша-зведення, який повернувся із запуском (відео NASA, суспільне надбання):</p>
+<p>Верх аркуша-зведення, який повернувся із запуском (відео: NASA):</p>
 <p><img alt="Аркуш-зведення: кадри з TikTok NASA з таймкодами" src="/assets/img/tiktok-frames-nasa.jpg" /></p>
 <p>У кожного кадру своє посилання, час і номер сцени, тож відповідь моделі можна прив'язати до точного моменту відео.</p>
 <h2 id="n8n">У модель із зором або n8n</h2>
 <ul>
 <li><strong>Один запит на відео:</strong> надішліть <code>contactSheetUrl</code> моделі із зором і спитайте, що відбувається у відео - одне
-  зображення вміщує всю історію з таймкодами.</li>
+  зображення вміщує всю історію з таймкодами. Для дрібного тексту в кадрах надсилайте самі кадри або менше кадрів
+  на аркуш.</li>
 <li><strong>Один запит на сцену:</strong> пройдіться по <code>frames</code>, коли потрібні деталі кожного плану.</li>
 <li><strong>n8n або Make:</strong> викликайте Actor вузлом Apify з тим самим входом; посилання на кадри йдуть одразу в наступний вузол.</li>
-<li><strong>ШІ-агенти:</strong> <code>https://mcp.apify.com?tools=ai_admin/video-frame-extractor</code> додає його як інструмент MCP.</li>
+<li><strong>ШІ-агенти:</strong> <code>https://mcp.apify.com?tools=ai_admin/video-frame-extractor</code> з вашим токеном Apify додає його як
+  інструмент MCP.</li>
 </ul>
 <p>Менше кадрів - одне налаштування: <code>"mode": "count", "frameCount": 6</code> дає шість рівномірних кадрів,
 <code>"mode": "interval"</code> - один кадр кожні N секунд.</p>
