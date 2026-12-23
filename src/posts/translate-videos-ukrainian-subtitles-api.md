@@ -26,7 +26,7 @@ run = client.actor("ai_admin/social-video-transcript").call(run_input={
     ],
     "translateTo": "uk",
 })
-for item in client.dataset(run["defaultDatasetId"]).iterate_items():
+for item in client.dataset(run.default_dataset_id).iterate_items():
     print(item["title"], item["translation"]["srtUrl"])
 ```
 

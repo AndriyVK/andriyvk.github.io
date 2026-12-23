@@ -27,7 +27,7 @@ run = client.actor("ai_admin/social-video-transcript").call(run_input={
     "translateTo": "uk",      # українська; є ще 20 мов
     "subtitles": True,        # SRT і VTT, оригінал і переклад (безкоштовно)
 })
-for item in client.dataset(run["defaultDatasetId"]).iterate_items():
+for item in client.dataset(run.default_dataset_id).iterate_items():
     print(item["title"], item["transcriptSource"])
     print(item["translation"]["text"])
     print(item["translation"]["srtUrl"])

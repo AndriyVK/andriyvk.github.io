@@ -37,7 +37,7 @@ run = client.actor(&quot;ai_admin/social-video-transcript&quot;).call(run_input=
     ],
     &quot;translateTo&quot;: &quot;uk&quot;,
 })
-for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
+for item in client.dataset(run.default_dataset_id).iterate_items():
     print(item[&quot;title&quot;], item[&quot;translation&quot;][&quot;srtUrl&quot;])
 </code></pre>
 <h2 id="_2">Що повернулося</h2>

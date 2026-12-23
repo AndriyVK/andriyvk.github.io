@@ -52,7 +52,7 @@ run = client.actor(&quot;ai_admin/video-frame-extractor&quot;).call(run_input={
     &quot;mode&quot;: &quot;scenes&quot;,
     &quot;skipBlankFrames&quot;: True,
 })
-frames = [f[&quot;url&quot;] for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items()
+frames = [f[&quot;url&quot;] for item in client.dataset(run.default_dataset_id).iterate_items()
           for f in item[&quot;frames&quot;]]
 # pass `frames` to the vision model of your choice as image URLs
 </code></pre>
