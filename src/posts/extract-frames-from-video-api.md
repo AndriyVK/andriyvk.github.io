@@ -99,8 +99,10 @@ for item in client.dataset(run.default_dataset_id).iterate_items():
 - **Long shots get a clear hint.** An interview, a lecture or a screen recording has no hard cuts. In scene mode such
   a video still returns its frame, with a note to lower `sceneThreshold` or switch to `interval`.
 - **Contact sheet for free.** One image with all frames and their timecodes, to check a video at a glance.
-- **Formats.** MP4, MOV, WebM (browser recordings included), MKV and AVI in; JPG, PNG or WebP out, with an optional
-  maximum width.
+- **Formats.** MP4, MOV, WebM (browser recordings included), MKV, AVI, FLV, MPG, TS and M2TS in; JPG, PNG or WebP
+  out, with an optional maximum width.
+- **The frame matches its timecode.** On 23 December 2026 I asked for the same five moments of one clip in TS, M2TS,
+  MPG, AVI and FLV and compared the images with the video itself: 25 of 25 frames matched the requested second.
 - **Links as you have them.** Public TikTok and Facebook videos, Google Drive and Dropbox share links ("Anyone with
   the link") go into `sources` as they are. A full example:
   [frames from a TikTok link](/tiktok-video-frames-for-ai/).
