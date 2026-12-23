@@ -1,4 +1,3 @@
----
 title: DOCX or PDF to MP3 with subtitles - a Ukrainian voice by API
 description: Send a link to a Word or PDF document and get an MP3 read by a Ukrainian neural voice plus SRT subtitles. A real run on a one-page memo - the call, the audio, the subtitles and the price.
 date: 2026-12-23

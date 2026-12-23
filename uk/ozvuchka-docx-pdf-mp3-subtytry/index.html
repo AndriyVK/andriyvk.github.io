@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DOCX або PDF у MP3 із субтитрами - український голос через API</title>
+<meta name="description" content="Надішліть посилання на документ Word або PDF і отримайте MP3, начитаний українським нейроголосом, та субтитри SRT. Справжній запуск на одній сторінці пам&#x27;ятки - виклик, аудіо, субтитри і ціна.">
+<link rel="canonical" href="https://andriyvk.github.io/uk/ozvuchka-docx-pdf-mp3-subtytry/"><link rel="alternate" hreflang="uk" href="https://andriyvk.github.io/uk/ozvuchka-docx-pdf-mp3-subtytry/"><link rel="alternate" hreflang="en" href="https://andriyvk.github.io/docx-to-mp3-ukrainian-voice-subtitles/">
+<meta property="og:title" content="DOCX або PDF у MP3 із субтитрами - український голос через API">
+<meta property="og:description" content="Надішліть посилання на документ Word або PDF і отримайте MP3, начитаний українським нейроголосом, та субтитри SRT. Справжній запуск на одній сторінці пам&#x27;ятки - виклик, аудіо, субтитри і ціна.">
+<meta property="og:url" content="https://andriyvk.github.io/uk/ozvuchka-docx-pdf-mp3-subtytry/">
+<meta property="og:type" content="article">
+<link rel="alternate" type="application/rss+xml" title="AndriyVK Tools" href="https://andriyvk.github.io/feed.xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "DOCX або PDF у MP3 із субтитрами - український голос через API", "description": "Надішліть посилання на документ Word або PDF і отримайте MP3, начитаний українським нейроголосом, та субтитри SRT. Справжній запуск на одній сторінці пам'ятки - виклик, аудіо, субтитри і ціна.", "datePublished": "2026-12-23", "inLanguage": "uk", "author": {"@type": "Person", "name": "AndriyVK", "url": "https://github.com/AndriyVK"}}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/uk/">AndriyVK Tools</a>
+<nav><a href="/docx-to-mp3-ukrainian-voice-subtitles/">English</a> <a href="https://github.com/AndriyVK/-apify-document-tools">GitHub</a></nav></header>
+<main>
+<article><p class="date">23.12.2026</p><h1>DOCX або PDF у MP3 із субтитрами - український голос через API</h1><p class="lead">Надішліть посилання на документ Word або PDF і отримайте MP3, начитаний українським нейроголосом, та субтитри SRT. Справжній запуск на одній сторінці пам&#x27;ятки - виклик, аудіо, субтитри і ціна.</p><p>Пам'ятка, інструкція чи розділ курсу часто існують лише як файл Word. Тут такий файл перетворюється на MP3,
+начитаний українським голосом, із субтитрами під кожне речення - одним викликом API, без копіювання тексту з
+документа. Запуск нижче зроблено 23 грудня 2026 року.</p>
+<blockquote>
+<p>Розкриття: інструмент, який тут використано, <a href="https://apify.com/ai_admin/text-to-speech">Text to Speech</a> на Apify,
+зробив я. Голоси працюють усередині нього (нейромоделі <a href="https://github.com/OHF-Voice/piper1-gpl">Piper</a>), тож
+жодного іншого сервісу і вашого ключа не потрібно.</p>
+</blockquote>
+<h2 id="_1">Спершу послухайте</h2>
+<p><audio controls preload="none" src="/assets/audio/tts-docx-mykyta.mp3"></audio></p>
+<p>Пам'ятка на одну сторінку «Пам'ятка: що зробити до відключення світла» (930 знаків, заголовок, три розділи зі
+списками), голос <code>uk_UA-mykyta-medium</code>, MP3. Файл саме такий, яким його повернув API.</p>
+<h2 id="_2">Виклик</h2>
+<pre><code class="language-python">from apify_client import ApifyClient
+
+client = ApifyClient(&quot;&lt;YOUR_APIFY_TOKEN&gt;&quot;)
+run = client.actor(&quot;ai_admin/text-to-speech&quot;).call(run_input={
+    &quot;sources&quot;: [
+        {&quot;url&quot;: &quot;https://example.com/memo.docx&quot;},   # один аудіофайл на посилання
+    ],
+    &quot;voice&quot;: &quot;uk_UA-mykyta-medium&quot;,
+    &quot;format&quot;: &quot;mp3&quot;,          # mp3, wav або ogg
+    &quot;subtitles&quot;: True,        # SRT і VTT, безкоштовно
+})
+for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
+    print(item[&quot;durationSeconds&quot;], item[&quot;audioUrl&quot;], item[&quot;srtUrl&quot;])
+</code></pre>
+<p>Кожне посилання в <code>sources</code> - це об'єкт із полем <code>url</code>. Посилання «Поділитися» з Google Drive або Google Docs
+працює як є - відкрийте доступ «Усі, хто має посилання». Файл у вашому сховищі Apify теж підходить.</p>
+<h2 id="_3">Справжній результат</h2>
+<pre><code class="language-text">characters: 930   sentences: 16   durationSeconds: 80.23   truncated: false
+</code></pre>
+<p>Заголовки й пункти списків стали окремими реченнями з короткими паузами, тож пам'ятка звучить так, як читається з
+аркуша. Перші субтитри:</p>
+<pre><code class="language-text">1
+00:00:00,000 --&gt; 00:00:03,007
+Пам'ятка: що зробити до відключення світла
+
+2
+00:00:03,605 --&gt; 00:00:08,249
+Відключення простіше пережити, якщо підготуватися заздалегідь.
+
+3
+00:00:08,463 --&gt; 00:00:13,304
+Ця пам'ятка займає дві хвилини, а заощадити може цілий вечір.
+
+4
+00:00:13,903 --&gt; 00:00:15,551
+Заряд і зв'язок
+</code></pre>
+<p>Увесь запуск тривав 22 секунди.</p>
+<h2 id="_4">Назви і наголоси</h2>
+<p>Якщо голос вимовляє назву чи слово не так, додайте його в <code>pronunciations</code>, по одному на рядок:</p>
+<pre><code class="language-text">Nova Poshta = Нова Пошта
+замок = з+амок
+</code></pre>
+<p><code>+</code> ставиться перед наголошеною голосною. У субтитрах лишається початкове написання.</p>
+<h2 id="_5">Ціна</h2>
+<p>Голос <code>uk_UA-mykyta-medium</code> коштує $0,01 за кожну розпочату хвилину аудіо плюс плата за старт $0,0015 за ГБ пам'яті
+запуску. Субтитри безкоштовні. Ще три українські голоси якості <code>high</code> (<code>tetiana</code>, <code>mykyta</code>, <code>oleksa</code>) коштують $0,04
+за хвилину.</p>
+<h2 id="n8n-make-">З n8n, Make або ШІ-агента</h2>
+<p>Викликайте Actor вузлом Apify у n8n чи Make з тим самим входом. <code>https://mcp.apify.com?tools=ai_admin/text-to-speech</code>
+додає його як інструмент MCP, і агент може повернути озвучку документа, який щойно написав.</p>
+<h2 id="_6">Спробуйте за дві хвилини</h2>
+<ol>
+<li>Відкрийте <a href="https://apify.com/ai_admin/text-to-speech">Text to Speech</a> і натисніть <strong>Try for free</strong>.</li>
+<li>Вставте посилання на свій DOCX у <strong>Sources</strong>, виберіть <code>uk_UA-mykyta-medium</code> і натисніть <strong>Start</strong>.</li>
+<li>Безкоштовний план Apify щомісяця дає $5 - цього вистачить, щоб озвучити власні документи.</li>
+</ol>
+<p>Який документ ви озвучили б першим?</p></article>
+</main>
+<footer><p>Кожну інструкцію перевірено на справжніх файлах. Apify Actors, про які тут ідеться, зробив я; їхній код відкритий на GitHub.</p>
+<p><a href="https://apify.com/ai_admin">Apify Store</a> · <a href="https://github.com/AndriyVK/-apify-document-tools">GitHub</a> · <a href="/feed.xml">RSS</a></p></footer>
+<script data-goatcounter="https://andriyvk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
