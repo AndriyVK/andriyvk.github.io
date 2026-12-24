@@ -52,8 +52,8 @@ continues in the next column or on the next page stays one sentence.
 ## A Examples from WikiEval
 ```
 
-Subsections such as "3.1" get the next level. The first chunk holds the title and the abstract; from the introduction on,
-each chunk carries the section it comes from:
+Subsections such as "3.1" get the next level. Every chunk is labelled too: the first one, with
+the abstract, by the title of the paper, the others by their section:
 
 ```text
 index  heading                    characters
