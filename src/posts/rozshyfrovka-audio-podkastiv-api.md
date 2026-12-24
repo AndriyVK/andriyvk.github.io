@@ -12,6 +12,10 @@ pair: transcribe-audio-podcasts-api
 > Розкриття: інструмент зробив я, [Audio & Video Transcriber](https://apify.com/ai_admin/audio-transcriber) на Apify.
 > Код відкритий: [AndriyVK/-apify-document-tools](https://github.com/AndriyVK/-apify-document-tools).
 
+**Як запустити:** відкрийте [Audio & Video Transcriber](https://apify.com/ai_admin/audio-transcriber), натисніть **Try for free**, увійдіть або
+зареєструйтеся, вкажіть посилання на запис у полі **Audio or video URLs** і натисніть **Start**. Результат - на вкладці **Output**.
+Інтерфейс Apify англійський, тому назви кнопок тут такі, як на екрані.
+
 ## Один виклик
 
 ```python

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Домен, сертифікат і пошта магазину - перевірка всіх адрес одним запуском</title>
+<meta name="description" content="Як одним запуском дізнатися, коли спливають домени й сертифікати магазину та чи налаштовано пошту. Справжній запуск на чотирьох адресах, код для щоденного нагляду й ціна.">
+<link rel="canonical" href="https://andriyvk.github.io/uk/perevirka-domeniv-sertyfikativ-mahazynu/"><link rel="alternate" hreflang="uk" href="https://andriyvk.github.io/uk/perevirka-domeniv-sertyfikativ-mahazynu/">
+<meta property="og:title" content="Домен, сертифікат і пошта магазину - перевірка всіх адрес одним запуском">
+<meta property="og:description" content="Як одним запуском дізнатися, коли спливають домени й сертифікати магазину та чи налаштовано пошту. Справжній запуск на чотирьох адресах, код для щоденного нагляду й ціна.">
+<meta property="og:url" content="https://andriyvk.github.io/uk/perevirka-domeniv-sertyfikativ-mahazynu/">
+<meta property="og:type" content="article">
+<link rel="alternate" type="application/rss+xml" title="AndriyVK Tools" href="https://andriyvk.github.io/feed.xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Домен, сертифікат і пошта магазину - перевірка всіх адрес одним запуском", "description": "Як одним запуском дізнатися, коли спливають домени й сертифікати магазину та чи налаштовано пошту. Справжній запуск на чотирьох адресах, код для щоденного нагляду й ціна.", "datePublished": "2026-12-24", "inLanguage": "uk", "author": {"@type": "Person", "name": "AndriyVK", "url": "https://github.com/AndriyVK"}}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/uk/">AndriyVK Tools</a>
+<nav><a href="/">English</a> <a href="https://github.com/AndriyVK/-apify-document-tools">GitHub</a></nav></header>
+<main>
+<article><p class="date">24.12.2026</p><h1>Домен, сертифікат і пошта магазину - перевірка всіх адрес одним запуском</h1><p class="lead">Як одним запуском дізнатися, коли спливають домени й сертифікати магазину та чи налаштовано пошту. Справжній запуск на чотирьох адресах, код для щоденного нагляду й ціна.</p><p>Магазин може зникнути з інтернету через дрібницю: забули продовжити домен або сплив сертифікат. Тут усі ваші адреси
+перевіряються одним запуском: строк домену, сертифікат і поштові записи. Запуск нижче зроблено 24 грудня 2026 року.</p>
+<blockquote>
+<p>Розкриття: інструмент, який тут використано, <a href="https://apify.com/ai_admin/domain-whois-dns-ssl">Domain WHOIS, DNS &amp; SSL Checker</a>
+на Apify, зробив я. Код відкритий: <a href="https://github.com/AndriyVK/-apify-document-tools">AndriyVK/-apify-document-tools</a>.</p>
+</blockquote>
+<p><strong>Як запустити:</strong> відкрийте <a href="https://apify.com/ai_admin/domain-whois-dns-ssl">Domain WHOIS, DNS &amp; SSL Checker</a>, натисніть <strong>Try for free</strong>, увійдіть або
+зареєструйтеся, вкажіть свої домени у полі <strong>Domains</strong> і натисніть <strong>Start</strong>. Результат - на вкладці <strong>Output</strong>.
+Інтерфейс Apify англійський, тому назви кнопок тут такі, як на екрані.</p>
+<h2 id="-">Чотири адреси - чотири різні відповіді</h2>
+<p>Для прикладу я взяв два відомі сайти, тестовий сайт із навмисно простроченим сертифікатом і вигадану назву магазину.</p>
+<table>
+<thead>
+<tr>
+<th>Адреса</th>
+<th>Домен діє до</th>
+<th>Сертифікат</th>
+<th>Пошта</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>wikipedia.org</td>
+<td>13.01.2028, ще 385 днів</td>
+<td>дійсний, ще 68 днів</td>
+<td>MX, SPF і DMARC є</td>
+</tr>
+<tr>
+<td>prozorro.gov.ua</td>
+<td>10.11.2027, ще 321 день</td>
+<td>дійсний, ще 44 дні</td>
+<td>MX, SPF і DMARC є</td>
+</tr>
+<tr>
+<td>expired.badssl.com</td>
+<td>07.04.2027, ще 104 дні</td>
+<td><strong>прострочений</strong>: <code>certificate has expired</code></td>
+<td>записів немає</td>
+</tr>
+<tr>
+<td>moia-kramnytsia-2027.com.ua</td>
+<td><strong>не зареєстрований</strong></td>
+<td>-</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<p>Останній рядок теж корисний: так видно, чи вільна назва для нового магазину.</p>
+<h2 id="_1">Щоденний нагляд: що потребує уваги</h2>
+<pre><code class="language-python">from apify_client import ApifyClient
+
+client = ApifyClient(&quot;&lt;YOUR_APIFY_TOKEN&gt;&quot;)
+run = client.actor(&quot;ai_admin/domain-whois-dns-ssl&quot;).call(run_input={
+    &quot;domains&quot;: [&quot;wikipedia.org&quot;, &quot;prozorro.gov.ua&quot;, &quot;expired.badssl.com&quot;,
+                &quot;moia-kramnytsia-2027.com.ua&quot;],
+})
+for d in client.dataset(run.default_dataset_id).iterate_items():
+    reg, ssl = d[&quot;registration&quot;], d.get(&quot;ssl&quot;) or {}
+    if not reg[&quot;registered&quot;]:
+        print(d[&quot;domain&quot;], &quot;- домен вільний&quot;)
+        continue
+    if (reg.get(&quot;daysUntilExpiry&quot;) or 999) &lt; 30:
+        print(d[&quot;domain&quot;], &quot;- продовжте домен до&quot;, reg[&quot;expiresDate&quot;])
+    if not ssl.get(&quot;valid&quot;):
+        print(d[&quot;domain&quot;], &quot;- сертифікат:&quot;, ssl.get(&quot;verifyError&quot;))
+    elif ssl[&quot;daysLeft&quot;] &lt; 14:
+        print(d[&quot;domain&quot;], &quot;- сертифікат діє до&quot;, ssl[&quot;validTo&quot;])
+</code></pre>
+<p>Для цих чотирьох адрес код виводить:</p>
+<pre><code class="language-text">expired.badssl.com - сертифікат: certificate has expired
+moia-kramnytsia-2027.com.ua - домен вільний
+</code></pre>
+<p>Щоб перевірка йшла сама, збережіть її в Apify як задачу (Task) і додайте розклад (Schedule), наприклад щоранку.</p>
+<h2 id="_2">Навіщо магазину поштові записи</h2>
+<p>MX показує, куди приходять листи. SPF і DMARC підказують поштовим сервісам, що лист про замовлення справді від вас.
+У відповіді вони вже окремими полями <code>SPF</code> і <code>DMARC</code>.</p>
+<h2 id="_3">Ціна</h2>
+<p>Один домен - $0,0035 на безкоштовному плані й $0,0025-0,003 на платних, запуск додає $0,0005. Реєстрація, DNS і
+сертифікат входять в одну ціну. Чотири адреси з прикладу - $0,0145. Справедлива ціна, без прихованих доплат.</p>
+<p>Безкоштовний план Apify містить $5 щомісяця.</p>
+<p>Скільки адрес у вашого магазину, якщо порахувати пошту, блог і старі домени?</p></article>
+</main>
+<footer><p>Кожну інструкцію перевірено на справжніх файлах. Apify Actors, про які тут ідеться, зробив я; їхній код відкритий на GitHub.</p>
+<p><a href="https://apify.com/ai_admin">Apify Store</a> · <a href="https://github.com/AndriyVK/-apify-document-tools">GitHub</a> · <a href="/feed.xml">RSS</a></p></footer>
+<script data-goatcounter="https://andriyvk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

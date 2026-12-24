@@ -11,6 +11,10 @@ pair: scanned-price-list-to-csv
 > Розкриття: інструмент, який тут використано, [Document to Markdown for AI](https://apify.com/ai_admin/document-to-markdown)
 > на Apify, зробив я. Код відкритий: [AndriyVK/-apify-document-tools](https://github.com/AndriyVK/-apify-document-tools).
 
+**Як запустити:** відкрийте [Document to Markdown for AI](https://apify.com/ai_admin/document-to-markdown), натисніть **Try for free**, увійдіть або
+зареєструйтеся, вкажіть посилання на файл у полі **Document URLs** і натисніть **Start**. Результат - на вкладці **Output**.
+Інтерфейс Apify англійський, тому назви кнопок тут такі, як на екрані.
+
 ## Скан
 
 ![Скан прайс-листа: 14 товарів, пʼять стовпців](/assets/img/scanned-price-list.jpg)

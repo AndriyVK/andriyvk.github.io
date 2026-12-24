@@ -13,6 +13,10 @@ Actors для Google News в Apify Store, а також memo23 і мій, на �
 > Розкриття: один із п'яти - мій, [Google News Scraper](https://apify.com/ai_admin/google-news-scraper). Кожна цифра
 > нижче - зі справжнього запуску з тими самими запитами й опціями для всіх Actors.
 
+**Як запустити:** відкрийте [Google News Scraper](https://apify.com/ai_admin/google-news-scraper), натисніть **Try for free**, увійдіть або
+зареєструйтеся, вкажіть свій пошуковий запит у полі **Search queries** і натисніть **Start**. Результат - на вкладці **Output**.
+Інтерфейс Apify англійський, тому назви кнопок тут такі, як на екрані.
+
 ## Тест
 
 - Два запити: "artificial intelligence" у виданні США (`US:en`) і «штучний інтелект» в українському (`UA:uk`).

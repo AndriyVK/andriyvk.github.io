@@ -18,11 +18,11 @@ GOAT = ('<script data-goatcounter="https://andriyvk.goatcounter.com/count" '
         'async src="//gc.zgo.at/count.js"></script>')
 TEXT = {
     'en': {'home': 'Guides', 'tagline': 'Practical guides to open-source tools for documents, audio, video and the web - '
-           'with real outputs, prices and limits.', 'read': 'Read', 'other': 'Українською', 'posts': 'Guides',
+           'with real outputs and prices.', 'read': 'Read', 'other': 'Українською', 'posts': 'Guides',
            'tools': 'Tools', 'about': 'Every guide is tested on real files. I build the Apify Actors shown here; '
            'their source code is open on GitHub.'},
     'uk': {'home': 'Інструкції', 'tagline': 'Практичні інструкції до відкритих інструментів для документів, звуку, '
-           'відео та вебу - з реальними результатами, цінами й обмеженнями.', 'read': 'Читати', 'other': 'English',
+           'відео та вебу - з реальними результатами й цінами.', 'read': 'Читати', 'other': 'English',
            'posts': 'Інструкції', 'tools': 'Інструменти', 'about': 'Кожну інструкцію перевірено на справжніх файлах. '
            'Apify Actors, про які тут ідеться, зробив я; їхній код відкритий на GitHub.'},
 }

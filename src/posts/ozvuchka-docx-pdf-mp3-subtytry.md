@@ -13,6 +13,10 @@ pair: docx-to-mp3-ukrainian-voice-subtitles
 > зробив я. Голоси працюють усередині нього (нейромоделі [Piper](https://github.com/OHF-Voice/piper1-gpl)), тож
 > жодного іншого сервісу і вашого ключа не потрібно.
 
+**Як запустити:** відкрийте [Text to Speech](https://apify.com/ai_admin/text-to-speech), натисніть **Try for free**, увійдіть або
+зареєструйтеся, вкажіть посилання на DOCX або PDF у полі **Document URLs (optional)** і натисніть **Start**. Результат - на вкладці **Output**.
+Інтерфейс Apify англійський, тому назви кнопок тут такі, як на екрані.
+
 ## Спершу послухайте
 
 <audio controls preload="none" src="/assets/audio/tts-docx-mykyta.mp3"></audio>

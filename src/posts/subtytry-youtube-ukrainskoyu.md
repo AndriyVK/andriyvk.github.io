@@ -16,6 +16,10 @@ pair: youtube-subtitles-in-ukrainian
 > Розкриття: інструмент, про який ідеться, - [Video Transcript & Translation](https://apify.com/ai_admin/social-video-transcript)
 > на Apify - зробив я. Код відкритий: [AndriyVK/-apify-document-tools](https://github.com/AndriyVK/-apify-document-tools).
 
+**Як запустити:** відкрийте [Video Transcript & Translation](https://apify.com/ai_admin/social-video-transcript), натисніть **Try for free**, увійдіть або
+зареєструйтеся, вкажіть посилання на відео у полі **Video URLs** і натисніть **Start**. Результат - на вкладці **Output**.
+Інтерфейс Apify англійський, тому назви кнопок тут такі, як на екрані.
+
 ## Виклик
 
 ```python

@@ -12,6 +12,10 @@ pair: tiktok-video-frames-for-ai
 > Розкриття: інструмент, який тут використано, [Video Frame Extractor](https://apify.com/ai_admin/video-frame-extractor)
 > на Apify, зробив я.
 
+**Як запустити:** відкрийте [Video Frame Extractor](https://apify.com/ai_admin/video-frame-extractor), натисніть **Try for free**, увійдіть або
+зареєструйтеся, вкажіть посилання на відео у полі **Video URLs** і натисніть **Start**. Результат - на вкладці **Output**.
+Інтерфейс Apify англійський, тому назви кнопок тут такі, як на екрані.
+
 ## Виклик
 
 ```python

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF-каталог і фото HEIC з iPhone - у JPG для магазину одним запуском</title>
+<meta name="description" content="Як перетворити сторінки PDF-каталогу постачальника й фото HEIC з iPhone на JPG потрібної ширини та забрати все одним ZIP. Справжній запуск, код і ціна.">
+<link rel="canonical" href="https://andriyvk.github.io/uk/pdf-kataloh-heic-u-foto-dlia-mahazynu/"><link rel="alternate" hreflang="uk" href="https://andriyvk.github.io/uk/pdf-kataloh-heic-u-foto-dlia-mahazynu/">
+<meta property="og:title" content="PDF-каталог і фото HEIC з iPhone - у JPG для магазину одним запуском">
+<meta property="og:description" content="Як перетворити сторінки PDF-каталогу постачальника й фото HEIC з iPhone на JPG потрібної ширини та забрати все одним ZIP. Справжній запуск, код і ціна.">
+<meta property="og:url" content="https://andriyvk.github.io/uk/pdf-kataloh-heic-u-foto-dlia-mahazynu/">
+<meta property="og:type" content="article">
+<link rel="alternate" type="application/rss+xml" title="AndriyVK Tools" href="https://andriyvk.github.io/feed.xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "PDF-каталог і фото HEIC з iPhone - у JPG для магазину одним запуском", "description": "Як перетворити сторінки PDF-каталогу постачальника й фото HEIC з iPhone на JPG потрібної ширини та забрати все одним ZIP. Справжній запуск, код і ціна.", "datePublished": "2026-12-24", "inLanguage": "uk", "author": {"@type": "Person", "name": "AndriyVK", "url": "https://github.com/AndriyVK"}}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/uk/">AndriyVK Tools</a>
+<nav><a href="/">English</a> <a href="https://github.com/AndriyVK/-apify-document-tools">GitHub</a></nav></header>
+<main>
+<article><p class="date">24.12.2026</p><h1>PDF-каталог і фото HEIC з iPhone - у JPG для магазину одним запуском</h1><p class="lead">Як перетворити сторінки PDF-каталогу постачальника й фото HEIC з iPhone на JPG потрібної ширини та забрати все одним ZIP. Справжній запуск, код і ціна.</p><p>Постачальник надіслав каталог у PDF, а фото товару зроблено на iPhone і збережено як HEIC. Для сторінки магазину
+зручніший JPG. Тут обидва файли перетворюються одним запуском. Запуск нижче зроблено 24 грудня 2026 року; каталог і
+фото я підготував для прикладу.</p>
+<blockquote>
+<p>Розкриття: інструмент, який тут використано, <a href="https://apify.com/ai_admin/pdf-image-converter">PDF to Image &amp; Image Converter</a>
+на Apify, зробив я. Код відкритий: <a href="https://github.com/AndriyVK/-apify-document-tools">AndriyVK/-apify-document-tools</a>.</p>
+</blockquote>
+<p><strong>Як запустити:</strong> відкрийте <a href="https://apify.com/ai_admin/pdf-image-converter">PDF to Image &amp; Image Converter</a>, натисніть <strong>Try for free</strong>, увійдіть або
+зареєструйтеся, вкажіть посилання на PDF чи фото у полі <strong>File URLs</strong> і натисніть <strong>Start</strong>. Результат - на вкладці <strong>Output</strong>.
+Інтерфейс Apify англійський, тому назви кнопок тут такі, як на екрані.</p>
+<h2 id="_1">Що вийшло</h2>
+<p><img alt="Дві сторінки каталогу й фото товару після перетворення на JPG" src="/assets/img/catalog-heic-to-jpg.jpg" /></p>
+<table>
+<thead>
+<tr>
+<th>Було</th>
+<th>Стало</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>supplier-catalog.pdf</code>, 2 сторінки</td>
+<td>2 файли JPG, 1200 x 1696</td>
+</tr>
+<tr>
+<td><code>IMG_0042.heic</code>, 3024 x 4032</td>
+<td>JPG, 1200 x 1600</td>
+</tr>
+<tr>
+<td>усе разом</td>
+<td><code>all-files.zip</code> з трьома файлами</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_2">Виклик</h2>
+<pre><code class="language-python">import urllib.request
+from apify_client import ApifyClient
+
+STORE = &quot;https://api.apify.com/v2/key-value-stores/avBU0IzNpOdeMQgfV/records/&quot;
+client = ApifyClient(&quot;&lt;YOUR_APIFY_TOKEN&gt;&quot;)
+run = client.actor(&quot;ai_admin/pdf-image-converter&quot;).call(run_input={
+    &quot;sources&quot;: [{&quot;url&quot;: STORE + &quot;supplier-catalog.pdf&quot;}, {&quot;url&quot;: STORE + &quot;IMG_0042.heic&quot;}],
+    &quot;outputFormat&quot;: &quot;jpg&quot;,
+    &quot;maxWidth&quot;: 1200,   # ширина для сторінки товару
+    &quot;zipAll&quot;: True,
+})
+for item in client.dataset(run.default_dataset_id).iterate_items():
+    for f in item[&quot;files&quot;]:
+        print(f[&quot;key&quot;], f[&quot;bytes&quot;])
+        urllib.request.urlretrieve(f[&quot;url&quot;], f[&quot;key&quot;])
+</code></pre>
+<pre><code class="language-text">0001-supplier-catalog-p0001.jpg 100675
+0001-supplier-catalog-p0002.jpg 96808
+0002-IMG_0042.jpg 56653
+all-files.zip 152799
+</code></pre>
+<h2 id="_3">Корисні налаштування</h2>
+<ul>
+<li><strong>PDF pages</strong> - потрібні сторінки каталогу, наприклад <code>1-3,5</code>.</li>
+<li><strong>DPI for PDF pages</strong> - 150 для сайту, 300 для друку.</li>
+<li><strong>Output format</strong> - PNG, JPG, WebP або TIFF; <code>pdf</code> збирає фото назад у PDF.</li>
+<li><strong>Max width (px)</strong> - однакова ширина для всіх фото магазину, пропорції зберігаються.</li>
+</ul>
+<p>Посилання «Копіювати» з Google Drive і Dropbox теж підходять, якщо доступ відкрито всім, хто має посилання.</p>
+<h2 id="_4">Ціна</h2>
+<p>Сторінка PDF або одне фото - $0,002, запуск додає $0,001 зі стандартною памʼяттю. ZIP входить у ціну. Приклад із трьома
+картинками - $0,007. Справедлива ціна, без прихованих доплат.</p>
+<p>Безкоштовний план Apify містить $5 щомісяця.</p>
+<p>Що у вас зараз лежить у PDF, хоча мало б бути на сторінці товару?</p></article>
+</main>
+<footer><p>Кожну інструкцію перевірено на справжніх файлах. Apify Actors, про які тут ідеться, зробив я; їхній код відкритий на GitHub.</p>
+<p><a href="https://apify.com/ai_admin">Apify Store</a> · <a href="https://github.com/AndriyVK/-apify-document-tools">GitHub</a> · <a href="/feed.xml">RSS</a></p></footer>
+<script data-goatcounter="https://andriyvk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

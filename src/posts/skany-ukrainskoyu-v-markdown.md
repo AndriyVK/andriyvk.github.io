@@ -12,6 +12,10 @@ pair: ukrainian-scans-to-markdown
 > Розкриття: інструмент, про який ідеться, - [Document to Markdown for AI](https://apify.com/ai_admin/document-to-markdown)
 > на Apify - зробив я. Його код відкритий: [AndriyVK/-apify-document-tools](https://github.com/AndriyVK/-apify-document-tools).
 
+**Як запустити:** відкрийте [Document to Markdown for AI](https://apify.com/ai_admin/document-to-markdown), натисніть **Try for free**, увійдіть або
+зареєструйтеся, вкажіть посилання на файл у полі **Document URLs** і натисніть **Start**. Результат - на вкладці **Output**.
+Інтерфейс Apify англійський, тому назви кнопок тут такі, як на екрані.
+
 ## Що ви отримуєте
 
 Один запис на документ: Markdown, кожна таблиця рядками клітинок, за бажанням - фрагменти з найближчим заголовком

@@ -13,6 +13,10 @@ pair: office-to-pdf-a-archive
 > Apify - зробив я. Усередині LibreOffice в контейнері. Код відкритий:
 > [AndriyVK/-apify-document-tools](https://github.com/AndriyVK/-apify-document-tools).
 
+**Як запустити:** відкрийте [Office to PDF Converter](https://apify.com/ai_admin/office-to-pdf), натисніть **Try for free**, увійдіть або
+зареєструйтеся, вкажіть посилання на документ у полі **Document URLs** і натисніть **Start**. Результат - на вкладці **Output**.
+Інтерфейс Apify англійський, тому назви кнопок тут такі, як на екрані.
+
 ## Один виклик - кілька файлів
 
 ```bash

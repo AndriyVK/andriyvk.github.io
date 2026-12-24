@@ -16,6 +16,10 @@ pair: google-news-monitoring-ukrainian-russian
 > Розкриття: інструмент зробив я, [Google News Scraper](https://apify.com/ai_admin/google-news-scraper) на Apify. Код
 > відкритий: [AndriyVK/-apify-document-tools](https://github.com/AndriyVK/-apify-document-tools).
 
+**Як запустити:** відкрийте [Google News Scraper](https://apify.com/ai_admin/google-news-scraper), натисніть **Try for free**, увійдіть або
+зареєструйтеся, вкажіть свій пошуковий запит у полі **Search queries** і натисніть **Start**. Результат - на вкладці **Output**.
+Інтерфейс Apify англійський, тому назви кнопок тут такі, як на екрані.
+
 ## Один запуск, дві мови
 
 ```python

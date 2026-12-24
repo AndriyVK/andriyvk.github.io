@@ -13,6 +13,10 @@ pair: extract-frames-from-video-api
 > Розкриття: інструмент зробив я, [Video Frame Extractor](https://apify.com/ai_admin/video-frame-extractor) на Apify.
 > Код відкритий: [AndriyVK/-apify-document-tools](https://github.com/AndriyVK/-apify-document-tools).
 
+**Як запустити:** відкрийте [Video Frame Extractor](https://apify.com/ai_admin/video-frame-extractor), натисніть **Try for free**, увійдіть або
+зареєструйтеся, вкажіть посилання на відео у полі **Video URLs** і натисніть **Start**. Результат - на вкладці **Output**.
+Інтерфейс Apify англійський, тому назви кнопок тут такі, як на екрані.
+
 ## Один виклик
 
 ```python

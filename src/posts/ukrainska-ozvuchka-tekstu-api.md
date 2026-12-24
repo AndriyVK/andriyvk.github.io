@@ -14,6 +14,10 @@ pair: ukrainian-text-to-speech-api
 > іншого сервісу чи вашого ключа не потрібно. Код відкритий:
 > [AndriyVK/-apify-document-tools](https://github.com/AndriyVK/-apify-document-tools).
 
+**Як запустити:** відкрийте [Text to Speech](https://apify.com/ai_admin/text-to-speech), натисніть **Try for free**, увійдіть або
+зареєструйтеся, вкажіть свій текст у полі **Text** і натисніть **Start**. Результат - на вкладці **Output**.
+Інтерфейс Apify англійський, тому назви кнопок тут такі, як на екрані.
+
 ## Спершу послухайте
 
 <audio controls preload="none" src="/assets/audio/tts-uk-tetiana.mp3"></audio>
