@@ -109,7 +109,7 @@ adds it as an MCP tool, so an agent can hand back the audio of a document it has
 ## Try it in two minutes
 
 1. Open [Text to Speech](https://apify.com/ai_admin/text-to-speech) and press **Try for free**.
-2. Put a link to your DOCX or PDF in **Sources**, pick `uk_UA-mykyta-medium` and press **Start**.
+2. Put a link to your DOCX or PDF in **Document URLs**, pick the voice **Ukrainian - Mykyta (fast)** and press **Start**.
 3. Apify's free plan includes $5 of usage every month - enough to voice your own documents.
 
 Which document would you turn into audio first?

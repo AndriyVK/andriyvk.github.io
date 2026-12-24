@@ -69,7 +69,7 @@ $0.069 on the free plan; six frames in count mode would be $0.015.
 ## Try it in two minutes
 
 1. Open [Video Frame Extractor](https://apify.com/ai_admin/video-frame-extractor) and press **Try for free**.
-2. Paste a TikTok link into **Sources**, choose **scenes** and press **Start**.
+2. Paste a TikTok link into **Video URLs**, choose the mode **Scene changes** and press **Start**.
 3. Apify's free plan includes $5 of usage every month - enough for your own videos.
 
 Which TikTok would you hand to an AI first?

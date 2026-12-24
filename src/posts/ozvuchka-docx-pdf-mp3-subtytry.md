@@ -109,7 +109,7 @@ WhatsApp, Viber, «Монобанк», «Приват 24», PDF і Google Drive.
 ## Спробуйте за дві хвилини
 
 1. Відкрийте [Text to Speech](https://apify.com/ai_admin/text-to-speech) і натисніть **Try for free**.
-2. Вставте посилання на свій DOCX або PDF у **Sources**, виберіть `uk_UA-mykyta-medium` і натисніть **Start**.
+2. Вставте посилання на свій DOCX або PDF у **Document URLs**, виберіть голос **Ukrainian - Mykyta (fast)** і натисніть **Start**.
 3. Безкоштовний план Apify щомісяця дає $5 - цього вистачить, щоб озвучити власні документи.
 
 Який документ ви озвучили б першим?

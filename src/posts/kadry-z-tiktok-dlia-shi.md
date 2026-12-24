@@ -68,7 +68,7 @@ duration: 45.8 s   1080 x 1920   frames: 27   sceneCount: 27   run: 37 s
 ## Спробуйте за дві хвилини
 
 1. Відкрийте [Video Frame Extractor](https://apify.com/ai_admin/video-frame-extractor) і натисніть **Try for free**.
-2. Вставте посилання TikTok у **Sources**, виберіть **scenes** і натисніть **Start**.
+2. Вставте посилання TikTok у **Video URLs**, виберіть режим **Scene changes** і натисніть **Start**.
 3. Безкоштовний план Apify щомісяця дає $5 - цього вистачить для ваших власних відео.
 
 Який TikTok ви першим передали б ШІ?
