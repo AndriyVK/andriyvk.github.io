@@ -100,7 +100,7 @@ with no hidden extras.
 ## Try it in two minutes
 
 1. Open [Document to Markdown for AI](https://apify.com/ai_admin/document-to-markdown) and press **Try for free**.
-2. Paste a link to a paper into **Sources**, set **chunkSize** and press **Start**.
+2. Paste a link to a paper into **Document URLs**, set **RAG chunk size** and press **Start**.
 3. Apify's free plan includes $5 of usage every month - enough for your own reading list.
 
 Which papers would you put into your knowledge base first?
