@@ -35,7 +35,7 @@ with open("price-list.csv", "w", newline="", encoding="utf-8-sig") as f:
 print(doc["warnings"])
 ```
 
-With `utf-8-sig` and `;`, Excel with Ukrainian regional settings opens the file with letters and columns in place.
+`utf-8-sig` tells Excel the encoding, and `;` is the list separator in Ukrainian regional settings.
 
 ## What came back
 

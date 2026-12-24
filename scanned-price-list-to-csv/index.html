@@ -43,7 +43,7 @@ with open(&quot;price-list.csv&quot;, &quot;w&quot;, newline=&quot;&quot;, encod
         csv.writer(f, delimiter=&quot;;&quot;).writerows(table)
 print(doc[&quot;warnings&quot;])
 </code></pre>
-<p>With <code>utf-8-sig</code> and <code>;</code>, Excel with Ukrainian regional settings opens the file with letters and columns in place.</p>
+<p><code>utf-8-sig</code> tells Excel the encoding, and <code>;</code> is the list separator in Ukrainian regional settings.</p>
 <h2 id="what-came-back">What came back</h2>
 <p>I prepared the page to look like a flatbed scan: tilted by about half a degree, with some noise. I compared every cell with the original:
 <strong>75 of 75 match</strong> - codes, names, units, prices and stock. The first rows, exactly as returned:</p>
