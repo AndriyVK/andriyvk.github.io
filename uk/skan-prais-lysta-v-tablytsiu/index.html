@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Скан прайс-листа в таблицю - рядки, ціни й артикули одним викликом API</title>
+<meta name="description" content="Як одним викликом API перетворити скан прайс-листа чи накладної на таблицю CSV. Справжній запуск на нахиленому скані з перевіркою кожної клітинки, код і ціна.">
+<link rel="canonical" href="https://andriyvk.github.io/uk/skan-prais-lysta-v-tablytsiu/"><link rel="alternate" hreflang="uk" href="https://andriyvk.github.io/uk/skan-prais-lysta-v-tablytsiu/"><link rel="alternate" hreflang="en" href="https://andriyvk.github.io/scanned-price-list-to-csv/">
+<meta property="og:title" content="Скан прайс-листа в таблицю - рядки, ціни й артикули одним викликом API">
+<meta property="og:description" content="Як одним викликом API перетворити скан прайс-листа чи накладної на таблицю CSV. Справжній запуск на нахиленому скані з перевіркою кожної клітинки, код і ціна.">
+<meta property="og:url" content="https://andriyvk.github.io/uk/skan-prais-lysta-v-tablytsiu/">
+<meta property="og:type" content="article">
+<link rel="alternate" type="application/rss+xml" title="AndriyVK Tools" href="https://andriyvk.github.io/feed.xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Скан прайс-листа в таблицю - рядки, ціни й артикули одним викликом API", "description": "Як одним викликом API перетворити скан прайс-листа чи накладної на таблицю CSV. Справжній запуск на нахиленому скані з перевіркою кожної клітинки, код і ціна.", "datePublished": "2026-12-24", "inLanguage": "uk", "author": {"@type": "Person", "name": "AndriyVK", "url": "https://github.com/AndriyVK"}}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/uk/">AndriyVK Tools</a>
+<nav><a href="/scanned-price-list-to-csv/">English</a> <a href="https://github.com/AndriyVK/-apify-document-tools">GitHub</a></nav></header>
+<main>
+<article><p class="date">24.12.2026</p><h1>Скан прайс-листа в таблицю - рядки, ціни й артикули одним викликом API</h1><p class="lead">Як одним викликом API перетворити скан прайс-листа чи накладної на таблицю CSV. Справжній запуск на нахиленому скані з перевіркою кожної клітинки, код і ціна.</p><p>Постачальник надсилає прайс сканом, а магазину потрібні рядки: артикул, назва, ціна, залишок. Тут така сторінка
+перетворюється на файл CSV одним викликом API. Запуск нижче зроблено 24 грудня 2026 року; постачальника й ціни вигадано.</p>
+<blockquote>
+<p>Розкриття: інструмент, який тут використано, <a href="https://apify.com/ai_admin/document-to-markdown">Document to Markdown for AI</a>
+на Apify, зробив я. Код відкритий: <a href="https://github.com/AndriyVK/-apify-document-tools">AndriyVK/-apify-document-tools</a>.</p>
+</blockquote>
+<h2 id="_1">Скан</h2>
+<p><img alt="Скан прайс-листа: 14 товарів, пʼять стовпців" src="/assets/img/scanned-price-list.jpg" /></p>
+<h2 id="_2">Виклик</h2>
+<pre><code class="language-python">import csv
+from apify_client import ApifyClient
+
+client = ApifyClient(&quot;&lt;YOUR_APIFY_TOKEN&gt;&quot;)
+run = client.actor(&quot;ai_admin/document-to-markdown&quot;).call(run_input={
+    &quot;sources&quot;: [{&quot;url&quot;: &quot;https://api.apify.com/v2/key-value-stores/avBU0IzNpOdeMQgfV/records/supplier-price-list.jpg&quot;}],
+    &quot;ocrLanguages&quot;: [&quot;ukr&quot;, &quot;eng&quot;],
+    &quot;codeAlphabet&quot;: &quot;latin&quot;,   # коди на зразок YA-1001
+})
+doc = next(client.dataset(run.default_dataset_id).iterate_items())
+
+with open(&quot;price-list.csv&quot;, &quot;w&quot;, newline=&quot;&quot;, encoding=&quot;utf-8-sig&quot;) as f:
+    for table in doc[&quot;tables&quot;]:
+        csv.writer(f, delimiter=&quot;;&quot;).writerows(table)
+print(doc[&quot;warnings&quot;])
+</code></pre>
+<p>З <code>utf-8-sig</code> і <code>;</code> файл одразу відкривається в Excel з українськими регіональними налаштуваннями: літери й стовпці на
+своїх місцях.</p>
+<h2 id="_3">Що повернулося</h2>
+<p>Сторінку я підготував як скан із планшетного сканера: нахил приблизно пів градуса і шум. Я звірив кожну клітинку з оригіналом: <strong>збіглися 75 із 75</strong> -
+артикули, назви, одиниці, ціни й залишки. Перші рядки, дослівно з відповіді:</p>
+<pre><code class="language-text">| Артикул | Назва | Од. | Ціна, грн | Залишок |
+| --- | --- | --- | --- | --- |
+| YA-1001 | Пряжа бавовна біла 50 г | шт | 68,50 | 140 |
+| YA-1002 | Пряжа бавовна синя 50 г | шт | 68,50 | 95 |
+| YA-1015 | Пряжа меринос сіра 100 г | шт | 214,00 | 38 |
+| HK-2030 | Гачок алюмінієвий 3,0 мм | шт | 42,00 | 60 |
+</code></pre>
+<p>Та сама таблиця є в полі <code>tables</code> рядками клітинок: для CSV, бази даних чи завантаження в магазин.</p>
+<h2 id="_4">Артикули: підкажіть абетку</h2>
+<p>Літери A, B, C, E, H, K, M, O, P, T і X однакові на вигляд у латиниці та кирилиці, а для бази магазину це різні знаки.
+Укажіть в <strong>Alphabet of article codes</strong> значення Latin або Cyrillic, і артикули повернуться саме цією абеткою. Артикули,
+на які варто глянути ще раз, названо в <code>warnings</code>: видно, звідки почати звірку зі сканом.</p>
+<h2 id="_5">Ціна</h2>
+<p>Сторінка скану коштує $0,004, запуск додає $0,001 зі стандартною памʼяттю. Ця сторінка - $0,005. Справедлива ціна, без
+прихованих доплат.</p>
+<h2 id="_6">Спробуйте за дві хвилини</h2>
+<ol>
+<li>Відкрийте <a href="https://apify.com/ai_admin/document-to-markdown">Document to Markdown for AI</a> і натисніть <strong>Try for free</strong>.</li>
+<li>Вставте посилання на скан у <strong>Document URLs</strong>, виберіть мови OCR і <strong>Alphabet of article codes</strong>, натисніть <strong>Start</strong>.</li>
+<li>Безкоштовний план Apify містить $5 щомісяця.</li>
+</ol>
+<p>Що ви завантажили б у магазин першим: прайс чи накладну?</p></article>
+</main>
+<footer><p>Кожну інструкцію перевірено на справжніх файлах. Apify Actors, про які тут ідеться, зробив я; їхній код відкритий на GitHub.</p>
+<p><a href="https://apify.com/ai_admin">Apify Store</a> · <a href="https://github.com/AndriyVK/-apify-document-tools">GitHub</a> · <a href="/feed.xml">RSS</a></p></footer>
+<script data-goatcounter="https://andriyvk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

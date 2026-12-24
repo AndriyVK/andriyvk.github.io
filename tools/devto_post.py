@@ -1,6 +1,7 @@
 import json, re, sys, urllib.request
 SITE = 'https://andriyvk.github.io'
 TAGS = {
+    'scanned-price-list-to-csv': ['ocr', 'python', 'automation', 'tutorial'],
     'research-pdf-to-markdown-for-rag': ['rag', 'pdf', 'python', 'ai'],
     'ukrainian-scans-to-markdown': ['ocr', 'python', 'rag', 'ai'],
     'office-to-pdf-a-archive': ['pdf', 'python', 'tutorial', 'automation'],

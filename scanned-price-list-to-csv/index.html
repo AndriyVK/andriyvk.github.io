@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scanned price list to a spreadsheet - rows, prices and article codes through one API call</title>
+<meta name="description" content="Turn a scanned supplier price list or invoice into a CSV table with one API call. A real run on a tilted scan, checked cell by cell, with the code and the price.">
+<link rel="canonical" href="https://andriyvk.github.io/scanned-price-list-to-csv/"><link rel="alternate" hreflang="en" href="https://andriyvk.github.io/scanned-price-list-to-csv/"><link rel="alternate" hreflang="uk" href="https://andriyvk.github.io/uk/skan-prais-lysta-v-tablytsiu/">
+<meta property="og:title" content="Scanned price list to a spreadsheet - rows, prices and article codes through one API call">
+<meta property="og:description" content="Turn a scanned supplier price list or invoice into a CSV table with one API call. A real run on a tilted scan, checked cell by cell, with the code and the price.">
+<meta property="og:url" content="https://andriyvk.github.io/scanned-price-list-to-csv/">
+<meta property="og:type" content="article">
+<link rel="alternate" type="application/rss+xml" title="AndriyVK Tools" href="https://andriyvk.github.io/feed.xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Scanned price list to a spreadsheet - rows, prices and article codes through one API call", "description": "Turn a scanned supplier price list or invoice into a CSV table with one API call. A real run on a tilted scan, checked cell by cell, with the code and the price.", "datePublished": "2026-12-24", "inLanguage": "en", "author": {"@type": "Person", "name": "AndriyVK", "url": "https://github.com/AndriyVK"}}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">AndriyVK Tools</a>
+<nav><a href="/uk/skan-prais-lysta-v-tablytsiu/">Українською</a> <a href="https://github.com/AndriyVK/-apify-document-tools">GitHub</a></nav></header>
+<main>
+<article><p class="date">24.12.2026</p><h1>Scanned price list to a spreadsheet - rows, prices and article codes through one API call</h1><p class="lead">Turn a scanned supplier price list or invoice into a CSV table with one API call. A real run on a tilted scan, checked cell by cell, with the code and the price.</p><p>A supplier sends a price list as a scan, and a shop needs rows: code, name, price, stock. This guide turns such a page
+into a CSV file in one API call. The run below is from 24 December 2026; the supplier and the prices are invented for the example.</p>
+<blockquote>
+<p>Disclosure: I built the tool used here, <a href="https://apify.com/ai_admin/document-to-markdown">Document to Markdown for AI</a>
+on Apify. Its source code is open: <a href="https://github.com/AndriyVK/-apify-document-tools">AndriyVK/-apify-document-tools</a>.</p>
+</blockquote>
+<h2 id="the-scan">The scan</h2>
+<p><img alt="Scanned price list: 14 products, five columns" src="/assets/img/scanned-price-list.jpg" /></p>
+<h2 id="the-call">The call</h2>
+<pre><code class="language-python">import csv
+from apify_client import ApifyClient
+
+client = ApifyClient(&quot;&lt;YOUR_APIFY_TOKEN&gt;&quot;)
+run = client.actor(&quot;ai_admin/document-to-markdown&quot;).call(run_input={
+    &quot;sources&quot;: [{&quot;url&quot;: &quot;https://api.apify.com/v2/key-value-stores/avBU0IzNpOdeMQgfV/records/supplier-price-list.jpg&quot;}],
+    &quot;ocrLanguages&quot;: [&quot;ukr&quot;, &quot;eng&quot;],
+    &quot;codeAlphabet&quot;: &quot;latin&quot;,   # the codes look like YA-1001
+})
+doc = next(client.dataset(run.default_dataset_id).iterate_items())
+
+with open(&quot;price-list.csv&quot;, &quot;w&quot;, newline=&quot;&quot;, encoding=&quot;utf-8-sig&quot;) as f:
+    for table in doc[&quot;tables&quot;]:
+        csv.writer(f, delimiter=&quot;;&quot;).writerows(table)
+print(doc[&quot;warnings&quot;])
+</code></pre>
+<p>With <code>utf-8-sig</code> and <code>;</code>, Excel with Ukrainian regional settings opens the file with letters and columns in place.</p>
+<h2 id="what-came-back">What came back</h2>
+<p>I prepared the page to look like a flatbed scan: tilted by about half a degree, with some noise. I compared every cell with the original:
+<strong>75 of 75 match</strong> - codes, names, units, prices and stock. The first rows, exactly as returned:</p>
+<pre><code class="language-text">| Артикул | Назва | Од. | Ціна, грн | Залишок |
+| --- | --- | --- | --- | --- |
+| YA-1001 | Пряжа бавовна біла 50 г | шт | 68,50 | 140 |
+| YA-1002 | Пряжа бавовна синя 50 г | шт | 68,50 | 95 |
+| YA-1015 | Пряжа меринос сіра 100 г | шт | 214,00 | 38 |
+| HK-2030 | Гачок алюмінієвий 3,0 мм | шт | 42,00 | 60 |
+</code></pre>
+<p>The same table is in <code>tables</code> as rows of cells, ready for a CSV file, a database or a shop import.</p>
+<h2 id="codes-tell-it-the-alphabet">Codes: tell it the alphabet</h2>
+<p>The letters A, B, C, E, H, K, M, O, P, T and X look the same in Latin and Cyrillic, yet a shop database treats them as
+different. Set <strong>Alphabet of article codes</strong> to Latin or Cyrillic, and the codes come back in that alphabet. The codes
+worth a second look are named in <code>warnings</code>, so you know where to start checking against the scan.</p>
+<h2 id="price">Price</h2>
+<p>A scanned page costs $0.004; a run adds $0.001 with the default memory. This page is $0.005. A fair price, with no hidden extras.</p>
+<h2 id="try-it-in-two-minutes">Try it in two minutes</h2>
+<ol>
+<li>Open <a href="https://apify.com/ai_admin/document-to-markdown">Document to Markdown for AI</a> and press <strong>Try for free</strong>.</li>
+<li>Paste a link to your scan into <strong>Document URLs</strong>, choose the OCR languages and <strong>Alphabet of article codes</strong>, press <strong>Start</strong>.</li>
+<li>Apify's free plan includes $5 of usage every month.</li>
+</ol>
+<p>What would you load into your shop first: a price list or an invoice?</p></article>
+</main>
+<footer><p>Every guide is tested on real files. I build the Apify Actors shown here; their source code is open on GitHub.</p>
+<p><a href="https://apify.com/ai_admin">Apify Store</a> · <a href="https://github.com/AndriyVK/-apify-document-tools">GitHub</a> · <a href="/feed.xml">RSS</a></p></footer>
+<script data-goatcounter="https://andriyvk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
