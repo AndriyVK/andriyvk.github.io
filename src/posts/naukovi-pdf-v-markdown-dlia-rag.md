@@ -49,9 +49,11 @@ for doc in client.dataset(run.default_dataset_id).iterate_items():
 ## 5 Experiments
 ## 6 Conclusions
 ## References
+## A Examples from WikiEval
 ```
 
-Підрозділи на кшталт «3.1» отримують наступний рівень. Кожен фрагмент несе назву розділу, з якого він узятий:
+Підрозділи на кшталт «3.1» отримують наступний рівень. Перший фрагмент містить назву й анотацію, а від вступу кожен
+фрагмент несе назву свого розділу:
 
 ```text
 index  heading                    characters

@@ -49,9 +49,11 @@ continues in the next column or on the next page stays one sentence.
 ## 5 Experiments
 ## 6 Conclusions
 ## References
+## A Examples from WikiEval
 ```
 
-Subsections such as "3.1" get the next level. Every chunk carries the section it comes from:
+Subsections such as "3.1" get the next level. The first chunk holds the title and the abstract; from the introduction on,
+each chunk carries the section it comes from:
 
 ```text
 index  heading                    characters

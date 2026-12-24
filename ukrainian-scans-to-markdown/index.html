@@ -4,28 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ukrainian scanned PDFs to Markdown for RAG and LLMs</title>
-<meta name="description" content="How to turn scanned Ukrainian (Cyrillic) PDFs, Word and Excel files into clean Markdown and chunks for an AI pipeline - with a real run, its output, the price and the limits.">
+<meta name="description" content="How to turn scanned Ukrainian (Cyrillic) PDFs, Word and Excel files into clean Markdown and chunks for an AI pipeline - with a real run, its output and the price.">
 <link rel="canonical" href="https://andriyvk.github.io/ukrainian-scans-to-markdown/"><link rel="alternate" hreflang="en" href="https://andriyvk.github.io/ukrainian-scans-to-markdown/"><link rel="alternate" hreflang="uk" href="https://andriyvk.github.io/uk/skany-ukrainskoyu-v-markdown/">
 <meta property="og:title" content="Ukrainian scanned PDFs to Markdown for RAG and LLMs">
-<meta property="og:description" content="How to turn scanned Ukrainian (Cyrillic) PDFs, Word and Excel files into clean Markdown and chunks for an AI pipeline - with a real run, its output, the price and the limits.">
+<meta property="og:description" content="How to turn scanned Ukrainian (Cyrillic) PDFs, Word and Excel files into clean Markdown and chunks for an AI pipeline - with a real run, its output and the price.">
 <meta property="og:url" content="https://andriyvk.github.io/ukrainian-scans-to-markdown/">
 <meta property="og:type" content="article">
 <link rel="alternate" type="application/rss+xml" title="AndriyVK Tools" href="https://andriyvk.github.io/feed.xml">
 <link rel="stylesheet" href="/assets/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Ukrainian scanned PDFs to Markdown for RAG and LLMs", "description": "How to turn scanned Ukrainian (Cyrillic) PDFs, Word and Excel files into clean Markdown and chunks for an AI pipeline - with a real run, its output, the price and the limits.", "datePublished": "2026-11-06", "inLanguage": "en", "author": {"@type": "Person", "name": "AndriyVK", "url": "https://github.com/AndriyVK"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Ukrainian scanned PDFs to Markdown for RAG and LLMs", "description": "How to turn scanned Ukrainian (Cyrillic) PDFs, Word and Excel files into clean Markdown and chunks for an AI pipeline - with a real run, its output and the price.", "datePublished": "2026-11-06", "inLanguage": "en", "author": {"@type": "Person", "name": "AndriyVK", "url": "https://github.com/AndriyVK"}}</script>
 </head>
 <body>
 <header class="top"><a class="brand" href="/">AndriyVK Tools</a>
 <nav><a href="/uk/skany-ukrainskoyu-v-markdown/">Українською</a> <a href="https://github.com/AndriyVK/-apify-document-tools">GitHub</a></nav></header>
 <main>
-<article><p class="date">06.11.2026</p><h1>Ukrainian scanned PDFs to Markdown for RAG and LLMs</h1><p class="lead">How to turn scanned Ukrainian (Cyrillic) PDFs, Word and Excel files into clean Markdown and chunks for an AI pipeline - with a real run, its output, the price and the limits.</p><p>Most document-to-text tools are tuned for English. A scanned Ukrainian invoice or court decision often comes back
+<article><p class="date">06.11.2026</p><h1>Ukrainian scanned PDFs to Markdown for RAG and LLMs</h1><p class="lead">How to turn scanned Ukrainian (Cyrillic) PDFs, Word and Excel files into clean Markdown and chunks for an AI pipeline - with a real run, its output and the price.</p><p>Most document-to-text tools are tuned for English. A scanned Ukrainian invoice or court decision often comes back
 as Latin look-alike gibberish, or with its tables lost. This guide shows a pipeline that keeps Cyrillic text,
-headings and tables, and shows exactly what it does and does not do - every output below is from a real run on
-6 November 2026.</p>
+headings and tables - every output below is from a real run on 24 December 2026.</p>
 <blockquote>
-<p><strong>Update, 7 November 2026.</strong> The first run showed two problems: a table in a scan came back as one flat row, and
-<code>["ukr", "eng"]</code> turned «Арматура» into <code>Apmatypa</code>. Both are fixed now; the outputs below are from the fixed
-version (build 0.1.14), and the old ones are kept in the text so you can see the difference.</p>
 <p>Disclosure: I built the tool used here, <a href="https://apify.com/ai_admin/document-to-markdown">Document to Markdown for AI</a>
 on Apify. Its source code is open: <a href="https://github.com/AndriyVK/-apify-document-tools">AndriyVK/-apify-document-tools</a>.</p>
 </blockquote>
@@ -46,7 +42,7 @@ run = client.actor(&quot;ai_admin/document-to-markdown&quot;).call(run_input={
         {&quot;url&quot;: &quot;https://api.apify.com/v2/key-value-stores/FloomuI2DrQCJazY8/records/sheet-uk.xlsx&quot;},
     ],
     &quot;ocrMode&quot;: &quot;auto&quot;,          # OCR only pages without a text layer
-    &quot;ocrLanguages&quot;: [&quot;ukr&quot;],    # list only the languages that are really in the scan
+    &quot;ocrLanguages&quot;: [&quot;ukr&quot;, &quot;eng&quot;],  # the languages in the scan
     &quot;includeTables&quot;: True,
     &quot;chunkSize&quot;: 800,           # characters per chunk, 0 = no chunks
 })
@@ -60,20 +56,15 @@ key-value store.</p>
 <p><strong>A one-page scan</strong> (<code>scan-uk.pdf</code>, no text layer - 1 OCR page):</p>
 <pre><code class="language-text">Звіт про постачання
 
-Склад у Львові отримав 1240 палет будівельних матеріалів протягом
-
-третього кварталу. Терміни доставки скоротилися на дванадцять відсотків після запровадження
-
-нового графіка.
+Склад у Львові отримав 1240 палет будівельних матеріалів протягом третього кварталу. Терміни доставки скоротилися на дванадцять відсотків після запровадження нового графіка.
 
 | Товар | Кількість | Ціна |
 | --- | --- | --- |
 | Цемент | 420 | 96,50 |
 | Арматура | 180 | 412,00 |
 </code></pre>
-<p>The text is right, letter for letter, and the ruled table is a real table again - in the Markdown and as JSON rows
-<code>[["Товар", "Кількість", "Ціна"], ["Цемент", "420", "96,50"], ["Арматура", "180", "412,00"]]</code>. On 6 November the
-same scan gave one flat row: <code>| Товар | Кількість | Ціна | Цемент | 420 | 96,50 | Арматура | 180 | 412,00</code>.</p>
+<p>The text is right, letter for letter, and the ruled table is a real table - in the Markdown and as JSON rows
+<code>[["Товар", "Кількість", "Ціна"], ["Цемент", "420", "96,50"], ["Арматура", "180", "412,00"]]</code>.</p>
 <p><strong>The same content as an Excel file</strong> (<code>sheet-uk.xlsx</code>, 0.2 s) - here the structure is exact:</p>
 <pre><code class="language-text">## Data
 
@@ -85,25 +76,20 @@ same scan gave one flat row: <code>| Товар | Кількість | Ціна 
 </code></pre>
 <p>Cell values are kept as written: <code>96,50</code> stays <code>96,50</code>, it is not turned into a float.</p>
 <h2 id="one-setting-that-matters-ocr-languages">One setting that matters: OCR languages</h2>
-<p>On 6 November, with <code>"ocrLanguages": ["ukr", "eng"]</code>, the word «Арматура» came back as <code>Apmatypa</code> - the OCR picked
-Latin letters that look the same. Now such a word is put back in Cyrillic when it is in Tesseract's Ukrainian
-dictionary and the Latin spelling is not an English word, so <code>Excel</code>, <code>API</code> or <code>copy</code> stay as they are. The run on
-7 November with <code>["ukr", "eng"]</code> gave «Арматура» correctly. Still, list only the languages that are really on the
-page: every extra language is one more way for the OCR to guess wrong.</p>
+<p>Many Cyrillic letters look exactly like Latin ones. With <code>"ocrLanguages": ["ukr", "eng"]</code> the tool checks such words
+against Tesseract's Ukrainian dictionary, so «Арматура» stays Cyrillic, while <code>Excel</code>, <code>API</code> or <code>copy</code> stay as they are.
+For the cleanest text, list the languages that are really on the page.</p>
 <h2 id="price">Price</h2>
-<p>You pay per page: <strong>$2 per 1,000 text pages on paid plans ($2.50 on the free plan) and $4 per 1,000 OCR pages</strong>
+<p>You pay per page: <strong>$1.50-2 per 1,000 text pages on paid plans ($2.50 on the free plan) and $4 per 1,000 OCR pages</strong>
 (Apify pay-per-event pricing; OCR is
 charged only for pages that needed it). A document that cannot be downloaded or read is not charged. The two files
 above cost a fraction of a cent.</p>
-<h2 id="limits-honestly">Limits - honestly</h2>
+<h2 id="for-the-best-result">For the best result</h2>
 <ul>
-<li><strong>Tables in scans</strong> come back as tables when they have ruled grid lines and the scan is clean. A borderless table,
-  or a grid lost in a noisy 200 dpi scan, still comes out as text. If you have the original Word or Excel file,
-  convert that instead - its tables are exact.</li>
-<li><strong>OCR quality follows the scan.</strong> Clean 300 dpi scans read well; phone photos at an angle are worse. For photos, the
-  <a href="https://apify.com/ai_admin/image-to-text-ocr">Image to Text OCR</a> Actor auto-rotates pages and returns a confidence
-  for every word.</li>
-<li><strong>Handwriting</strong> is not supported.</li>
+<li><strong>Have the original Word or Excel file?</strong> Convert it directly: its tables come over cell by cell.</li>
+<li><strong>Scans:</strong> 300 dpi printed pages with ruled tables give the cleanest text and tables.</li>
+<li><strong>Photos of documents:</strong> the <a href="https://apify.com/ai_admin/image-to-text-ocr">Image to Text OCR</a> Actor auto-rotates
+  pages and returns a confidence for every word.</li>
 </ul>
 <h2 id="use-it-from-an-ai-agent">Use it from an AI agent</h2>
 <p>The same tool is available through the Apify MCP server, so Claude, Cursor or any MCP client can call it:

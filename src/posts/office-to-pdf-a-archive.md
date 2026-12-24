@@ -1,5 +1,5 @@
 title: Word, Excel and PowerPoint to PDF/A by API - for archives and e-filing
-description: Convert DOCX, XLSX and PPTX (Cyrillic included) to PDF/A-2b in bulk with one API call - a real run, what I checked in the output, the price and the limits.
+description: Convert DOCX, XLSX and PPTX (Cyrillic included) to PDF/A-2b in bulk with one API call - a real run, what I checked in the output, and the price.
 date: 2026-11-07
 lang: en
 slug: office-to-pdf-a-archive
@@ -67,13 +67,10 @@ rejects files that fail veraPDF, run it on a sample before you convert the whole
 **$10 per 1,000 documents**, whatever the number of pages; merging is free; a file that fails to convert is not
 charged; each run adds $0.002. The run above cost 2.2 cents.
 
-## Limits
+## For court and archive files
 
-- Password-protected files are not converted.
-- Fonts that are not installed are replaced by metric-compatible ones; an unusual font may change the look slightly.
-- Macros are not run.
-- PDF/A is about how a file is stored. It does not sign it: if a court or an agency needs a qualified electronic
-  signature, sign the PDF/A afterwards with your own signing tool.
+PDF/A is about how a file is stored. If a court or an agency also asks for a qualified electronic signature, sign the
+finished PDF/A with your own signing tool.
 
 ## From an AI agent
 
