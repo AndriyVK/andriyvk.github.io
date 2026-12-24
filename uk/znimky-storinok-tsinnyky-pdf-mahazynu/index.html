@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Знімки сторінок і цінники магазину - PDF і PNG одним викликом API</title>
+<meta name="description" content="Як зберегти сторінку магазину в PDF для архіву, побачити її на екрані телефона й надрукувати цінники з власного HTML. Справжні запуски, код і ціна.">
+<link rel="canonical" href="https://andriyvk.github.io/uk/znimky-storinok-tsinnyky-pdf-mahazynu/"><link rel="alternate" hreflang="uk" href="https://andriyvk.github.io/uk/znimky-storinok-tsinnyky-pdf-mahazynu/">
+<meta property="og:title" content="Знімки сторінок і цінники магазину - PDF і PNG одним викликом API">
+<meta property="og:description" content="Як зберегти сторінку магазину в PDF для архіву, побачити її на екрані телефона й надрукувати цінники з власного HTML. Справжні запуски, код і ціна.">
+<meta property="og:url" content="https://andriyvk.github.io/uk/znimky-storinok-tsinnyky-pdf-mahazynu/">
+<meta property="og:type" content="article">
+<link rel="alternate" type="application/rss+xml" title="AndriyVK Tools" href="https://andriyvk.github.io/feed.xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Знімки сторінок і цінники магазину - PDF і PNG одним викликом API", "description": "Як зберегти сторінку магазину в PDF для архіву, побачити її на екрані телефона й надрукувати цінники з власного HTML. Справжні запуски, код і ціна.", "datePublished": "2026-12-24", "inLanguage": "uk", "author": {"@type": "Person", "name": "AndriyVK", "url": "https://github.com/AndriyVK"}}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/uk/">AndriyVK Tools</a>
+<nav><a href="/">English</a> <a href="https://github.com/AndriyVK/-apify-document-tools">GitHub</a></nav></header>
+<main>
+<article><p class="date">24.12.2026</p><h1>Знімки сторінок і цінники магазину - PDF і PNG одним викликом API</h1><p class="lead">Як зберегти сторінку магазину в PDF для архіву, побачити її на екрані телефона й надрукувати цінники з власного HTML. Справжні запуски, код і ціна.</p><p>Умови акції варто зберегти такими, якими їх бачив покупець. Нову сторінку - перевірити на екрані телефона. А цінники -
+надрукувати з даних магазину. Тут усі три задачі розвʼязує один інструмент. Запуски нижче зроблено 24 грудня 2026 року;
+товари й ціни на цінниках вигадано.</p>
+<blockquote>
+<p>Розкриття: інструмент, який тут використано, <a href="https://apify.com/ai_admin/website-screenshot">Website Screenshot &amp; URL/HTML to PDF</a>
+на Apify, зробив я. Код відкритий: <a href="https://github.com/AndriyVK/-apify-document-tools">AndriyVK/-apify-document-tools</a>.</p>
+</blockquote>
+<p><strong>Як запустити:</strong> відкрийте <a href="https://apify.com/ai_admin/website-screenshot">Website Screenshot &amp; URL/HTML to PDF</a>, натисніть <strong>Try for free</strong>, увійдіть або
+зареєструйтеся, вкажіть адресу сторінки у полі <strong>URLs</strong> і натисніть <strong>Start</strong>. Результат - на вкладці <strong>Output</strong>.
+Інтерфейс Apify англійський, тому назви кнопок тут такі, як на екрані.</p>
+<h2 id="-">Три задачі - один код</h2>
+<pre><code class="language-python">import urllib.request
+from apify_client import ApifyClient
+
+client = ApifyClient(&quot;&lt;YOUR_APIFY_TOKEN&gt;&quot;)
+
+def capture(name, **run_input):
+    run = client.actor(&quot;ai_admin/website-screenshot&quot;).call(run_input=run_input)
+    item = next(client.dataset(run.default_dataset_id).iterate_items())
+    urllib.request.urlretrieve(item[&quot;fileUrl&quot;], name)
+    print(name, &quot;готово&quot;)
+
+page = [{&quot;url&quot;: &quot;https://andriyvk.github.io/uk/skan-prais-lysta-v-tablytsiu/&quot;}]
+
+# 1. Сторінка в PDF для архіву
+capture(&quot;storinka.pdf&quot;, urls=page, format=&quot;pdf&quot;)
+
+# 2. Перший екран на телефоні
+capture(&quot;telefon.png&quot;, urls=page, format=&quot;png&quot;, device=&quot;mobile&quot;, fullPage=False)
+
+# 3. Цінники з власного HTML
+items = [(&quot;Пряжа бавовна, синя&quot;, &quot;YA-1002&quot;, &quot;68,50&quot;), (&quot;Пряжа меринос, сіра&quot;, &quot;YA-1015&quot;, &quot;214,00&quot;),
+         (&quot;Гудзик дерев'яний&quot;, &quot;BT-3107&quot;, &quot;3,20&quot;), (&quot;Стрічка атласна&quot;, &quot;RB-5010&quot;, &quot;6,40&quot;)]
+tags = &quot;&quot;.join(f&quot;&lt;div&gt;&lt;h1&gt;{n}&lt;/h1&gt;{c}&lt;p&gt;{p} грн&lt;/p&gt;&lt;/div&gt;&quot; for n, c, p in items)
+style = (&quot;body{font-family:Arial} div{border:2px solid #234;border-radius:14px;padding:18px;margin-bottom:14px}&quot;
+         &quot;h1{font-size:24px;margin:0 0 6px} p{font-size:40px;font-weight:700;color:#1b6b4d;margin:8px 0 0}&quot;)
+capture(&quot;tsinnyky.pdf&quot;, urls=[], html=f&quot;&lt;style&gt;{style}&lt;/style&gt;{tags}&quot;, format=&quot;pdf&quot;, pdfFormat=&quot;A5&quot;)
+</code></pre>
+<pre><code class="language-text">storinka.pdf готово
+telefon.png готово
+tsinnyky.pdf готово
+</code></pre>
+<p><img alt="Сторінка в PDF, перший екран на телефоні й аркуш із чотирма цінниками" src="/assets/img/page-pdf-mobile-price-tags.jpg" /></p>
+<h2 id="_1">Корисні налаштування</h2>
+<ul>
+<li><strong>Device</strong> - компʼютер, ноутбук, планшет або телефон зі справжньою щільністю екрана.</li>
+<li><strong>Full page</strong> - уся сторінка до самого низу або перший екран.</li>
+<li><strong>Element (CSS selector)</strong> - знімок однієї частини, наприклад <code>#pricing</code>.</li>
+<li><strong>Hide cookie banners</strong> - прибирає спливні вікна про cookie; вже ввімкнено.</li>
+<li><strong>PDF paper size</strong> - A4, A5, A3, Letter або Legal; для цінників зручний A5.</li>
+</ul>
+<p>Щоб архів поповнювався сам, збережіть запуск в Apify як задачу (Task) і додайте розклад (Schedule).</p>
+<h2 id="_2">Ціна</h2>
+<p>Один знімок або PDF - $0,004, запуск додає $0,005 зі стандартною памʼяттю. Багато сторінок в одному запуску - одна плата
+за запуск. Справедлива ціна, без прихованих доплат.</p>
+<p>Безкоштовний план Apify містить $5 щомісяця.</p>
+<p>Яку сторінку свого магазину ви зберегли б першою?</p></article>
+</main>
+<footer><p>Кожну інструкцію перевірено на справжніх файлах. Apify Actors, про які тут ідеться, зробив я; їхній код відкритий на GitHub.</p>
+<p><a href="https://apify.com/ai_admin">Apify Store</a> · <a href="https://github.com/AndriyVK/-apify-document-tools">GitHub</a> · <a href="/feed.xml">RSS</a></p></footer>
+<script data-goatcounter="https://andriyvk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

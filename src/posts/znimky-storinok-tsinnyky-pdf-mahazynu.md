@@ -47,7 +47,9 @@ capture("tsinnyky.pdf", urls=[], html=f"<style>{style}</style>{tags}", format="p
 ```
 
 ```text
-OUTPUT
+storinka.pdf готово
+telefon.png готово
+tsinnyky.pdf готово
 ```
 
 ![Сторінка в PDF, перший екран на телефоні й аркуш із чотирма цінниками](/assets/img/page-pdf-mobile-price-tags.jpg)
