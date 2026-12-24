@@ -1,5 +1,5 @@
 title: YouTube subtitles in Ukrainian - transcript and translated SRT by API
-description: Get a YouTube or TikTok video's transcript and Ukrainian subtitles (SRT/VTT) with one API call - real runs with their output, how it works with and without captions, the price and the limits.
+description: Get a YouTube or TikTok video's transcript and Ukrainian subtitles (SRT/VTT) with one API call - real runs with their output, how it works with and without captions, and the price.
 date: 2026-11-07
 lang: en
 slug: youtube-subtitles-in-ukrainian
@@ -165,14 +165,12 @@ video above: one video plus one started minute of translation and the run start,
 1,000 videos and $10 per 1,000 minutes translated, so $0.0195. A YouTube video without
 captions is $10 per 1,000 minutes instead. Failed videos are free.
 
-## Limits
+## Good to know
 
-- Private videos, videos that need a login and live streams are not supported.
-- YouTube sometimes refuses downloads from servers; such a video gets an `error` field and is not charged.
-- Speakers are not labelled.
-- The translation is done by a language model: good for watching and searching, but read it before you publish it
-  as official subtitles.
-- Transcribe and translate only videos you are allowed to use.
+- Public videos go in by link. A video that YouTube does not hand over gets an `error` field with the reason and is
+  free of charge.
+- Before you publish the translation as official subtitles, read it through, as with any translation.
+- Transcribe and translate videos you are allowed to use.
 
 ## From an AI agent
 

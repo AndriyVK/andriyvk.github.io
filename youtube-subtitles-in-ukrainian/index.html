@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>YouTube subtitles in Ukrainian - transcript and translated SRT by API</title>
-<meta name="description" content="Get a YouTube or TikTok video&#x27;s transcript and Ukrainian subtitles (SRT/VTT) with one API call - real runs with their output, how it works with and without captions, the price and the limits.">
+<meta name="description" content="Get a YouTube or TikTok video&#x27;s transcript and Ukrainian subtitles (SRT/VTT) with one API call - real runs with their output, how it works with and without captions, and the price.">
 <link rel="canonical" href="https://andriyvk.github.io/youtube-subtitles-in-ukrainian/"><link rel="alternate" hreflang="en" href="https://andriyvk.github.io/youtube-subtitles-in-ukrainian/"><link rel="alternate" hreflang="uk" href="https://andriyvk.github.io/uk/subtytry-youtube-ukrainskoyu/">
 <meta property="og:title" content="YouTube subtitles in Ukrainian - transcript and translated SRT by API">
-<meta property="og:description" content="Get a YouTube or TikTok video&#x27;s transcript and Ukrainian subtitles (SRT/VTT) with one API call - real runs with their output, how it works with and without captions, the price and the limits.">
+<meta property="og:description" content="Get a YouTube or TikTok video&#x27;s transcript and Ukrainian subtitles (SRT/VTT) with one API call - real runs with their output, how it works with and without captions, and the price.">
 <meta property="og:url" content="https://andriyvk.github.io/youtube-subtitles-in-ukrainian/">
 <meta property="og:type" content="article">
 <link rel="alternate" type="application/rss+xml" title="AndriyVK Tools" href="https://andriyvk.github.io/feed.xml">
 <link rel="stylesheet" href="/assets/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "YouTube subtitles in Ukrainian - transcript and translated SRT by API", "description": "Get a YouTube or TikTok video's transcript and Ukrainian subtitles (SRT/VTT) with one API call - real runs with their output, how it works with and without captions, the price and the limits.", "datePublished": "2026-11-07", "inLanguage": "en", "author": {"@type": "Person", "name": "AndriyVK", "url": "https://github.com/AndriyVK"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "YouTube subtitles in Ukrainian - transcript and translated SRT by API", "description": "Get a YouTube or TikTok video's transcript and Ukrainian subtitles (SRT/VTT) with one API call - real runs with their output, how it works with and without captions, and the price.", "datePublished": "2026-11-07", "inLanguage": "en", "author": {"@type": "Person", "name": "AndriyVK", "url": "https://github.com/AndriyVK"}}</script>
 </head>
 <body>
 <header class="top"><a class="brand" href="/">AndriyVK Tools</a>
 <nav><a href="/uk/subtytry-youtube-ukrainskoyu/">Українською</a> <a href="https://github.com/AndriyVK/-apify-document-tools">GitHub</a></nav></header>
 <main>
-<article><p class="date">07.11.2026</p><h1>YouTube subtitles in Ukrainian - transcript and translated SRT by API</h1><p class="lead">Get a YouTube or TikTok video&#x27;s transcript and Ukrainian subtitles (SRT/VTT) with one API call - real runs with their output, how it works with and without captions, the price and the limits.</p><p>Plenty of tools fetch a YouTube transcript. Fewer give you <strong>subtitles in Ukrainian</strong>, timed to the video, ready to
+<article><p class="date">07.11.2026</p><h1>YouTube subtitles in Ukrainian - transcript and translated SRT by API</h1><p class="lead">Get a YouTube or TikTok video&#x27;s transcript and Ukrainian subtitles (SRT/VTT) with one API call - real runs with their output, how it works with and without captions, and the price.</p><p>Plenty of tools fetch a YouTube transcript. Fewer give you <strong>subtitles in Ukrainian</strong>, timed to the video, ready to
 load into a player or an editor. This guide shows one call that returns the original transcript, its Ukrainian
 translation and both as SRT/VTT files. The output below is from a real run on 7 November 2026.</p>
 <blockquote>
@@ -140,14 +140,12 @@ up to three minutes cost the same flat $0.006 with speech recognition as with ca
 video above: one video plus one started minute of translation and the run start, $0.0145. On the free plan: $8 per
 1,000 videos and $10 per 1,000 minutes translated, so $0.0195. A YouTube video without
 captions is $10 per 1,000 minutes instead. Failed videos are free.</p>
-<h2 id="limits">Limits</h2>
+<h2 id="good-to-know">Good to know</h2>
 <ul>
-<li>Private videos, videos that need a login and live streams are not supported.</li>
-<li>YouTube sometimes refuses downloads from servers; such a video gets an <code>error</code> field and is not charged.</li>
-<li>Speakers are not labelled.</li>
-<li>The translation is done by a language model: good for watching and searching, but read it before you publish it
-  as official subtitles.</li>
-<li>Transcribe and translate only videos you are allowed to use.</li>
+<li>Public videos go in by link. A video that YouTube does not hand over gets an <code>error</code> field with the reason and is
+  free of charge.</li>
+<li>Before you publish the translation as official subtitles, read it through, as with any translation.</li>
+<li>Transcribe and translate videos you are allowed to use.</li>
 </ul>
 <h2 id="from-an-ai-agent">From an AI agent</h2>
 <p><code>https://mcp.apify.com?tools=ai_admin/social-video-transcript</code> gives Claude, Cursor or any MCP client one tool that

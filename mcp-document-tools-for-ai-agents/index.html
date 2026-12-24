@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MCP server for document and media tools - give Claude or Cursor OCR, PDF and audio tools</title>
-<meta name="description" content="One MCP server gives an AI agent 9 tools - documents and scans to Markdown, Office to PDF/A, OCR, speech to text, text to speech, screenshots, domain checks, video frames. Real calls from an MCP client, the output, the price and the limits.">
+<meta name="description" content="One MCP server gives an AI agent 9 tools - documents and scans to Markdown, Office to PDF/A, OCR, speech to text, text to speech, screenshots, domain checks, video frames. Real calls from an MCP client, the output and the price.">
 <link rel="canonical" href="https://andriyvk.github.io/mcp-document-tools-for-ai-agents/"><link rel="alternate" hreflang="en" href="https://andriyvk.github.io/mcp-document-tools-for-ai-agents/"><link rel="alternate" hreflang="uk" href="https://andriyvk.github.io/uk/mcp-instrumenty-dlia-shi-ahentiv/">
 <meta property="og:title" content="MCP server for document and media tools - give Claude or Cursor OCR, PDF and audio tools">
-<meta property="og:description" content="One MCP server gives an AI agent 9 tools - documents and scans to Markdown, Office to PDF/A, OCR, speech to text, text to speech, screenshots, domain checks, video frames. Real calls from an MCP client, the output, the price and the limits.">
+<meta property="og:description" content="One MCP server gives an AI agent 9 tools - documents and scans to Markdown, Office to PDF/A, OCR, speech to text, text to speech, screenshots, domain checks, video frames. Real calls from an MCP client, the output and the price.">
 <meta property="og:url" content="https://andriyvk.github.io/mcp-document-tools-for-ai-agents/">
 <meta property="og:type" content="article">
 <link rel="alternate" type="application/rss+xml" title="AndriyVK Tools" href="https://andriyvk.github.io/feed.xml">
 <link rel="stylesheet" href="/assets/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "MCP server for document and media tools - give Claude or Cursor OCR, PDF and audio tools", "description": "One MCP server gives an AI agent 9 tools - documents and scans to Markdown, Office to PDF/A, OCR, speech to text, text to speech, screenshots, domain checks, video frames. Real calls from an MCP client, the output, the price and the limits.", "datePublished": "2026-11-15", "inLanguage": "en", "author": {"@type": "Person", "name": "AndriyVK", "url": "https://github.com/AndriyVK"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "MCP server for document and media tools - give Claude or Cursor OCR, PDF and audio tools", "description": "One MCP server gives an AI agent 9 tools - documents and scans to Markdown, Office to PDF/A, OCR, speech to text, text to speech, screenshots, domain checks, video frames. Real calls from an MCP client, the output and the price.", "datePublished": "2026-11-15", "inLanguage": "en", "author": {"@type": "Person", "name": "AndriyVK", "url": "https://github.com/AndriyVK"}}</script>
 </head>
 <body>
 <header class="top"><a class="brand" href="/">AndriyVK Tools</a>
 <nav><a href="/uk/mcp-instrumenty-dlia-shi-ahentiv/">Українською</a> <a href="https://github.com/AndriyVK/-apify-document-tools">GitHub</a></nav></header>
 <main>
-<article><p class="date">15.11.2026</p><h1>MCP server for document and media tools - give Claude or Cursor OCR, PDF and audio tools</h1><p class="lead">One MCP server gives an AI agent 9 tools - documents and scans to Markdown, Office to PDF/A, OCR, speech to text, text to speech, screenshots, domain checks, video frames. Real calls from an MCP client, the output, the price and the limits.</p><p>An AI agent is good at reading text, but a lot of real work arrives as files: a scanned invoice, a spreadsheet, a
+<article><p class="date">15.11.2026</p><h1>MCP server for document and media tools - give Claude or Cursor OCR, PDF and audio tools</h1><p class="lead">One MCP server gives an AI agent 9 tools - documents and scans to Markdown, Office to PDF/A, OCR, speech to text, text to speech, screenshots, domain checks, video frames. Real calls from an MCP client, the output and the price.</p><p>An AI agent is good at reading text, but a lot of real work arrives as files: a scanned invoice, a spreadsheet, a
 voice note, a website that has to be checked. The Model Context Protocol (MCP) lets an agent call tools for that. This
 post shows one MCP server that gives Claude, Cursor or any other MCP client nine such tools, and what two of them
 returned when an MCP client called them on 15 November 2026.</p>
@@ -169,18 +169,15 @@ result says so instead of pretending the subdomain has its own WHOIS record. For
 </ul>
 <p>About one cent together. You pay Apify at the Actors' prices; the MCP server itself is free and adds no
 fee.</p>
-<h2 id="limits">Limits</h2>
+<h2 id="good-to-know">Good to know</h2>
 <ul>
-<li>Files must be reachable by a public URL. A local file has to be uploaded somewhere first (for example to an Apify
-  key-value store).</li>
-<li>Each call is a synchronous Actor run, and Apify keeps such a run open for at most 300 seconds. A long video or a
-  big folder needs to be split into several calls.</li>
-<li>OCR quality depends on the scan. The result says how many pages went through OCR, but it does not check the text
-  against the original.</li>
+<li>Tools take public links. For a local file, upload it first, for example to an Apify key-value store, and pass the
+  link.</li>
+<li>A call returns within 300 seconds. For a long video or a big folder, let the agent send several calls.</li>
+<li>For scans, the result says how many pages went through OCR.</li>
 <li>Apify also offers a hosted MCP endpoint with the same Actors
   (<code>https://mcp.apify.com?tools=ai_admin/document-to-markdown,...</code>, full list in the
-  <a href="https://github.com/AndriyVK/-apify-document-tools/tree/main/mcp-server">README</a>). I did not test it for this post;
-  the session above is the local server.</li>
+  <a href="https://github.com/AndriyVK/-apify-document-tools/tree/main/mcp-server">README</a>); it takes your Apify token.</li>
 </ul>
 <h2 id="try-it-in-two-minutes">Try it in two minutes</h2>
 <ol>

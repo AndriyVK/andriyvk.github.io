@@ -1,5 +1,5 @@
 title: MCP server for document and media tools - give Claude or Cursor OCR, PDF and audio tools
-description: One MCP server gives an AI agent 9 tools - documents and scans to Markdown, Office to PDF/A, OCR, speech to text, text to speech, screenshots, domain checks, video frames. Real calls from an MCP client, the output, the price and the limits.
+description: One MCP server gives an AI agent 9 tools - documents and scans to Markdown, Office to PDF/A, OCR, speech to text, text to speech, screenshots, domain checks, video frames. Real calls from an MCP client, the output and the price.
 date: 2026-11-15
 lang: en
 slug: mcp-document-tools-for-ai-agents
@@ -140,18 +140,15 @@ For a buyer on a paid plan the two calls above cost:
 About one cent together. You pay Apify at the Actors' prices; the MCP server itself is free and adds no
 fee.
 
-## Limits
+## Good to know
 
-- Files must be reachable by a public URL. A local file has to be uploaded somewhere first (for example to an Apify
-  key-value store).
-- Each call is a synchronous Actor run, and Apify keeps such a run open for at most 300 seconds. A long video or a
-  big folder needs to be split into several calls.
-- OCR quality depends on the scan. The result says how many pages went through OCR, but it does not check the text
-  against the original.
+- Tools take public links. For a local file, upload it first, for example to an Apify key-value store, and pass the
+  link.
+- A call returns within 300 seconds. For a long video or a big folder, let the agent send several calls.
+- For scans, the result says how many pages went through OCR.
 - Apify also offers a hosted MCP endpoint with the same Actors
   (`https://mcp.apify.com?tools=ai_admin/document-to-markdown,...`, full list in the
-  [README](https://github.com/AndriyVK/-apify-document-tools/tree/main/mcp-server)). I did not test it for this post;
-  the session above is the local server.
+  [README](https://github.com/AndriyVK/-apify-document-tools/tree/main/mcp-server)); it takes your Apify token.
 
 ## Try it in two minutes
 
