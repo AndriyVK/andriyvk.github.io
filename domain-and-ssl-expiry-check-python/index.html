@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check domain and SSL expiry for all your sites in Python - WHOIS, DNS and certificate in one call</title>
+<meta name="description" content="A short Python script that reports expiring domains, broken certificates and free names in one run. Real output for four addresses, a daily schedule and the price.">
+<link rel="canonical" href="https://andriyvk.github.io/domain-and-ssl-expiry-check-python/"><link rel="alternate" hreflang="en" href="https://andriyvk.github.io/domain-and-ssl-expiry-check-python/"><link rel="alternate" hreflang="uk" href="https://andriyvk.github.io/uk/perevirka-domeniv-sertyfikativ-mahazynu/">
+<meta property="og:title" content="Check domain and SSL expiry for all your sites in Python - WHOIS, DNS and certificate in one call">
+<meta property="og:description" content="A short Python script that reports expiring domains, broken certificates and free names in one run. Real output for four addresses, a daily schedule and the price.">
+<meta property="og:url" content="https://andriyvk.github.io/domain-and-ssl-expiry-check-python/">
+<meta property="og:type" content="article">
+<link rel="alternate" type="application/rss+xml" title="AndriyVK Tools" href="https://andriyvk.github.io/feed.xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Check domain and SSL expiry for all your sites in Python - WHOIS, DNS and certificate in one call", "description": "A short Python script that reports expiring domains, broken certificates and free names in one run. Real output for four addresses, a daily schedule and the price.", "datePublished": "2026-12-24", "inLanguage": "en", "author": {"@type": "Person", "name": "AndriyVK", "url": "https://github.com/AndriyVK"}}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">AndriyVK Tools</a>
+<nav><a href="/uk/perevirka-domeniv-sertyfikativ-mahazynu/">Українською</a> <a href="https://github.com/AndriyVK/-apify-document-tools">GitHub</a></nav></header>
+<main>
+<article><p class="date">24.12.2026</p><h1>Check domain and SSL expiry for all your sites in Python - WHOIS, DNS and certificate in one call</h1><p class="lead">A short Python script that reports expiring domains, broken certificates and free names in one run. Real output for four addresses, a daily schedule and the price.</p><p>A site can go offline over a detail: a domain nobody renewed or a certificate that expired on a weekend. This script
+checks all your addresses in one run and prints the ones that need attention. The run below is from 24 December 2026.</p>
+<blockquote>
+<p>Disclosure: I built the tool used here, <a href="https://apify.com/ai_admin/domain-whois-dns-ssl">Domain WHOIS, DNS &amp; SSL Checker</a>
+on Apify. Its source code is open: <a href="https://github.com/AndriyVK/-apify-document-tools">AndriyVK/-apify-document-tools</a>.</p>
+</blockquote>
+<h2 id="the-script">The script</h2>
+<pre><code class="language-python">from apify_client import ApifyClient
+
+client = ApifyClient(&quot;&lt;YOUR_APIFY_TOKEN&gt;&quot;)
+run = client.actor(&quot;ai_admin/domain-whois-dns-ssl&quot;).call(run_input={
+    &quot;domains&quot;: [&quot;wikipedia.org&quot;, &quot;prozorro.gov.ua&quot;, &quot;expired.badssl.com&quot;,
+                &quot;my-little-shop-2027.com&quot;],
+})
+for d in client.dataset(run.default_dataset_id).iterate_items():
+    reg, ssl = d[&quot;registration&quot;], d.get(&quot;ssl&quot;) or {}
+    if not reg[&quot;registered&quot;]:
+        print(d[&quot;domain&quot;], &quot;- free to register&quot;)
+        continue
+    if (reg.get(&quot;daysUntilExpiry&quot;) or 999) &lt; 30:
+        print(d[&quot;domain&quot;], &quot;- renew the domain by&quot;, reg[&quot;expiresDate&quot;])
+    if not ssl.get(&quot;valid&quot;):
+        print(d[&quot;domain&quot;], &quot;- certificate:&quot;, ssl.get(&quot;verifyError&quot;))
+    elif ssl[&quot;daysLeft&quot;] &lt; 14:
+        print(d[&quot;domain&quot;], &quot;- certificate valid until&quot;, ssl[&quot;validTo&quot;])
+</code></pre>
+<pre><code class="language-text">my-little-shop-2027.com - free to register
+expired.badssl.com - certificate: certificate has expired
+</code></pre>
+<p>Two well-known sites are fine, so the script stays quiet about them. The third is a public test site with a deliberately
+expired certificate, and the fourth is a name I made up.</p>
+<h2 id="what-each-record-holds">What each record holds</h2>
+<table>
+<thead>
+<tr>
+<th>Address</th>
+<th>Domain valid until</th>
+<th>Certificate</th>
+<th>E-mail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>wikipedia.org</td>
+<td>2028-01-13, 385 days</td>
+<td>valid, 68 days left</td>
+<td>MX, SPF, DMARC</td>
+</tr>
+<tr>
+<td>prozorro.gov.ua</td>
+<td>2027-11-10, 321 days</td>
+<td>valid, 44 days left</td>
+<td>MX, SPF, DMARC</td>
+</tr>
+<tr>
+<td>expired.badssl.com</td>
+<td>2027-04-07, 104 days</td>
+<td><code>certificate has expired</code></td>
+<td>no records</td>
+</tr>
+<tr>
+<td>my-little-shop-2027.com</td>
+<td>free</td>
+<td>-</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<p>Registration comes from RDAP, with WHOIS as the fallback. For a subdomain you get the registration of its parent
+domain, named in <code>registrableDomain</code>. SPF and DMARC are separate fields, so you can see at a glance which domains are
+ready to send mail.</p>
+<h2 id="run-it-every-morning">Run it every morning</h2>
+<p>Save the input as a Task in Apify and add a Schedule. In n8n or Make, call the Actor from the Apify node with the same
+input and send the lines to your chat. For an AI agent, <code>https://mcp.apify.com?tools=ai_admin/domain-whois-dns-ssl</code>
+with your Apify token adds it as an MCP tool.</p>
+<h2 id="price">Price</h2>
+<p>One domain costs $0.0035 on the free plan and $0.0025-0.003 on paid plans; a run adds $0.0005. Registration, DNS and
+certificate are one price. These four addresses are $0.0145. A fair price, with no hidden extras.</p>
+<h2 id="try-it-in-two-minutes">Try it in two minutes</h2>
+<ol>
+<li>Open <a href="https://apify.com/ai_admin/domain-whois-dns-ssl">Domain WHOIS, DNS &amp; SSL Checker</a> and press <strong>Try for free</strong>.</li>
+<li>Put your addresses into <strong>Domains</strong> and press <strong>Start</strong>.</li>
+<li>Apify's free plan includes $5 of usage every month.</li>
+</ol>
+<p>How many domains do you look after, counting the old ones?</p></article>
+</main>
+<footer><p>Every guide is tested on real files. I build the Apify Actors shown here; their source code is open on GitHub.</p>
+<p><a href="https://apify.com/ai_admin">Apify Store</a> · <a href="https://github.com/AndriyVK/-apify-document-tools">GitHub</a> · <a href="/feed.xml">RSS</a></p></footer>
+<script data-goatcounter="https://andriyvk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

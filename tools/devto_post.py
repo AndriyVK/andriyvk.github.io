@@ -1,6 +1,7 @@
 import json, re, sys, urllib.request
 SITE = 'https://andriyvk.github.io'
 TAGS = {
+    'domain-and-ssl-expiry-check-python': ['python', 'devops', 'webdev', 'monitoring'],
     'scanned-price-list-to-csv': ['ocr', 'python', 'automation', 'tutorial'],
     'research-pdf-to-markdown-for-rag': ['rag', 'pdf', 'python', 'ai'],
     'ukrainian-scans-to-markdown': ['ocr', 'python', 'rag', 'ai'],
