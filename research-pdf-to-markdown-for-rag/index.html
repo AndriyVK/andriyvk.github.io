@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research PDFs to Markdown for RAG - two columns in reading order, sections and tables</title>
+<meta name="description" content="Turn a two-column research paper into clean Markdown and chunks labelled with their section, in one API call. A real run on an open paper, checked sentence by sentence, with the code and the price.">
+<link rel="canonical" href="https://andriyvk.github.io/research-pdf-to-markdown-for-rag/"><link rel="alternate" hreflang="en" href="https://andriyvk.github.io/research-pdf-to-markdown-for-rag/"><link rel="alternate" hreflang="uk" href="https://andriyvk.github.io/uk/naukovi-pdf-v-markdown-dlia-rag/">
+<meta property="og:title" content="Research PDFs to Markdown for RAG - two columns in reading order, sections and tables">
+<meta property="og:description" content="Turn a two-column research paper into clean Markdown and chunks labelled with their section, in one API call. A real run on an open paper, checked sentence by sentence, with the code and the price.">
+<meta property="og:url" content="https://andriyvk.github.io/research-pdf-to-markdown-for-rag/">
+<meta property="og:type" content="article">
+<link rel="alternate" type="application/rss+xml" title="AndriyVK Tools" href="https://andriyvk.github.io/feed.xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Research PDFs to Markdown for RAG - two columns in reading order, sections and tables", "description": "Turn a two-column research paper into clean Markdown and chunks labelled with their section, in one API call. A real run on an open paper, checked sentence by sentence, with the code and the price.", "datePublished": "2026-12-24", "inLanguage": "en", "author": {"@type": "Person", "name": "AndriyVK", "url": "https://github.com/AndriyVK"}}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">AndriyVK Tools</a>
+<nav><a href="/uk/naukovi-pdf-v-markdown-dlia-rag/">Українською</a> <a href="https://github.com/AndriyVK/-apify-document-tools">GitHub</a></nav></header>
+<main>
+<article><p class="date">24.12.2026</p><h1>Research PDFs to Markdown for RAG - two columns in reading order, sections and tables</h1><p class="lead">Turn a two-column research paper into clean Markdown and chunks labelled with their section, in one API call. A real run on an open paper, checked sentence by sentence, with the code and the price.</p><p>A research paper is written in two columns, and an AI pipeline needs one stream of text: the left column, then the
+right one, with sections and tables in place. This guide turns such a PDF into Markdown and ready chunks in one API
+call. The run below is from 24 December 2026.</p>
+<blockquote>
+<p>Disclosure: I built the tool used here, <a href="https://apify.com/ai_admin/document-to-markdown">Document to Markdown for AI</a>
+on Apify. Its source code is open: <a href="https://github.com/AndriyVK/-apify-document-tools">AndriyVK/-apify-document-tools</a>.</p>
+</blockquote>
+<h2 id="the-call">The call</h2>
+<pre><code class="language-python">from apify_client import ApifyClient
+
+client = ApifyClient(&quot;&lt;YOUR_APIFY_TOKEN&gt;&quot;)
+run = client.actor(&quot;ai_admin/document-to-markdown&quot;).call(run_input={
+    &quot;sources&quot;: [{&quot;url&quot;: &quot;https://arxiv.org/pdf/2309.15217&quot;}],
+    &quot;chunkSize&quot;: 1500,             # chunks of up to 1,500 characters
+    &quot;removeHeadersFooters&quot;: True,  # no running titles or page numbers
+})
+for doc in client.dataset(run.default_dataset_id).iterate_items():
+    print(doc[&quot;textPages&quot;], len(doc[&quot;tables&quot;]), len(doc[&quot;chunks&quot;]))
+    for chunk in doc[&quot;chunks&quot;]:
+        print(chunk[&quot;index&quot;], chunk[&quot;heading&quot;], len(chunk[&quot;text&quot;]))
+</code></pre>
+<p>The paper is <em>Ragas: Automated Evaluation of Retrieval Augmented Generation</em> by Shahul Es and co-authors
+(<a href="https://arxiv.org/abs/2309.15217">arXiv 2309.15217</a>, CC BY 4.0): eight pages, two columns, four tables.</p>
+<h2 id="columns-in-reading-order">Columns in reading order</h2>
+<p>I took every sentence of the paper in its reading order and looked for it in the Markdown, whole and unbroken:
+<strong>179 of 182 sentences are there word for word</strong>. Words split at the end of a line are joined back, and a sentence that
+continues in the next column or on the next page stays one sentence.</p>
+<h2 id="sections-become-headings-chunks-know-their-section">Sections become headings, chunks know their section</h2>
+<pre><code class="language-text">## Abstract
+## 1 Introduction
+## 2 Related Work
+## 3 Evaluation Strategies
+## 4 The WikiEval Dataset
+## 5 Experiments
+## 6 Conclusions
+## References
+</code></pre>
+<p>Subsections such as "3.1" get the next level. Every chunk carries the section it comes from:</p>
+<pre><code class="language-text">index  heading                    characters
+4      2 Related Work             1477
+7      3 Evaluation Strategies    1469
+14     5 Experiments              1495
+</code></pre>
+<p>That one field is useful right away: show the section next to an answer, search only in "Experiments", or leave the
+bibliography out of the vector database:</p>
+<pre><code class="language-python">chunks = [c for c in doc[&quot;chunks&quot;] if c[&quot;heading&quot;] != &quot;References&quot;]
+</code></pre>
+<h2 id="tables-stay-tables">Tables stay tables</h2>
+<p>Papers usually draw tables with a few horizontal rules. All four tables of this one came back both in the Markdown and
+as rows of cells in <code>tables</code>. Table 1, exactly as returned:</p>
+<pre><code class="language-text">|  | Faith. | Ans. Rel. | Cont. Rel. |
+| --- | --- | --- | --- |
+| Ragas | 0.95 | 0.78 | 0.70 |
+| GPT Score | 0.72 | 0.52 | 0.63 |
+| GPT Ranking | 0.54 | 0.40 | 0.52 |
+</code></pre>
+<p>Every number matches the PDF.</p>
+<h2 id="your-own-library">Your own library</h2>
+<p>Put as many links into <code>sources</code> as you need: arXiv links, share links from Google Drive and Dropbox ("Anyone with the
+link"), scans, Word files. <code>pageRange</code> takes only the pages you want, for example <code>"1-8"</code> to skip the appendix. In n8n
+or Make, call the Actor from the Apify node with the same input; for an AI agent,
+<code>https://mcp.apify.com?tools=ai_admin/document-to-markdown</code> with your Apify token adds it as an MCP tool.</p>
+<h2 id="price">Price</h2>
+<p>A page read from its text layer costs $0.0025 on the free plan and $0.0015-0.002 on paid plans; a run adds $0.001 with
+the default memory. This eight-page paper is $0.021 on the free plan. Tables and chunks are included. A fair price,
+with no hidden extras.</p>
+<h2 id="try-it-in-two-minutes">Try it in two minutes</h2>
+<ol>
+<li>Open <a href="https://apify.com/ai_admin/document-to-markdown">Document to Markdown for AI</a> and press <strong>Try for free</strong>.</li>
+<li>Paste a link to a paper into <strong>Sources</strong>, set <strong>chunkSize</strong> and press <strong>Start</strong>.</li>
+<li>Apify's free plan includes $5 of usage every month - enough for your own reading list.</li>
+</ol>
+<p>Which papers would you put into your knowledge base first?</p></article>
+</main>
+<footer><p>Every guide is tested on real files. I build the Apify Actors shown here; their source code is open on GitHub.</p>
+<p><a href="https://apify.com/ai_admin">Apify Store</a> · <a href="https://github.com/AndriyVK/-apify-document-tools">GitHub</a> · <a href="/feed.xml">RSS</a></p></footer>
+<script data-goatcounter="https://andriyvk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

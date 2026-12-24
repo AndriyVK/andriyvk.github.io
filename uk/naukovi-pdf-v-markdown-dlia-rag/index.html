@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Наукові PDF у Markdown для RAG - дві колонки в порядку читання, розділи й таблиці</title>
+<meta name="description" content="Як одним викликом API перетворити наукову статтю у дві колонки на чистий Markdown і фрагменти з назвою розділу. Справжній запуск на відкритій статті з перевіркою речення за реченням, код і ціна.">
+<link rel="canonical" href="https://andriyvk.github.io/uk/naukovi-pdf-v-markdown-dlia-rag/"><link rel="alternate" hreflang="uk" href="https://andriyvk.github.io/uk/naukovi-pdf-v-markdown-dlia-rag/"><link rel="alternate" hreflang="en" href="https://andriyvk.github.io/research-pdf-to-markdown-for-rag/">
+<meta property="og:title" content="Наукові PDF у Markdown для RAG - дві колонки в порядку читання, розділи й таблиці">
+<meta property="og:description" content="Як одним викликом API перетворити наукову статтю у дві колонки на чистий Markdown і фрагменти з назвою розділу. Справжній запуск на відкритій статті з перевіркою речення за реченням, код і ціна.">
+<meta property="og:url" content="https://andriyvk.github.io/uk/naukovi-pdf-v-markdown-dlia-rag/">
+<meta property="og:type" content="article">
+<link rel="alternate" type="application/rss+xml" title="AndriyVK Tools" href="https://andriyvk.github.io/feed.xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Наукові PDF у Markdown для RAG - дві колонки в порядку читання, розділи й таблиці", "description": "Як одним викликом API перетворити наукову статтю у дві колонки на чистий Markdown і фрагменти з назвою розділу. Справжній запуск на відкритій статті з перевіркою речення за реченням, код і ціна.", "datePublished": "2026-12-24", "inLanguage": "uk", "author": {"@type": "Person", "name": "AndriyVK", "url": "https://github.com/AndriyVK"}}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/uk/">AndriyVK Tools</a>
+<nav><a href="/research-pdf-to-markdown-for-rag/">English</a> <a href="https://github.com/AndriyVK/-apify-document-tools">GitHub</a></nav></header>
+<main>
+<article><p class="date">24.12.2026</p><h1>Наукові PDF у Markdown для RAG - дві колонки в порядку читання, розділи й таблиці</h1><p class="lead">Як одним викликом API перетворити наукову статтю у дві колонки на чистий Markdown і фрагменти з назвою розділу. Справжній запуск на відкритій статті з перевіркою речення за реченням, код і ціна.</p><p>Наукову статтю верстають у дві колонки, а системі зі ШІ потрібен один потік тексту: ліва колонка, потім права, з
+розділами й таблицями на своїх місцях. Тут такий PDF перетворюється на Markdown і готові фрагменти одним викликом API.
+Запуск нижче зроблено 24 грудня 2026 року.</p>
+<blockquote>
+<p>Розкриття: інструмент, який тут використано, <a href="https://apify.com/ai_admin/document-to-markdown">Document to Markdown for AI</a>
+на Apify, зробив я. Код відкритий: <a href="https://github.com/AndriyVK/-apify-document-tools">AndriyVK/-apify-document-tools</a>.</p>
+</blockquote>
+<h2 id="_1">Виклик</h2>
+<pre><code class="language-python">from apify_client import ApifyClient
+
+client = ApifyClient(&quot;&lt;YOUR_APIFY_TOKEN&gt;&quot;)
+run = client.actor(&quot;ai_admin/document-to-markdown&quot;).call(run_input={
+    &quot;sources&quot;: [{&quot;url&quot;: &quot;https://arxiv.org/pdf/2309.15217&quot;}],
+    &quot;chunkSize&quot;: 1500,             # фрагменти до 1500 знаків
+    &quot;removeHeadersFooters&quot;: True,  # без колонтитулів і номерів сторінок
+})
+for doc in client.dataset(run.default_dataset_id).iterate_items():
+    print(doc[&quot;textPages&quot;], len(doc[&quot;tables&quot;]), len(doc[&quot;chunks&quot;]))
+    for chunk in doc[&quot;chunks&quot;]:
+        print(chunk[&quot;index&quot;], chunk[&quot;heading&quot;], len(chunk[&quot;text&quot;]))
+</code></pre>
+<p>Стаття - <em>Ragas: Automated Evaluation of Retrieval Augmented Generation</em>, Shahul Es та співавтори
+(<a href="https://arxiv.org/abs/2309.15217">arXiv 2309.15217</a>, CC BY 4.0): вісім сторінок, дві колонки, чотири таблиці.</p>
+<h2 id="_2">Колонки в порядку читання</h2>
+<p>Я взяв кожне речення статті в порядку читання і пошукав його в Markdown, ціле й без розривів: <strong>179 зі 182 речень на
+місці слово в слово</strong>. Слова, розбиті переносом у кінці рядка, з'єднано, а речення, що продовжується в сусідній колонці
+чи на наступній сторінці, лишається одним реченням.</p>
+<h2 id="_3">Розділи стають заголовками, фрагменти знають свій розділ</h2>
+<pre><code class="language-text">## Abstract
+## 1 Introduction
+## 2 Related Work
+## 3 Evaluation Strategies
+## 4 The WikiEval Dataset
+## 5 Experiments
+## 6 Conclusions
+## References
+</code></pre>
+<p>Підрозділи на кшталт «3.1» отримують наступний рівень. Кожен фрагмент несе назву розділу, з якого він узятий:</p>
+<pre><code class="language-text">index  heading                    characters
+4      2 Related Work             1477
+7      3 Evaluation Strategies    1469
+14     5 Experiments              1495
+</code></pre>
+<p>Це поле корисне одразу: покажіть розділ поруч із відповіддю, шукайте в «Experiments» або залиште список літератури поза
+векторною базою:</p>
+<pre><code class="language-python">chunks = [c for c in doc[&quot;chunks&quot;] if c[&quot;heading&quot;] != &quot;References&quot;]
+</code></pre>
+<h2 id="_4">Таблиці лишаються таблицями</h2>
+<p>У статтях таблиці зазвичай розкреслено кількома горизонтальними лініями. Усі чотири таблиці цієї статті повернулися і в
+Markdown, і рядками клітинок у <code>tables</code>. Таблиця 1, саме така, як її повернув запуск:</p>
+<pre><code class="language-text">|  | Faith. | Ans. Rel. | Cont. Rel. |
+| --- | --- | --- | --- |
+| Ragas | 0.95 | 0.78 | 0.70 |
+| GPT Score | 0.72 | 0.52 | 0.63 |
+| GPT Ranking | 0.54 | 0.40 | 0.52 |
+</code></pre>
+<p>Кожне число збігається з PDF.</p>
+<h2 id="_5">Ваша власна бібліотека</h2>
+<p>Додайте в <code>sources</code> стільки посилань, скільки потрібно: arXiv, посилання «Поділитися» з Google Drive і Dropbox («Усі, хто
+має посилання»), скани, файли Word. <code>pageRange</code> бере потрібні сторінки, наприклад <code>"1-8"</code>, щоб пропустити додатки. У
+n8n чи Make викликайте Actor вузлом Apify з тим самим входом; для ШІ-агента
+<code>https://mcp.apify.com?tools=ai_admin/document-to-markdown</code> з вашим токеном Apify додає його як інструмент MCP.</p>
+<h2 id="_6">Ціна</h2>
+<p>Сторінка, прочитана з текстового шару, коштує $0,0025 на безкоштовному плані і $0,0015-0,002 на платних; запуск додає
+$0,001 із пам'яттю за замовчуванням. Ця стаття на вісім сторінок - $0,021 на безкоштовному плані. Таблиці й фрагменти
+входять у ціну. Справедлива ціна, без прихованих доплат.</p>
+<h2 id="_7">Спробуйте за дві хвилини</h2>
+<ol>
+<li>Відкрийте <a href="https://apify.com/ai_admin/document-to-markdown">Document to Markdown for AI</a> і натисніть <strong>Try for free</strong>.</li>
+<li>Вставте посилання на статтю в <strong>Sources</strong>, задайте <strong>chunkSize</strong> і натисніть <strong>Start</strong>.</li>
+<li>Безкоштовний план Apify щомісяця дає $5 - цього вистачить для вашого списку літератури.</li>
+</ol>
+<p>Які статті ви першими додали б до своєї бази знань?</p></article>
+</main>
+<footer><p>Кожну інструкцію перевірено на справжніх файлах. Apify Actors, про які тут ідеться, зробив я; їхній код відкритий на GitHub.</p>
+<p><a href="https://apify.com/ai_admin">Apify Store</a> · <a href="https://github.com/AndriyVK/-apify-document-tools">GitHub</a> · <a href="/feed.xml">RSS</a></p></footer>
+<script data-goatcounter="https://andriyvk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

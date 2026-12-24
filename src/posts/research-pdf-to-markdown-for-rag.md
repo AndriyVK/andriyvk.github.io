@@ -1,0 +1,104 @@
+title: Research PDFs to Markdown for RAG - two columns in reading order, sections and tables
+description: Turn a two-column research paper into clean Markdown and chunks labelled with their section, in one API call. A real run on an open paper, checked sentence by sentence, with the code and the price.
+date: 2026-12-24
+lang: en
+slug: research-pdf-to-markdown-for-rag
+pair: naukovi-pdf-v-markdown-dlia-rag
+---
+A research paper is written in two columns, and an AI pipeline needs one stream of text: the left column, then the
+right one, with sections and tables in place. This guide turns such a PDF into Markdown and ready chunks in one API
+call. The run below is from 24 December 2026.
+
+> Disclosure: I built the tool used here, [Document to Markdown for AI](https://apify.com/ai_admin/document-to-markdown)
+> on Apify. Its source code is open: [AndriyVK/-apify-document-tools](https://github.com/AndriyVK/-apify-document-tools).
+
+## The call
+
+```python
+from apify_client import ApifyClient
+
+client = ApifyClient("<YOUR_APIFY_TOKEN>")
+run = client.actor("ai_admin/document-to-markdown").call(run_input={
+    "sources": [{"url": "https://arxiv.org/pdf/2309.15217"}],
+    "chunkSize": 1500,             # chunks of up to 1,500 characters
+    "removeHeadersFooters": True,  # no running titles or page numbers
+})
+for doc in client.dataset(run.default_dataset_id).iterate_items():
+    print(doc["textPages"], len(doc["tables"]), len(doc["chunks"]))
+    for chunk in doc["chunks"]:
+        print(chunk["index"], chunk["heading"], len(chunk["text"]))
+```
+
+The paper is *Ragas: Automated Evaluation of Retrieval Augmented Generation* by Shahul Es and co-authors
+([arXiv 2309.15217](https://arxiv.org/abs/2309.15217), CC BY 4.0): eight pages, two columns, four tables.
+
+## Columns in reading order
+
+I took every sentence of the paper in its reading order and looked for it in the Markdown, whole and unbroken:
+**179 of 182 sentences are there word for word**. Words split at the end of a line are joined back, and a sentence that
+continues in the next column or on the next page stays one sentence.
+
+## Sections become headings, chunks know their section
+
+```text
+## Abstract
+## 1 Introduction
+## 2 Related Work
+## 3 Evaluation Strategies
+## 4 The WikiEval Dataset
+## 5 Experiments
+## 6 Conclusions
+## References
+```
+
+Subsections such as "3.1" get the next level. Every chunk carries the section it comes from:
+
+```text
+index  heading                    characters
+4      2 Related Work             1477
+7      3 Evaluation Strategies    1469
+14     5 Experiments              1495
+```
+
+That one field is useful right away: show the section next to an answer, search only in "Experiments", or leave the
+bibliography out of the vector database:
+
+```python
+chunks = [c for c in doc["chunks"] if c["heading"] != "References"]
+```
+
+## Tables stay tables
+
+Papers usually draw tables with a few horizontal rules. All four tables of this one came back both in the Markdown and
+as rows of cells in `tables`. Table 1, exactly as returned:
+
+```text
+|  | Faith. | Ans. Rel. | Cont. Rel. |
+| --- | --- | --- | --- |
+| Ragas | 0.95 | 0.78 | 0.70 |
+| GPT Score | 0.72 | 0.52 | 0.63 |
+| GPT Ranking | 0.54 | 0.40 | 0.52 |
+```
+
+Every number matches the PDF.
+
+## Your own library
+
+Put as many links into `sources` as you need: arXiv links, share links from Google Drive and Dropbox ("Anyone with the
+link"), scans, Word files. `pageRange` takes only the pages you want, for example `"1-8"` to skip the appendix. In n8n
+or Make, call the Actor from the Apify node with the same input; for an AI agent,
+`https://mcp.apify.com?tools=ai_admin/document-to-markdown` with your Apify token adds it as an MCP tool.
+
+## Price
+
+A page read from its text layer costs $0.0025 on the free plan and $0.0015-0.002 on paid plans; a run adds $0.001 with
+the default memory. This eight-page paper is $0.021 on the free plan. Tables and chunks are included. A fair price,
+with no hidden extras.
+
+## Try it in two minutes
+
+1. Open [Document to Markdown for AI](https://apify.com/ai_admin/document-to-markdown) and press **Try for free**.
+2. Paste a link to a paper into **Sources**, set **chunkSize** and press **Start**.
+3. Apify's free plan includes $5 of usage every month - enough for your own reading list.
+
+Which papers would you put into your knowledge base first?
