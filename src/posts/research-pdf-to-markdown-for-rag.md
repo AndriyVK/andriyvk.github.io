@@ -7,7 +7,7 @@ pair: naukovi-pdf-v-markdown-dlia-rag
 ---
 A research paper is written in two columns, and an AI pipeline needs one stream of text: the left column, then the
 right one, with sections and tables in place. This guide turns such a PDF into Markdown and ready chunks in one API
-call. The run below is from 24 December 2026.
+call. The run below is from 25 December 2026.
 
 > Disclosure: I built the tool used here, [Document to Markdown for AI](https://apify.com/ai_admin/document-to-markdown)
 > on Apify. Its source code is open: [AndriyVK/-apify-document-tools](https://github.com/AndriyVK/-apify-document-tools).
@@ -26,7 +26,7 @@ run = client.actor("ai_admin/document-to-markdown").call(run_input={
 for doc in client.dataset(run.default_dataset_id).iterate_items():
     print(doc["textPages"], len(doc["tables"]), len(doc["chunks"]))
     for chunk in doc["chunks"]:
-        print(chunk["index"], chunk["heading"], len(chunk["text"]))
+        print(chunk["index"], chunk["page"], chunk["heading"], len(chunk["text"]))
 ```
 
 The paper is *Ragas: Automated Evaluation of Retrieval Augmented Generation* by Shahul Es and co-authors
@@ -35,7 +35,7 @@ The paper is *Ragas: Automated Evaluation of Retrieval Augmented Generation* by 
 ## Columns in reading order
 
 I took every sentence of the paper in its reading order and looked for it in the Markdown, whole and unbroken:
-**179 of 182 sentences are there word for word**. Words split at the end of a line are joined back, and a sentence that
+**180 of 182 sentences are there word for word**. Words split at the end of a line are joined back, and a sentence that
 continues in the next column or on the next page stays one sentence.
 
 ## Sections become headings, chunks know their section
@@ -56,10 +56,10 @@ Subsections such as "3.1" get the next level. Every chunk is labelled too: the f
 the abstract, by the title of the paper, the others by their section:
 
 ```text
-index  heading                    characters
-4      2 Related Work             1477
-7      3 Evaluation Strategies    1469
-14     5 Experiments              1495
+index  page  heading                    characters
+4      2     2 Related Work             1477
+7      2     3 Evaluation Strategies    1469
+14     5     5 Experiments              1493
 ```
 
 That one field is useful right away: show the section next to an answer, search only in "Experiments", or leave the
@@ -68,6 +68,22 @@ bibliography out of the vector database:
 ```python
 chunks = [c for c in doc["chunks"] if c["heading"] != "References"]
 ```
+
+## Every chunk knows its page
+
+`page` and `pageEnd` hold the pages where a chunk starts and ends, so an answer can point to the exact place in the PDF.
+The record also has `pages`, one line per page: how the text was read and how many characters it gave. Here is a test
+file with two text pages, a scan and a blank sheet:
+
+```text
+page 1  text  4235 characters
+page 2  text  4851 characters
+page 3  ocr   3842 characters
+page 4  text     0 characters
+```
+
+Text pages, scans and blank sheets are told apart, and a page with a picture and almost no text is named in `warnings`.
+One look shows whether the whole document reached your index.
 
 ## Tables stay tables
 

@@ -20,7 +20,7 @@
 <main>
 <article><p class="date">24.12.2026</p><h1>Наукові PDF у Markdown для RAG - дві колонки в порядку читання, розділи й таблиці</h1><p class="lead">Як одним викликом API перетворити наукову статтю у дві колонки на чистий Markdown і фрагменти з назвою розділу. Справжній запуск на відкритій статті з перевіркою речення за реченням, код і ціна.</p><p>Наукову статтю верстають у дві колонки, а системі зі ШІ потрібен один потік тексту: ліва колонка, потім права, з
 розділами й таблицями на своїх місцях. Тут такий PDF перетворюється на Markdown і готові фрагменти одним викликом API.
-Запуск нижче зроблено 24 грудня 2026 року.</p>
+Запуск нижче зроблено 25 грудня 2026 року.</p>
 <blockquote>
 <p>Розкриття: інструмент, який тут використано, <a href="https://apify.com/ai_admin/document-to-markdown">Document to Markdown for AI</a>
 на Apify, зробив я. Код відкритий: <a href="https://github.com/AndriyVK/-apify-document-tools">AndriyVK/-apify-document-tools</a>.</p>
@@ -40,12 +40,12 @@ run = client.actor(&quot;ai_admin/document-to-markdown&quot;).call(run_input={
 for doc in client.dataset(run.default_dataset_id).iterate_items():
     print(doc[&quot;textPages&quot;], len(doc[&quot;tables&quot;]), len(doc[&quot;chunks&quot;]))
     for chunk in doc[&quot;chunks&quot;]:
-        print(chunk[&quot;index&quot;], chunk[&quot;heading&quot;], len(chunk[&quot;text&quot;]))
+        print(chunk[&quot;index&quot;], chunk[&quot;page&quot;], chunk[&quot;heading&quot;], len(chunk[&quot;text&quot;]))
 </code></pre>
 <p>Стаття - <em>Ragas: Automated Evaluation of Retrieval Augmented Generation</em>, Shahul Es та співавтори
 (<a href="https://arxiv.org/abs/2309.15217">arXiv 2309.15217</a>, CC BY 4.0): вісім сторінок, дві колонки, чотири таблиці.</p>
 <h2 id="_2">Колонки в порядку читання</h2>
-<p>Я взяв кожне речення статті в порядку читання і пошукав його в Markdown, ціле й без розривів: <strong>179 зі 182 речень на
+<p>Я взяв кожне речення статті в порядку читання і пошукав його в Markdown, ціле й без розривів: <strong>180 зі 182 речень на
 місці слово в слово</strong>. Слова, розбиті переносом у кінці рядка, з'єднано, а речення, що продовжується в сусідній колонці
 чи на наступній сторінці, лишається одним реченням.</p>
 <h2 id="_3">Розділи стають заголовками, фрагменти знають свій розділ</h2>
@@ -61,16 +61,27 @@ for doc in client.dataset(run.default_dataset_id).iterate_items():
 </code></pre>
 <p>Підрозділи на кшталт «3.1» отримують наступний рівень. Фрагменти теж підписано: перший, з анотацією, - назвою
 статті, решту - назвою розділу:</p>
-<pre><code class="language-text">index  heading                    characters
-4      2 Related Work             1477
-7      3 Evaluation Strategies    1469
-14     5 Experiments              1495
+<pre><code class="language-text">index  page  heading                    characters
+4      2     2 Related Work             1477
+7      2     3 Evaluation Strategies    1469
+14     5     5 Experiments              1493
 </code></pre>
 <p>Це поле корисне одразу: покажіть розділ поруч із відповіддю, шукайте в «Experiments» або залиште список літератури поза
 векторною базою:</p>
 <pre><code class="language-python">chunks = [c for c in doc[&quot;chunks&quot;] if c[&quot;heading&quot;] != &quot;References&quot;]
 </code></pre>
-<h2 id="_4">Таблиці лишаються таблицями</h2>
+<h2 id="_4">Кожен фрагмент знає свою сторінку</h2>
+<p><code>page</code> і <code>pageEnd</code> - сторінки, де фрагмент починається й закінчується, тож відповідь може послатися на точне місце в
+PDF. У записі є ще поле <code>pages</code>, рядок на кожну сторінку: як прочитано текст і скільки знаків вийшло. Ось тестовий
+файл із двома сторінками тексту, сканом і порожнім аркушем:</p>
+<pre><code class="language-text">page 1  text  4235 characters
+page 2  text  4851 characters
+page 3  ocr   3842 characters
+page 4  text     0 characters
+</code></pre>
+<p>Сторінки з текстом, скани й порожні аркуші розрізняються, а сторінку з рисунком і майже без тексту названо в <code>warnings</code>.
+Одного погляду досить, щоб побачити, чи весь документ потрапив у вашу базу.</p>
+<h2 id="_5">Таблиці лишаються таблицями</h2>
 <p>У статтях таблиці зазвичай розкреслено кількома горизонтальними лініями. Усі чотири таблиці цієї статті повернулися і в
 Markdown, і рядками клітинок у <code>tables</code>. Таблиця 1, саме така, як її повернув запуск:</p>
 <pre><code class="language-text">|  | Faith. | Ans. Rel. | Cont. Rel. |
@@ -80,16 +91,16 @@ Markdown, і рядками клітинок у <code>tables</code>. Табли�
 | GPT Ranking | 0.54 | 0.40 | 0.52 |
 </code></pre>
 <p>Кожне число збігається з PDF.</p>
-<h2 id="_5">Ваша власна бібліотека</h2>
+<h2 id="_6">Ваша власна бібліотека</h2>
 <p>Додайте в <code>sources</code> стільки посилань, скільки потрібно: arXiv, посилання «Поділитися» з Google Drive і Dropbox («Усі, хто
 має посилання»), скани, файли Word. <code>pageRange</code> бере потрібні сторінки, наприклад <code>"1-8"</code>, щоб пропустити додатки. У
 n8n чи Make викликайте Actor вузлом Apify з тим самим входом; для ШІ-агента
 <code>https://mcp.apify.com?tools=ai_admin/document-to-markdown</code> з вашим токеном Apify додає його як інструмент MCP.</p>
-<h2 id="_6">Ціна</h2>
+<h2 id="_7">Ціна</h2>
 <p>Сторінка, прочитана з текстового шару, коштує $0,0025 на безкоштовному плані і $0,0015-0,002 на платних; запуск додає
 $0,001 із пам'яттю за замовчуванням. Ця стаття на вісім сторінок - $0,021 на безкоштовному плані. Таблиці й фрагменти
 входять у ціну. Справедлива ціна, без прихованих доплат.</p>
-<h2 id="_7">Спробуйте за дві хвилини</h2>
+<h2 id="_8">Спробуйте за дві хвилини</h2>
 <ol>
 <li>Відкрийте <a href="https://apify.com/ai_admin/document-to-markdown">Document to Markdown for AI</a> і натисніть <strong>Try for free</strong>.</li>
 <li>Вставте посилання на статтю в <strong>Document URLs</strong>, задайте <strong>RAG chunk size</strong> і натисніть <strong>Start</strong>.</li>

@@ -7,7 +7,7 @@ pair: research-pdf-to-markdown-for-rag
 ---
 Наукову статтю верстають у дві колонки, а системі зі ШІ потрібен один потік тексту: ліва колонка, потім права, з
 розділами й таблицями на своїх місцях. Тут такий PDF перетворюється на Markdown і готові фрагменти одним викликом API.
-Запуск нижче зроблено 24 грудня 2026 року.
+Запуск нижче зроблено 25 грудня 2026 року.
 
 > Розкриття: інструмент, який тут використано, [Document to Markdown for AI](https://apify.com/ai_admin/document-to-markdown)
 > на Apify, зробив я. Код відкритий: [AndriyVK/-apify-document-tools](https://github.com/AndriyVK/-apify-document-tools).
@@ -30,7 +30,7 @@ run = client.actor("ai_admin/document-to-markdown").call(run_input={
 for doc in client.dataset(run.default_dataset_id).iterate_items():
     print(doc["textPages"], len(doc["tables"]), len(doc["chunks"]))
     for chunk in doc["chunks"]:
-        print(chunk["index"], chunk["heading"], len(chunk["text"]))
+        print(chunk["index"], chunk["page"], chunk["heading"], len(chunk["text"]))
 ```
 
 Стаття - *Ragas: Automated Evaluation of Retrieval Augmented Generation*, Shahul Es та співавтори
@@ -38,7 +38,7 @@ for doc in client.dataset(run.default_dataset_id).iterate_items():
 
 ## Колонки в порядку читання
 
-Я взяв кожне речення статті в порядку читання і пошукав його в Markdown, ціле й без розривів: **179 зі 182 речень на
+Я взяв кожне речення статті в порядку читання і пошукав його в Markdown, ціле й без розривів: **180 зі 182 речень на
 місці слово в слово**. Слова, розбиті переносом у кінці рядка, з'єднано, а речення, що продовжується в сусідній колонці
 чи на наступній сторінці, лишається одним реченням.
 
@@ -60,10 +60,10 @@ for doc in client.dataset(run.default_dataset_id).iterate_items():
 статті, решту - назвою розділу:
 
 ```text
-index  heading                    characters
-4      2 Related Work             1477
-7      3 Evaluation Strategies    1469
-14     5 Experiments              1495
+index  page  heading                    characters
+4      2     2 Related Work             1477
+7      2     3 Evaluation Strategies    1469
+14     5     5 Experiments              1493
 ```
 
 Це поле корисне одразу: покажіть розділ поруч із відповіддю, шукайте в «Experiments» або залиште список літератури поза
@@ -72,6 +72,22 @@ index  heading                    characters
 ```python
 chunks = [c for c in doc["chunks"] if c["heading"] != "References"]
 ```
+
+## Кожен фрагмент знає свою сторінку
+
+`page` і `pageEnd` - сторінки, де фрагмент починається й закінчується, тож відповідь може послатися на точне місце в
+PDF. У записі є ще поле `pages`, рядок на кожну сторінку: як прочитано текст і скільки знаків вийшло. Ось тестовий
+файл із двома сторінками тексту, сканом і порожнім аркушем:
+
+```text
+page 1  text  4235 characters
+page 2  text  4851 characters
+page 3  ocr   3842 characters
+page 4  text     0 characters
+```
+
+Сторінки з текстом, скани й порожні аркуші розрізняються, а сторінку з рисунком і майже без тексту названо в `warnings`.
+Одного погляду досить, щоб побачити, чи весь документ потрапив у вашу базу.
 
 ## Таблиці лишаються таблицями
 
