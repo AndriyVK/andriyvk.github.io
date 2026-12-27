@@ -70,3 +70,5 @@ A scanned page costs $0.004; a run adds $0.001 with the default memory. This pag
 3. Apify's free plan includes $5 of usage every month.
 
 What would you load into your shop first: a price list or an invoice?
+
+**About the author.** I am a developer from Ukraine, and I build this tool myself. I also run [LadomSoft](https://ladomsoft.com.ua/), my own app store: [Document to Markdown for AI](https://ladomsoft.com.ua/product/apify-document-to-markdown/) has a page there, in Ukrainian.

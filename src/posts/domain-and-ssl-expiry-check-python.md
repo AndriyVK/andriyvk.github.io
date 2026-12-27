@@ -73,3 +73,5 @@ certificate are one price. These four addresses are $0.0145. A fair price, with 
 3. Apify's free plan includes $5 of usage every month.
 
 How many domains do you look after, counting the old ones?
+
+**About the author.** I am a developer from Ukraine, and I build this tool myself. I also run [LadomSoft](https://ladomsoft.com.ua/), my own app store: [Domain WHOIS, DNS & SSL Checker](https://ladomsoft.com.ua/product/apify-domain-whois-dns-ssl/) has a page there, in Ukrainian.

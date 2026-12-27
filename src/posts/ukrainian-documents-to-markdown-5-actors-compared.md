@@ -154,3 +154,5 @@ Or give it to Claude, Cursor or another AI agent as an MCP tool - see
 
 - [Ukrainian scanned PDFs to Markdown for RAG and LLMs](/ukrainian-scans-to-markdown/)
 - [Office to PDF/A for archives and e-filing](/office-to-pdf-a-archive/)
+
+**About the author.** I am a developer from Ukraine, and I build this tool myself. I also run [LadomSoft](https://ladomsoft.com.ua/), my own app store: [Document to Markdown for AI](https://ladomsoft.com.ua/product/apify-document-to-markdown/) has a page there, in Ukrainian.

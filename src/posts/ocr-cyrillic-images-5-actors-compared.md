@@ -137,3 +137,5 @@ will test those next.
 1. Open [Image to Text OCR](https://apify.com/ai_admin/image-to-text-ocr) and press **Try for free**.
 2. The input is already filled with a working example: press **Start**, or put in links to your own files.
 3. Apify's free plan includes $5 of usage every month - enough to test it on your own data.
+
+**About the author.** I am a developer from Ukraine, and I build this tool myself. I also run [LadomSoft](https://ladomsoft.com.ua/), my own app store: [Image to Text OCR](https://ladomsoft.com.ua/product/apify-image-to-text-ocr/) has a page there, in Ukrainian.

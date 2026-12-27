@@ -121,3 +121,5 @@ no hidden extras.
 
 More about the five modes and the contact sheet: [Extract frames from video by API](/extract-frames-from-video-api/).
 What would you send the frames to first - a catalogue, a vision model or a flow? Tell me in the comments.
+
+**About the author.** I am a developer from Ukraine, and I build this tool myself. I also run [LadomSoft](https://ladomsoft.com.ua/), my own app store: [Video Frame Extractor](https://ladomsoft.com.ua/product/apify-video-frame-extractor/) has a page there, in Ukrainian.

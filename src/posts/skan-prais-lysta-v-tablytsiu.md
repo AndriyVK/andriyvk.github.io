@@ -75,3 +75,5 @@ print(doc["warnings"])
 3. Безкоштовний план Apify містить $5 щомісяця.
 
 Що ви завантажили б у магазин першим: прайс чи накладну?
+
+**Про автора.** Я розробник з України, цей інструмент роблю сам. Ще в мене є магазин застосунків [LadomSoft](https://ladomsoft.com.ua/): там є [сторінка Document to Markdown for AI українською](https://ladomsoft.com.ua/product/apify-document-to-markdown/), а поруч - плагіни для інтернет-магазинів.

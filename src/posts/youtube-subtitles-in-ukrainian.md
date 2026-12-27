@@ -182,3 +182,5 @@ reads a video link and answers in text.
 1. Open [Video Transcript & Translation](https://apify.com/ai_admin/social-video-transcript) and press **Try for free**.
 2. The input is already filled with a working example: press **Start**, or put in links to your own videos.
 3. Apify's free plan includes $5 of usage every month - enough to test it on your own data.
+
+**About the author.** I am a developer from Ukraine, and I build this tool myself. I also run [LadomSoft](https://ladomsoft.com.ua/), my own app store: [Video Transcript & Translation](https://ladomsoft.com.ua/product/apify-social-video-transcript/) has a page there, in Ukrainian.

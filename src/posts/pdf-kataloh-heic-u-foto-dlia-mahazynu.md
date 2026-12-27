@@ -69,3 +69,5 @@ all-files.zip 152799
 Безкоштовний план Apify містить $5 щомісяця.
 
 Що у вас зараз лежить у PDF, хоча мало б бути на сторінці товару?
+
+**Про автора.** Я розробник з України, цей інструмент роблю сам. Ще в мене є магазин застосунків [LadomSoft](https://ladomsoft.com.ua/): там є [сторінка PDF to Image & Image Converter українською](https://ladomsoft.com.ua/product/apify-pdf-image-converter/), а поруч - плагіни для інтернет-магазинів.

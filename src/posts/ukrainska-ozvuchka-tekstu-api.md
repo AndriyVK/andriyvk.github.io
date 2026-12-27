@@ -85,3 +85,5 @@ voice: uk_UA-tetiana-high   characters: 120   sentences: 3   durationSeconds: 10
 1. Відкрийте [Text to Speech](https://apify.com/ai_admin/text-to-speech) і натисніть **Try for free**.
 2. Поле вводу вже заповнене робочим прикладом: натисніть **Start** або вставте власний текст.
 3. Безкоштовний план Apify щомісяця дає $5 на використання - цього досить, щоб перевірити інструмент на своїх даних.
+
+**Про автора.** Я розробник з України, цей інструмент роблю сам. Ще в мене є магазин застосунків [LadomSoft](https://ladomsoft.com.ua/): там є [сторінка Text to Speech (TTS) українською](https://ladomsoft.com.ua/product/apify-text-to-speech/), а поруч - плагіни для інтернет-магазинів.

@@ -111,3 +111,5 @@ Which news would you monitor - your brand, a market or a topic? Tell me in the c
 1. Open [Google News Scraper](https://apify.com/ai_admin/google-news-scraper) and press **Try for free**.
 2. The input is already filled with a working example: press **Start**, or put in your own search queries.
 3. Apify's free plan includes $5 of usage every month - enough to test it on your own data.
+
+**About the author.** I am a developer from Ukraine, and I build this tool myself. I also run [LadomSoft](https://ladomsoft.com.ua/), my own app store: [Google News Scraper](https://ladomsoft.com.ua/product/apify-google-news-scraper/) has a page there, in Ukrainian.

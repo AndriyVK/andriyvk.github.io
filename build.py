@@ -14,17 +14,23 @@ import markdown
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = 'https://andriyvk.github.io'
 NAME = 'AndriyVK Tools'
+SHOP = 'https://ladomsoft.com.ua/'
+AUTHOR = {'@type': 'Person', '@id': f'{SITE}/#author', 'name': 'AndriyVK', 'url': f'{SITE}/',
+          'sameAs': ['https://github.com/AndriyVK', 'https://dev.to/andriyvk', 'https://apify.com/ai_admin']}
+STORE = {'@type': 'Organization', '@id': f'{SHOP}#org', 'name': 'LadomSoft', 'url': SHOP, 'founder': {'@id': f'{SITE}/#author'}}
 GOAT = ('<script data-goatcounter="https://andriyvk.goatcounter.com/count" '
         'async src="//gc.zgo.at/count.js"></script>')
 TEXT = {
     'en': {'home': 'Guides', 'tagline': 'Practical guides to open-source tools for documents, audio, video and the web - '
            'with real outputs and prices.', 'read': 'Read', 'other': 'Українською', 'posts': 'Guides',
            'tools': 'Tools', 'about': 'Every guide is tested on real files. I build the Apify Actors shown here; '
-           'their source code is open on GitHub.'},
+           'their source code is open on GitHub. '
+           f'I also run <a href="{SHOP}">LadomSoft</a>, my app store.'},
     'uk': {'home': 'Інструкції', 'tagline': 'Практичні інструкції до відкритих інструментів для документів, звуку, '
            'відео та вебу - з реальними результатами й цінами.', 'read': 'Читати', 'other': 'English',
            'posts': 'Інструкції', 'tools': 'Інструменти', 'about': 'Кожну інструкцію перевірено на справжніх файлах. '
-           'Apify Actors, про які тут ідеться, зробив я; їхній код відкритий на GitHub.'},
+           'Apify Actors, про які тут ідеться, зробив я; їхній код відкритий на GitHub. '
+           f'Мій магазин застосунків - <a href="{SHOP}">LadomSoft</a>.'},
 }
 TOOLS = [
     ('Document to Markdown for AI', 'https://apify.com/ai_admin/document-to-markdown'),
@@ -45,6 +51,16 @@ def read_post(path):
     meta = dict(line.split(': ', 1) for line in head.strip().splitlines())
     meta['body'] = body
     return meta
+
+
+def tool_of(p):
+    """The Apify Actor the article is about, with its page in the author's store (the MCP article covers several)."""
+    m = re.search(r'\[([^\]]+)\]\(https://apify\.com/ai_admin/([a-z-]+)\)', p['body'])
+    if p['slug'].startswith('mcp-') or not m:
+        return {}
+    return {'about': {'@type': 'SoftwareApplication', 'name': m[1], 'url': f'https://apify.com/ai_admin/{m[2]}',
+                      'sameAs': f'{SHOP}product/apify-{m[2]}/', 'applicationCategory': 'DeveloperApplication',
+                      'operatingSystem': 'Web', 'author': {'@id': f'{SITE}/#author'}, 'publisher': {'@id': f'{SHOP}#org'}}}
 
 
 def url_of(p):
@@ -97,6 +113,8 @@ LONG_DASHES = ('\u2014', '\u2013')   # owner's rule: only the short "-" on the s
 def main():
     for n in sorted(os.listdir(os.path.join(ROOT, 'src/posts'))):
         text = open(os.path.join(ROOT, 'src/posts', n), encoding='utf-8').read()
+        if 'https://ladomsoft.com.ua/' not in text:
+            raise SystemExit(f'{n}: add the "About the author" block at the end')
         if any(d in text for d in LONG_DASHES):
             raise SystemExit(f'{n}: long dash found, use "-"')
     posts = sorted((read_post(os.path.join(ROOT, 'src/posts', n)) for n in os.listdir(os.path.join(ROOT, 'src/posts'))
@@ -118,7 +136,7 @@ def main():
         d = datetime.date.fromisoformat(p['date'])
         ld = json.dumps({'@context': 'https://schema.org', '@type': 'TechArticle', 'headline': p['title'],
                          'description': p['description'], 'datePublished': p['date'], 'inLanguage': p['lang'],
-                         'author': {'@type': 'Person', 'name': 'AndriyVK', 'url': 'https://github.com/AndriyVK'}},
+                         'author': AUTHOR, 'publisher': STORE, **tool_of(p)},
                         ensure_ascii=False)
         content = (f'<article><p class="date">{d:%d.%m.%Y}</p><h1>{html.escape(p["title"])}</h1>'
                    f'<p class="lead">{html.escape(p["description"])}</p>{body}</article>')

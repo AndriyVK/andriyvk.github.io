@@ -162,3 +162,5 @@ fee.
 - [Office to PDF/A for archives and e-filing](/office-to-pdf-a-archive/)
 - [Ukrainian text to speech by API](/ukrainian-text-to-speech-api/)
 - [YouTube subtitles in Ukrainian](/youtube-subtitles-in-ukrainian/)
+
+**About the author.** I am a developer from Ukraine, and I build the tools in this guide. I also run [LadomSoft](https://ladomsoft.com.ua/), my own app store: every tool has a page there, in Ukrainian.

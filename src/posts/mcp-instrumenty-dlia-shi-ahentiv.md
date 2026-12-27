@@ -160,3 +160,5 @@ asyncio.run(main())
 - [Word, Excel і PowerPoint у PDF/A для архіву та суду](/uk/office-v-pdf-a-sud-arkhiv/)
 - [Українська озвучка тексту через API](/uk/ukrainska-ozvuchka-tekstu-api/)
 - [Субтитри YouTube українською](/uk/subtytry-youtube-ukrainskoyu/)
+
+**Про автора.** Я розробник з України, інструменти з цієї статті роблю сам. Ще в мене є магазин застосунків [LadomSoft](https://ladomsoft.com.ua/): там кожен інструмент має сторінку українською, а поруч - плагіни для інтернет-магазинів.

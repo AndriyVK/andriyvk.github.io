@@ -73,3 +73,5 @@ $0.069 on the free plan; six frames in count mode would be $0.015.
 3. Apify's free plan includes $5 of usage every month - enough for your own videos.
 
 Which TikTok would you hand to an AI first?
+
+**About the author.** I am a developer from Ukraine, and I build this tool myself. I also run [LadomSoft](https://ladomsoft.com.ua/), my own app store: [Video Frame Extractor](https://ladomsoft.com.ua/product/apify-video-frame-extractor/) has a page there, in Ukrainian.

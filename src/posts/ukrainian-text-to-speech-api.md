@@ -82,3 +82,5 @@ hand back the audio.
 1. Open [Text to Speech](https://apify.com/ai_admin/text-to-speech) and press **Try for free**.
 2. The input is already filled with a working example: press **Start**, or put in your own text.
 3. Apify's free plan includes $5 of usage every month - enough to test it on your own data.
+
+**About the author.** I am a developer from Ukraine, and I build this tool myself. I also run [LadomSoft](https://ladomsoft.com.ua/), my own app store: [Text to Speech (TTS)](https://ladomsoft.com.ua/product/apify-text-to-speech/) has a page there, in Ukrainian.

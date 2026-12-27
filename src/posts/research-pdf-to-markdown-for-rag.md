@@ -120,3 +120,5 @@ with no hidden extras.
 3. Apify's free plan includes $5 of usage every month - enough for your own reading list.
 
 Which papers would you put into your knowledge base first?
+
+**About the author.** I am a developer from Ukraine, and I build this tool myself. I also run [LadomSoft](https://ladomsoft.com.ua/), my own app store: [Document to Markdown for AI](https://ladomsoft.com.ua/product/apify-document-to-markdown/) has a page there, in Ukrainian.

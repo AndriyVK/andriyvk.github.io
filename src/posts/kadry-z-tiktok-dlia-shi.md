@@ -76,3 +76,5 @@ duration: 45.8 s   1080 x 1920   frames: 27   sceneCount: 27   run: 37 s
 3. Безкоштовний план Apify щомісяця дає $5 - цього вистачить для ваших власних відео.
 
 Який TikTok ви першим передали б ШІ?
+
+**Про автора.** Я розробник з України, цей інструмент роблю сам. Ще в мене є магазин застосунків [LadomSoft](https://ladomsoft.com.ua/): там є [сторінка Video Frame Extractor українською](https://ladomsoft.com.ua/product/apify-video-frame-extractor/), а поруч - плагіни для інтернет-магазинів.

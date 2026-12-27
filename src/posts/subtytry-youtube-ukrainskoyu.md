@@ -186,3 +186,5 @@ $0,012 за хвилину замість $0,006 на платному план�
 1. Відкрийте [Video Transcript & Translation](https://apify.com/ai_admin/social-video-transcript) і натисніть **Try for free**.
 2. Поле вводу вже заповнене робочим прикладом: натисніть **Start** або вставте посилання на власні відео.
 3. Безкоштовний план Apify щомісяця дає $5 на використання - цього досить, щоб перевірити інструмент на своїх даних.
+
+**Про автора.** Я розробник з України, цей інструмент роблю сам. Ще в мене є магазин застосунків [LadomSoft](https://ladomsoft.com.ua/): там є [сторінка Video Transcript & Translation українською](https://ladomsoft.com.ua/product/apify-social-video-transcript/), а поруч - плагіни для інтернет-магазинів.

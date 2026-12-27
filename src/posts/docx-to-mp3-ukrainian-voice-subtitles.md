@@ -113,3 +113,5 @@ adds it as an MCP tool, so an agent can hand back the audio of a document it has
 3. Apify's free plan includes $5 of usage every month - enough to voice your own documents.
 
 Which document would you turn into audio first?
+
+**About the author.** I am a developer from Ukraine, and I build this tool myself. I also run [LadomSoft](https://ladomsoft.com.ua/), my own app store: [Text to Speech (TTS)](https://ladomsoft.com.ua/product/apify-text-to-speech/) has a page there, in Ukrainian.

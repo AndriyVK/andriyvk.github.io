@@ -120,3 +120,5 @@ What would you transcribe first - meetings, interviews or podcasts? Tell me in t
 1. Open [Audio & Video Transcriber](https://apify.com/ai_admin/audio-transcriber) and press **Try for free**.
 2. The input is already filled with a working example: press **Start**, or put in links to your own files.
 3. Apify's free plan includes $5 of usage every month - enough to test it on your own data.
+
+**About the author.** I am a developer from Ukraine, and I build this tool myself. I also run [LadomSoft](https://ladomsoft.com.ua/), my own app store: [Audio & Video Transcriber](https://ladomsoft.com.ua/product/apify-audio-transcriber/) has a page there, in Ukrainian.
