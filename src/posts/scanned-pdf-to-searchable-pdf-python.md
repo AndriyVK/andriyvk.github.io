@@ -85,6 +85,46 @@ counted page by page. A reader suggested the second one, thank you.
 The same run returns the text of every page with `meanConfidence` from 0 to 100. In this scan it is 88-94. Sort your
 archive by this number, and the pages that deserve a look come first. A table is returned as rows of cells in `tables`.
 
+## Check every page in CI
+
+Each page is its own record with `meanConfidence`, the text and the page number, so a pipeline can check it without a
+person. Add this to the end of the script. It prints one line per page and exits with code 1 when a page needs a look,
+and that stops the build in GitHub Actions, GitLab CI or any other runner:
+
+```python
+import sys
+
+MIN_CONFIDENCE, MIN_CHARACTERS = 80, 20
+WORDS = {"Aristarchus": [0, 0, 5, 4, 4, 8], "Copernicus": [0, 0, 0, 0, 0, 0]}
+
+failed = 0
+for n, page in enumerate(pages):
+    confidence, text = page.get("meanConfidence") or 0, page.get("text") or ""
+    problems = [f"{w}: {text.count(w)}, expected {c[n]}" for w, c in WORDS.items() if text.count(w) != c[n]]
+    if confidence < MIN_CONFIDENCE:
+        problems.append("low confidence")
+    if len(text) < MIN_CHARACTERS:
+        problems.append("almost no text")
+    failed += bool(problems)
+    print(page["page"], confidence, len(text), "; ".join(problems) or "ok")
+sys.exit(1 if failed else 0)
+```
+
+For this file all six pages pass:
+
+```text
+3 94 1844 ok
+4 89.7 662 ok
+5 92.8 748 ok
+6 87.8 709 ok
+7 90.1 742 ok
+8 91.4 850 ok
+```
+
+I emptied one page on purpose to see the check work: `5 0 0 Aristarchus: 0, expected 5; low confidence; almost no text`,
+and the exit code was 1. For your own files keep the confidence and the number of characters, and put your words into
+`WORDS`.
+
 ## Other files and languages
 
 `sources` takes several links at once: PDF, JPG, PNG, TIFF, HEIC, and share links from Google Drive and Dropbox. Photos

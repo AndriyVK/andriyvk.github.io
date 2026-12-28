@@ -83,6 +83,38 @@ counted page by page. A reader suggested the second one, thank you.</p>
 <h2 id="the-text-comes-along">The text comes along</h2>
 <p>The same run returns the text of every page with <code>meanConfidence</code> from 0 to 100. In this scan it is 88-94. Sort your
 archive by this number, and the pages that deserve a look come first. A table is returned as rows of cells in <code>tables</code>.</p>
+<h2 id="check-every-page-in-ci">Check every page in CI</h2>
+<p>Each page is its own record with <code>meanConfidence</code>, the text and the page number, so a pipeline can check it without a
+person. Add this to the end of the script. It prints one line per page and exits with code 1 when a page needs a look,
+and that stops the build in GitHub Actions, GitLab CI or any other runner:</p>
+<pre><code class="language-python">import sys
+
+MIN_CONFIDENCE, MIN_CHARACTERS = 80, 20
+WORDS = {&quot;Aristarchus&quot;: [0, 0, 5, 4, 4, 8], &quot;Copernicus&quot;: [0, 0, 0, 0, 0, 0]}
+
+failed = 0
+for n, page in enumerate(pages):
+    confidence, text = page.get(&quot;meanConfidence&quot;) or 0, page.get(&quot;text&quot;) or &quot;&quot;
+    problems = [f&quot;{w}: {text.count(w)}, expected {c[n]}&quot; for w, c in WORDS.items() if text.count(w) != c[n]]
+    if confidence &lt; MIN_CONFIDENCE:
+        problems.append(&quot;low confidence&quot;)
+    if len(text) &lt; MIN_CHARACTERS:
+        problems.append(&quot;almost no text&quot;)
+    failed += bool(problems)
+    print(page[&quot;page&quot;], confidence, len(text), &quot;; &quot;.join(problems) or &quot;ok&quot;)
+sys.exit(1 if failed else 0)
+</code></pre>
+<p>For this file all six pages pass:</p>
+<pre><code class="language-text">3 94 1844 ok
+4 89.7 662 ok
+5 92.8 748 ok
+6 87.8 709 ok
+7 90.1 742 ok
+8 91.4 850 ok
+</code></pre>
+<p>I emptied one page on purpose to see the check work: <code>5 0 0 Aristarchus: 0, expected 5; low confidence; almost no text</code>,
+and the exit code was 1. For your own files keep the confidence and the number of characters, and put your words into
+<code>WORDS</code>.</p>
 <h2 id="other-files-and-languages">Other files and languages</h2>
 <p><code>sources</code> takes several links at once: PDF, JPG, PNG, TIFF, HEIC, and share links from Google Drive and Dropbox. Photos
 of pages become a PDF too. <code>languages</code> takes one or several of 38 languages, for example <code>["ukr", "eng"]</code>.</p>
