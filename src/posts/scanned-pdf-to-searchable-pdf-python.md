@@ -41,7 +41,8 @@ pages = list(client.dataset(run.default_dataset_id).iterate_items())
 urllib.request.urlretrieve(pages[0]["pdfUrl"], "searchable.pdf")
 
 for number, page in enumerate(PdfReader("searchable.pdf").pages, 1):
-    print(number, page.extract_text().count("Aristarchus"))
+    text = page.extract_text()
+    print(number, text.count("Aristarchus"), text.count("Copernicus"))
 ```
 
 Install the two libraries with `pip install apify-client pypdf`. The run took about a minute.
@@ -49,15 +50,16 @@ Install the two libraries with `pip install apify-client pypdf`. The run took ab
 ## Does the search really work?
 
 I picked a word that is easy to count by eye: Aristarchus, the crater where observers kept seeing lights. The script
-printed how many times the word is found on each page:
+printed how many times the word is found on each page. The second number is a control: Copernicus is a crater too, but
+this name is not printed on these pages.
 
 ```text
-1 0
-2 0
-3 5
-4 4
-5 4
-6 8
+1 0 0
+2 0 0
+3 5 0
+4 4 0
+5 4 0
+6 8 0
 ```
 
 Then I counted it in the scan itself: 5, 4, 4 and 8 on the same pages. **All 21 mentions are found**, each in its
@@ -65,7 +67,9 @@ place on the page. This is page 6 of the finished PDF, with the found words mark
 
 ![Page 6 of the searchable PDF: all eight mentions of Aristarchus are found in their places](/assets/img/searchable-pdf-found-words.jpg)
 
-This is also a check worth keeping for your own archive: take one name you know, count it on a page, compare.
+Both columns matter. The exact counts show that every page was read and no word was doubled; the zeros show that the
+absent name was not made up. Keep both checks for your own archive: one name you know and one that must be absent,
+counted page by page. A reader suggested the second one, thank you.
 
 ## What happens to the pages
 
