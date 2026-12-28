@@ -27,6 +27,26 @@ TAGS = {
 TITLES = {
     'office-to-pdf-a-archive': 'Convert DOCX, XLSX and PPTX to PDF/A in bulk with Python (fonts embedded, Cyrillic OK)',
 }
+def unwrap(text):
+    """dev.to shows every line break of the source; join the wrapped lines of paragraphs, list items and quotes."""
+    out, code = [], False
+    for line in text.split('\n'):
+        if line.startswith('```'):
+            code = not code
+            out.append(line)
+            continue
+        prev = out[-1] if out else ''
+        block = re.match(r'(#{1,6} |\||[-*] |\d+\. |!\[|---|<|```)', line.lstrip())
+        plain_prev = prev.strip() and not re.match(r'(#{1,6} |\||---|<|```|!\[)', prev.lstrip())
+        if code or not line.strip() or not plain_prev or prev.endswith('  '):
+            out.append(line)
+        elif line.startswith('> ') and prev.startswith('> '):
+            out[-1] = prev + ' ' + line[2:].strip()
+        elif block or line.startswith('>') or prev.startswith('>'):
+            out.append(line)
+        else:
+            out[-1] = prev + ' ' + line.strip()
+    return '\n'.join(out)
 def load(slug):
     head, body = open(f'/home/user/andriyvk.github.io/src/posts/{slug}.md', encoding='utf-8').read().split('\n---\n', 1)
     meta = dict(l.split(': ', 1) for l in head.splitlines() if ': ' in l)
@@ -34,6 +54,7 @@ def load(slug):
     body = re.sub(r'\]\((/[^)]*)\)', lambda m: f']({SITE}{m.group(1)})', body)
     # dev.to opens links with rel=noreferrer, so the source of a click is visible through utm_source only
     body = re.sub(r'\]\((https://(?:apify\.com|ladomsoft\.com\.ua|wordpress\.org/plugins)/[^)?#]*)\)', r'](\1?utm_source=devto)', body)
+    body = unwrap(body)
     body += f'\n\n---\n*Originally published at [{SITE.split("//")[1]}]({SITE}/{slug}/).*\n'
     return meta, body
 def call(method, path, data=None):
