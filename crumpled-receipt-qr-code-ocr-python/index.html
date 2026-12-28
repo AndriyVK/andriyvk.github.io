@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Read a crumpled receipt with Python: the QR code, date and total that usual scanners miss</title>
+<meta name="description" content="A receipt from a pocket is bent, folded and half in shadow, and its QR code no longer scans. How a grid that follows the folds reads it, with code, examples and a comparison.">
+<link rel="canonical" href="https://andriyvk.github.io/crumpled-receipt-qr-code-ocr-python/"><link rel="alternate" hreflang="en" href="https://andriyvk.github.io/crumpled-receipt-qr-code-ocr-python/">
+<meta property="og:title" content="Read a crumpled receipt with Python: the QR code, date and total that usual scanners miss">
+<meta property="og:description" content="A receipt from a pocket is bent, folded and half in shadow, and its QR code no longer scans. How a grid that follows the folds reads it, with code, examples and a comparison.">
+<meta property="og:url" content="https://andriyvk.github.io/crumpled-receipt-qr-code-ocr-python/">
+<meta property="og:type" content="article">
+<link rel="alternate" type="application/rss+xml" title="AndriyVK Tools" href="https://andriyvk.github.io/feed.xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Read a crumpled receipt with Python: the QR code, date and total that usual scanners miss", "description": "A receipt from a pocket is bent, folded and half in shadow, and its QR code no longer scans. How a grid that follows the folds reads it, with code, examples and a comparison.", "datePublished": "2026-12-28", "inLanguage": "en", "author": {"@type": "Person", "@id": "https://andriyvk.github.io/#author", "name": "AndriyVK", "url": "https://andriyvk.github.io/", "sameAs": ["https://github.com/AndriyVK", "https://dev.to/andriyvk", "https://apify.com/ai_admin"]}, "publisher": {"@type": "Organization", "@id": "https://ladomsoft.com.ua/#org", "name": "LadomSoft", "url": "https://ladomsoft.com.ua/", "founder": {"@id": "https://andriyvk.github.io/#author"}}, "about": {"@type": "SoftwareApplication", "name": "Image to Text OCR", "url": "https://apify.com/ai_admin/image-to-text-ocr", "sameAs": "https://ladomsoft.com.ua/product/apify-image-to-text-ocr/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web", "author": {"@id": "https://andriyvk.github.io/#author"}, "publisher": {"@id": "https://ladomsoft.com.ua/#org"}}}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">AndriyVK Tools</a>
+<nav><a href="/uk/">Українською</a> <a href="https://github.com/AndriyVK/-apify-document-tools">GitHub</a></nav></header>
+<main>
+<article><p class="date">28.12.2026</p><h1>Read a crumpled receipt with Python: the QR code, date and total that usual scanners miss</h1><p class="lead">A receipt from a pocket is bent, folded and half in shadow, and its QR code no longer scans. How a grid that follows the folds reads it, with code, examples and a comparison.</p><p>A receipt spends a week in a pocket. When you need it, the paper is bent, there is a fold right across the QR code, and
+the phone finds nothing. The code is still there, only the squares have moved. I wrote a decoder for such paper: it
+follows the folds, straightens the code and reads it. Here is how it works, and a script that turns photos of receipts
+into dates, numbers and totals.</p>
+<blockquote>
+<p>Disclosure: I built the tool used here, <a href="https://apify.com/ai_admin/image-to-text-ocr" data-goatcounter-click="to/apify/image-to-text-ocr">Image to Text OCR</a> on Apify. Its
+source code is open: <a href="https://github.com/AndriyVK/-apify-document-tools">AndriyVK/-apify-document-tools</a>.</p>
+</blockquote>
+<h2 id="three-receipts-that-do-not-scan">Three receipts that do not scan</h2>
+<p><img alt="Three crumpled receipts with folds and shadows across the QR codes" src="/assets/img/crumpled-receipts.jpg" /></p>
+<p>The shops and the numbers are invented, and the folds, shadows and tilt are drawn. A usual decoder finds no code on any
+of the three.</p>
+<h2 id="the-script">The script</h2>
+<pre><code class="language-python">from apify_client import ApifyClient
+
+BASE = &quot;https://andriyvk.github.io/assets/files/crumpled-receipt-&quot;
+client = ApifyClient(&quot;&lt;YOUR_APIFY_TOKEN&gt;&quot;)
+run = client.actor(&quot;ai_admin/image-to-text-ocr&quot;).call(run_input={
+    &quot;sources&quot;: [{&quot;url&quot;: f&quot;{BASE}{n}.jpg&quot;} for n in (1, 2, 3)],
+    &quot;languages&quot;: [&quot;ukr&quot;, &quot;eng&quot;],
+    &quot;detectCodes&quot;: True,      # QR codes and barcodes
+    &quot;extractFields&quot;: True,    # date, number, total...
+})
+for page in client.dataset(run.default_dataset_id).iterate_items():
+    f = page[&quot;fields&quot;]
+    print(f[&quot;date&quot;], f[&quot;time&quot;], f[&quot;number&quot;], f[&quot;total&quot;], f[&quot;currency&quot;], f[&quot;totalConfirmed&quot;])
+    print(&quot;  &quot;, page[&quot;codes&quot;][0][&quot;text&quot;])
+</code></pre>
+<p>Install the library with <code>pip install apify-client</code>. The output:</p>
+<pre><code class="language-text">2026-12-21 18:34 274551 238.67 UAH True
+   https://cabinet.tax.gov.ua/cashregs/check?date=20261221&amp;time=1834&amp;id=274551&amp;sm=238.67&amp;fn=3001290011
+2026-12-07 18:34 31875 120 UAH True
+   https://cabinet.tax.gov.ua/cashregs/check?date=20261207&amp;time=1834&amp;id=31875&amp;sm=120.00&amp;fn=3001290022
+2026-12-27 18:34 36993 264.6 UAH True
+   https://cabinet.tax.gov.ua/cashregs/check?date=20261227&amp;time=1834&amp;id=36993&amp;sm=264.60&amp;fn=3001290033
+</code></pre>
+<p>All three codes are read, and the date, number and total agree with the print. Ukrainian fiscal receipts carry these
+values inside the QR code, so the code confirms the total: that is the <code>True</code> at the end.</p>
+<h2 id="how-the-decoder-follows-the-folds">How the decoder follows the folds</h2>
+<p><img alt="A crumpled code, the grid bent along the folds, and the straightened code" src="/assets/img/bent-qr-steps.png" /></p>
+<ol>
+<li><strong>Find the corners.</strong> Three square marks show where the code is. If one of them is torn or faded, its place is worked
+   out from the other two.</li>
+<li><strong>Bend the grid.</strong> A flat code is an even grid of small squares. The decoder lays such a grid over the photo and bends
+   it until every square sits in the middle of its cell.</li>
+<li><strong>Straighten and read.</strong> The code is redrawn flat and goes to a standard decoder. A QR code carries its own error
+   check, so a wrong reading is refused, and you get either the right text or nothing.</li>
+</ol>
+<h2 id="how-much-it-helps">How much it helps</h2>
+<p>I compared it with a usual decoder: a good open-source one, which this tool also uses for flat codes and for the last
+step. Each row is 50 drawn photos of receipts with folds, shadows, tilt and camera noise:</p>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>This tool</th>
+<th>Usual decoder</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Crumpled</td>
+<td><strong>49</strong></td>
+<td>45</td>
+</tr>
+<tr>
+<td>Heavily crumpled</td>
+<td><strong>31</strong></td>
+<td>20</td>
+</tr>
+<tr>
+<td>Very heavily crumpled</td>
+<td><strong>24</strong></td>
+<td>4</td>
+</tr>
+<tr>
+<td>One corner of the code is gone</td>
+<td><strong>31</strong></td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>The harder the paper, the bigger the difference: <strong>on the worst photos this tool read six times as many codes, 24 against
+4, and with a corner gone 31 against none</strong>. On another set with sharper waves the crumpled row was 38 against 8 of
+40. In both sets together <strong>no code was read wrongly</strong>. It also read the codes on three real receipts from a pocket, 3 of
+3; I do not show those photos, because they carry personal data.</p>
+<h2 id="when-the-qr-code-is-not-enough">When the QR code is not enough</h2>
+<p>The text is read too, and <code>extractFields</code> collects the number, date, seller, tax and total from it. <code>totalConfirmed</code> is
+<code>true</code> when another number on the page agrees with the total: the QR code, net plus tax, or cash minus change. Let the
+confirmed ones through and open the rest.</p>
+<p>Refunds come with <code>documentType: "refund"</code> and a negative total, so they do not end up among your expenses. When two
+receipts lie on one photo, or the QR code and the print disagree, the total stays unconfirmed and the reason is in
+<code>warnings</code>.</p>
+<h2 id="invoices-go-into-the-same-table">Invoices go into the same table</h2>
+<p>The same run takes invoices. Add these lines to write a CSV:</p>
+<pre><code class="language-python">import csv
+
+columns = [&quot;number&quot;, &quot;date&quot;, &quot;seller&quot;, &quot;sellerTaxId&quot;, &quot;currency&quot;, &quot;subtotal&quot;, &quot;tax&quot;, &quot;total&quot;, &quot;totalConfirmed&quot;]
+with open(&quot;invoices.csv&quot;, &quot;w&quot;, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as f:
+    table = csv.DictWriter(f, columns, extrasaction=&quot;ignore&quot;)
+    table.writeheader()
+    for page in client.dataset(run.default_dataset_id).iterate_items():
+        table.writerow(page[&quot;fields&quot;] or {})
+</code></pre>
+<p>I ran it on 26 test pages of an open set, <a href="https://huggingface.co/datasets/katanaml-org/invoices-donut-data-v1">Invoices (Sparrow)</a>
+by Katana ML (MIT license), and compared the file with the pages. <strong>All 26 numbers, dates, sellers, net sums, taxes and
+totals are right.</strong> The first rows:</p>
+<pre><code class="language-text">number,date,seller,sellerTaxId,currency,subtotal,tax,total,totalConfirmed
+97159829,2015-09-18,Bradley-Andrade,985-73-8194,USD,889.2,88.92,978.12,True
+13194726,2021-05-29,Hopkins and Sons,952-73-7223,USD,581.93,58.19,640.12,True
+62517865,2015-06-02,Trujillo-Hunt,992-71-8540,USD,8.5,0.85,9.35,True
+</code></pre>
+<h2 id="price">Price</h2>
+<p>One photo costs $0.005 on Apify's free plan and from $0.004 on paid ones. The text, QR codes, barcodes and fields are
+included. The three receipts above cost $0.016 on the free plan together with the start of the run. A fair price, with no
+hidden extras.</p>
+<h2 id="try-it-in-two-minutes">Try it in two minutes</h2>
+<ol>
+<li>Open <a href="https://apify.com/ai_admin/image-to-text-ocr" data-goatcounter-click="to/apify/image-to-text-ocr">Image to Text OCR</a> and press <strong>Try for free</strong>.</li>
+<li>Put a link to a photo of a receipt into <strong>Image or PDF URLs</strong> and switch on <strong>QR codes and barcodes</strong> and <strong>Receipt and
+   invoice fields</strong>. Share links from Google Drive and Dropbox work.</li>
+<li>Press <strong>Start</strong> and look at <code>codes</code> and <code>fields</code>. Apify's free plan includes $5 of usage every month.</li>
+</ol>
+<p>What is the worst receipt in your wallet right now, and would you try it?</p>
+<p><strong>About the author.</strong> I am a developer from Ukraine, and I build this tool myself. I also run <a href="https://ladomsoft.com.ua/" data-goatcounter-click="to/ladomsoft/home">LadomSoft</a>, my own app store: <a href="https://ladomsoft.com.ua/product/apify-image-to-text-ocr/" data-goatcounter-click="to/ladomsoft/apify-image-to-text-ocr">Image to Text OCR</a> has a page there, in Ukrainian.</p></article>
+</main>
+<footer><p>Every guide is tested on real files. I build the Apify Actors shown here; their source code is open on GitHub. I also run <a href="https://ladomsoft.com.ua/">LadomSoft</a>, my app store.</p>
+<p><a href="https://apify.com/ai_admin">Apify Store</a> · <a href="https://github.com/AndriyVK/-apify-document-tools">GitHub</a> · <a href="/feed.xml">RSS</a></p></footer>
+<script data-goatcounter="https://andriyvk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 import json, re, sys, urllib.request
 SITE = 'https://andriyvk.github.io'
 TAGS = {
-    'invoice-ocr-to-csv-python': ['python', 'ocr', 'automation', 'tutorial'],
+    'crumpled-receipt-qr-code-ocr-python': ['python', 'ocr', 'qrcode', 'tutorial'],
     'wordpress-updates-reversible-rollback': ['wordpress', 'webdev', 'tutorial', 'devops'],
     'scanned-pdf-to-searchable-pdf-python': ['python', 'ocr', 'pdf', 'tutorial'],
     'domain-and-ssl-expiry-check-python': ['python', 'devops', 'webdev', 'monitoring'],
