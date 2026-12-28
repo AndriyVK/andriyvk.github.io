@@ -90,7 +90,8 @@ as rows of cells in <code>tables</code>. Table 1, exactly as returned:</p>
 <p>Every number matches the PDF.</p>
 <p>A long table does not fit into one chunk, so it is split between rows, and <strong>the header row is repeated in each chunk</strong>:
 the model always sees what the columns mean. I checked it on a table of 70 rows over two pages. With <code>chunkSize</code> 1500 it
-became two chunks, both with the header, and no row was lost or doubled. A reader asked about it, thank you.</p>
+became two chunks, both with the header, and no row was lost or doubled. For a table with very long column
+names take a bigger <code>chunkSize</code>: the header is repeated when it takes up to half of a chunk. A reader asked about it, thank you.</p>
 <h2 id="check-a-document-before-it-reaches-your-index">Check a document before it reaches your index</h2>
 <p>A page that was not read is hard to notice later: the model simply answers without it. So check the document at the door.
 Name a word you know, a page for it if you like, and a word that must not appear:</p>

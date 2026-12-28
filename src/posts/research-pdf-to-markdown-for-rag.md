@@ -102,7 +102,8 @@ Every number matches the PDF.
 
 A long table does not fit into one chunk, so it is split between rows, and **the header row is repeated in each chunk**:
 the model always sees what the columns mean. I checked it on a table of 70 rows over two pages. With `chunkSize` 1500 it
-became two chunks, both with the header, and no row was lost or doubled. A reader asked about it, thank you.
+became two chunks, both with the header, and no row was lost or doubled. For a table with very long column
+names take a bigger `chunkSize`: the header is repeated when it takes up to half of a chunk. A reader asked about it, thank you.
 
 ## Check a document before it reaches your index
 
