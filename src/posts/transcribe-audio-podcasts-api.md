@@ -45,8 +45,9 @@ language of each file was detected automatically.
 ```
 
 The Ukrainian file came back with the names and numbers right: «Склад у Львові отримав 1240 палет будівельних матеріалів протягом
-третього кварталу». Ukrainian city names (Kyiv, Lviv, Kharkiv...) are spelled right even when the language is not set (for English,
+третього кварталу». Ukrainian city names (Kyiv, Lviv, Kharkiv...) usually come out right even when the language is not set (for English,
 Ukrainian and Russian): if a word looks like a misheard city name, that part is recognised again with the names as a hint.
+When a name must be exact, put it into `vocabulary`.
 
 **Every word with its time** - for karaoke captions, search inside a recording or cutting a clip:
 
