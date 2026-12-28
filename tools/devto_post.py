@@ -1,6 +1,9 @@
 import json, re, sys, urllib.request
 SITE = 'https://andriyvk.github.io'
 TAGS = {
+    'invoice-ocr-to-csv-python': ['python', 'ocr', 'automation', 'tutorial'],
+    'wordpress-updates-reversible-rollback': ['wordpress', 'webdev', 'tutorial', 'devops'],
+    'scanned-pdf-to-searchable-pdf-python': ['python', 'ocr', 'pdf', 'tutorial'],
     'domain-and-ssl-expiry-check-python': ['python', 'devops', 'webdev', 'monitoring'],
     'scanned-price-list-to-csv': ['ocr', 'python', 'automation', 'tutorial'],
     'research-pdf-to-markdown-for-rag': ['rag', 'pdf', 'python', 'ai'],
@@ -29,6 +32,8 @@ def load(slug):
     meta = dict(l.split(': ', 1) for l in head.splitlines() if ': ' in l)
     body = re.sub(r'<audio[^>]*src="([^"]+)"[^>]*></audio>', lambda m: f'[▶ Listen to the MP3 sample]({SITE}{m.group(1)})', body)
     body = re.sub(r'\]\((/[^)]*)\)', lambda m: f']({SITE}{m.group(1)})', body)
+    # dev.to opens links with rel=noreferrer, so the source of a click is visible through utm_source only
+    body = re.sub(r'\]\((https://(?:apify\.com|ladomsoft\.com\.ua|wordpress\.org/plugins)/[^)?#]*)\)', r'](\1?utm_source=devto)', body)
     body += f'\n\n---\n*Originally published at [{SITE.split("//")[1]}]({SITE}/{slug}/).*\n'
     return meta, body
 def call(method, path, data=None):

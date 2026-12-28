@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Як оновлювати WordPress, щоб завжди можна було повернутися назад</title>
+<meta name="description" content="Оновлення плагіна поклало тестовий сайт з помилкою 500. Знімок до оновлення, перевірка після нього і відкат однією кнопкою: як це працює, крок за кроком.">
+<link rel="canonical" href="https://andriyvk.github.io/uk/onovlennia-wordpress-z-vidkatom/"><link rel="alternate" hreflang="uk" href="https://andriyvk.github.io/uk/onovlennia-wordpress-z-vidkatom/"><link rel="alternate" hreflang="en" href="https://andriyvk.github.io/wordpress-updates-reversible-rollback/">
+<meta property="og:title" content="Як оновлювати WordPress, щоб завжди можна було повернутися назад">
+<meta property="og:description" content="Оновлення плагіна поклало тестовий сайт з помилкою 500. Знімок до оновлення, перевірка після нього і відкат однією кнопкою: як це працює, крок за кроком.">
+<meta property="og:url" content="https://andriyvk.github.io/uk/onovlennia-wordpress-z-vidkatom/">
+<meta property="og:type" content="article">
+<link rel="alternate" type="application/rss+xml" title="AndriyVK Tools" href="https://andriyvk.github.io/feed.xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Як оновлювати WordPress, щоб завжди можна було повернутися назад", "description": "Оновлення плагіна поклало тестовий сайт з помилкою 500. Знімок до оновлення, перевірка після нього і відкат однією кнопкою: як це працює, крок за кроком.", "datePublished": "2026-12-28", "inLanguage": "uk", "author": {"@type": "Person", "@id": "https://andriyvk.github.io/#author", "name": "AndriyVK", "url": "https://andriyvk.github.io/", "sameAs": ["https://github.com/AndriyVK", "https://dev.to/andriyvk", "https://apify.com/ai_admin"]}, "publisher": {"@type": "Organization", "@id": "https://ladomsoft.com.ua/#org", "name": "LadomSoft", "url": "https://ladomsoft.com.ua/", "founder": {"@id": "https://andriyvk.github.io/#author"}}}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/uk/">AndriyVK Tools</a>
+<nav><a href="/wordpress-updates-reversible-rollback/">English</a> <a href="https://github.com/AndriyVK/-apify-document-tools">GitHub</a></nav></header>
+<main>
+<article><p class="date">28.12.2026</p><h1>Як оновлювати WordPress, щоб завжди можна було повернутися назад</h1><p class="lead">Оновлення плагіна поклало тестовий сайт з помилкою 500. Знімок до оновлення, перевірка після нього і відкат однією кнопкою: як це працює, крок за кроком.</p><p>Щоб оновлення WordPress можна було скасувати, потрібні три речі: старі файли збережено до початку, сайт перевірено
+після оновлення, а повернення займає одну дію. Усе це робить безкоштовний плагін
+<a href="https://wordpress.org/plugins/undoupdate/" data-goatcounter-click="to/wordpress/undoupdate">UndoUpdate з каталогу WordPress</a>. Нижче - як він спрацював, коли нова версія
+плагіна зламала сайт.</p>
+<blockquote>
+<p>UndoUpdate зробив я, усі його функції безкоштовні. Приклад - з мого тестового сайту, 28 грудня 2026 року: WordPress 7.2,
+UndoUpdate 0.1.7. Плагін Gallery Plus вигаданий, його нову версію я зіпсував навмисно.</p>
+</blockquote>
+<h2 id="_1">Як увімкнути захист</h2>
+<p>Відкрийте «Плагіни», додайте новий, знайдіть UndoUpdate, встановіть і ввімкніть. Наступне оновлення вже захищене.
+Налаштування лежать в «Інструменти → UndoUpdate», але міняти їх для початку не треба.</p>
+<h2 id="_2">Що сталося під час оновлення</h2>
+<p>Gallery Plus 3.0.2 працював. Я оновив його до 3.1.0, WordPress написав, що все успішно, а головна сторінка почала
+відповідати помилкою 500.</p>
+<p><strong>Знімок уже був.</strong> UndoUpdate зробив його до заміни файлів: саме ті файли, які змінить оновлення, і копія бази даних.
+Так само він діє перед оновленням теми й самого WordPress, а також коли ви замінюєте плагін завантаженим zip-файлом.</p>
+<p><strong>Тривога прийшла сама.</strong> Після оновлення плагін відкриває головну сторінку і сторінку входу. Побачив помилку - показав
+червоне повідомлення в панелі й надіслав лист із посиланням на відкат.</p>
+<p><img alt="Сторінка UndoUpdate після невдалого оновлення: головна відповідає помилкою 500, нижче перелік знімків" src="/assets/img/undo-alert.png" /></p>
+<h2 id="_3">Відкат однією кнопкою</h2>
+<p>У переліку знімків натисніть <strong>Restore</strong> біля потрібного. Повернулася версія 3.0.2, і сайт знову відкривається.</p>
+<p><img alt="Після відкату: знімок відновлено, а стан до відкату збережено окремим знімком" src="/assets/img/undo-restored.png" /></p>
+<p>Передумали? Перед відкатом плагін зберігає поточний стан ще одним знімком. Я відновив його, і версія 3.1.0 повернулася.
+Тож можна спокійно порівняти: назад, подивитися, вперед.</p>
+<h2 id="_4">Чому спершу файли, а не база</h2>
+<p>Відкат типово повертає лише файли. У базі лишається все, що сталося після оновлення: замовлення, коментарі, нові
+користувачі. Повернення бази переносить кожну таблицю на момент знімка, тому в магазині починайте з файлів і перевірте,
+чи цього досить. Якщо потрібна й стара база, позначте <strong>database</strong> поруч із кнопкою.</p>
+<h2 id="-">Немає копії - немає оновлення</h2>
+<p>А якщо знімок не вдалося зберегти, наприклад на диску скінчилося місце? Я зробив так, щоб папку знімків не можна було
+створити, і запустив оновлення ще раз. UndoUpdate зупинив його й пояснив причину, плагін лишився на версії 3.0.2, а сайт працював далі.</p>
+<h2 id="_5">Якщо панель не відкривається</h2>
+<p>Є два шляхи. WordPress надсилає лист із посиланням на режим відновлення: через нього можна зайти в панель і натиснути
+<strong>Restore</strong>. Або виконайте на сервері дві команди (не хочете самі - напишіть на support@ladomsoft.com.ua, допоможемо):</p>
+<pre><code class="language-text">wp undoupdate list
+wp undoupdate restore 20261228-111700-ZBkQQ7
+</code></pre>
+<p>Перша показує знімки, друга повертає файли з вибраного. Після відкату зачекайте кілька секунд і оновіть сторінку.</p>
+<h2 id="_6">Порядок на день оновлень</h2>
+<ol>
+<li>Оновлюйте вранці робочого дня, коли є кому подивитися на сайт.</li>
+<li>Якщо сайт заробляє, оновлюйте по одному плагіну: одразу видно, у якому справа.</li>
+<li>Після оновлення відкрийте важливі для вас сторінки: товар, кошик, форму зв'язку.</li>
+<li>Щось не так - спершу поверніть файли.</li>
+<li>Тримайте повну копію сайту в іншому місці. Знімки бережуть оновлення, а повна копія виручить, коли втрачено сервер.</li>
+</ol>
+<h2 id="_7">Де лежать знімки</h2>
+<p>На вашому сервері, у захищеній папці з випадковою назвою всередині <code>uploads</code>. Нікуди нічого не надсилається. Типово
+зберігаються 5 найновіших, кількість можна змінити.</p>
+<h2 id="_8">Спробуйте на найближчому оновленні</h2>
+<ol>
+<li>Встановіть <a href="https://wordpress.org/plugins/undoupdate/" data-goatcounter-click="to/wordpress/undoupdate">UndoUpdate</a>.</li>
+<li>Оновіть один плагін.</li>
+<li>Загляньте в «Інструменти → UndoUpdate»: знімок має бути там.</li>
+</ol>
+<p>Який плагін на вашому сайті ви оновлюєте з найбільшою осторогою?</p>
+<p><strong>Про автора.</strong> Я розробник з України, цей плагін роблю сам. Ще в мене є магазин застосунків <a href="https://ladomsoft.com.ua/" data-goatcounter-click="to/ladomsoft/home">LadomSoft</a> з плагінами для WordPress та інтернет-магазинів.</p></article>
+</main>
+<footer><p>Кожну інструкцію перевірено на справжніх файлах. Apify Actors, про які тут ідеться, зробив я; їхній код відкритий на GitHub. Мій магазин застосунків - <a href="https://ladomsoft.com.ua/">LadomSoft</a>.</p>
+<p><a href="https://apify.com/ai_admin">Apify Store</a> · <a href="https://github.com/AndriyVK/-apify-document-tools">GitHub</a> · <a href="/feed.xml">RSS</a></p></footer>
+<script data-goatcounter="https://andriyvk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

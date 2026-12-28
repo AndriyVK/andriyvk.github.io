@@ -17,15 +17,15 @@ returned when an MCP client called them on 15 November 2026.
 
 | Tool | What it does | Price on paid plans (billed by Apify) |
 |---|---|---|
-| `convert_document_to_markdown` | PDF (text and scanned, OCR), images, DOCX/DOC, XLSX/XLS, PPTX/PPT, ODT, RTF, HTML to Markdown, JSON tables, RAG chunks | $2 / 1,000 text pages, $4 / 1,000 OCR pages |
-| `convert_office_to_pdf` | Word, Excel, PowerPoint, OpenDocument, RTF, HTML, images to PDF or PDF/A-2b, optional merge | $8-8.80 / 1,000 documents |
-| `convert_pdf_or_images` | PDF pages to PNG/JPG/WebP/TIFF, images to PDF, iPhone HEIC to JPG, resize | $2-2.20 / 1,000 images |
-| `transcribe_audio` | Audio and video to text, timestamped segments, SRT/VTT (Whisper large-v3) | $6 / 1,000 minutes |
-| `ocr_images` | Images and scanned PDFs to text, lines with confidence and boxes | $4-4.50 / 1,000 images |
-| `text_to_speech` | Text or PDF/DOCX/HTML to MP3/WAV/OGG plus SRT subtitles | $8-8.80 / 1,000 audio minutes |
-| `screenshot_website` | Full-page screenshots or PDF of web pages or your own HTML | $4-4.50 / 1,000 pages |
-| `check_domains` | WHOIS/RDAP (registrar, expiry), DNS records, SSL certificate expiry | $3 / 1,000 domains |
-| `extract_video_frames` | Video to frames with timecodes, scene changes, contact sheet | $2 / 1,000 frames |
+| [`convert_document_to_markdown`](https://apify.com/ai_admin/document-to-markdown) | PDF (text and scanned, OCR), images, DOCX/DOC, XLSX/XLS, PPTX/PPT, ODT, RTF, HTML to Markdown, JSON tables, RAG chunks | $2 / 1,000 text pages, $4 / 1,000 OCR pages |
+| [`convert_office_to_pdf`](https://apify.com/ai_admin/office-to-pdf) | Word, Excel, PowerPoint, OpenDocument, RTF, HTML, images to PDF or PDF/A-2b, optional merge | $8-8.80 / 1,000 documents |
+| [`convert_pdf_or_images`](https://apify.com/ai_admin/pdf-image-converter) | PDF pages to PNG/JPG/WebP/TIFF, images to PDF, iPhone HEIC to JPG, resize | $2-2.20 / 1,000 images |
+| [`transcribe_audio`](https://apify.com/ai_admin/audio-transcriber) | Audio and video to text, timestamped segments, SRT/VTT (Whisper large-v3) | $6 / 1,000 minutes |
+| [`ocr_images`](https://apify.com/ai_admin/image-to-text-ocr) | Images and scanned PDFs to text, lines with confidence and boxes | $4-4.50 / 1,000 images |
+| [`text_to_speech`](https://apify.com/ai_admin/text-to-speech) | Text or PDF/DOCX/HTML to MP3/WAV/OGG plus SRT subtitles | $8-8.80 / 1,000 audio minutes |
+| [`screenshot_website`](https://apify.com/ai_admin/website-screenshot) | Full-page screenshots or PDF of web pages or your own HTML | $4-4.50 / 1,000 pages |
+| [`check_domains`](https://apify.com/ai_admin/domain-whois-dns-ssl) | WHOIS/RDAP (registrar, expiry), DNS records, SSL certificate expiry | $3 / 1,000 domains |
+| [`extract_video_frames`](https://apify.com/ai_admin/video-frame-extractor) | Video to frames with timecodes, scene changes, contact sheet | $2 / 1,000 frames |
 
 Every tool takes public file URLs and a `max_charge_usd` limit per call (default $1), so an agent in a loop cannot
 spend more than you allow.

@@ -63,6 +63,16 @@ def tool_of(p):
                       'operatingSystem': 'Web', 'author': {'@id': f'{SITE}/#author'}, 'publisher': {'@id': f'{SHOP}#org'}}}
 
 
+def count_clicks(body):
+    """Clicks on the links to Apify, the store and the WordPress directory become GoatCounter events: to/apify/<Actor>."""
+    def mark(m):
+        host, path = m[2], m[3].strip('/').split('?')[0]
+        name = {'apify.com': 'apify', 'ladomsoft.com.ua': 'ladomsoft', 'wordpress.org': 'wordpress'}[host]
+        last = path.split('/')[-1] or 'home'
+        return f'{m[1]} data-goatcounter-click="to/{name}/{last}">'
+    return re.sub(r'(<a href="https://(apify\.com|ladomsoft\.com\.ua|wordpress\.org)(/[^"]*)")>', mark, body)
+
+
 def url_of(p):
     return f"/{'uk/' if p['lang'] == 'uk' else ''}{p['slug']}/"
 
@@ -129,7 +139,7 @@ def main():
     md = markdown.Markdown(extensions=['fenced_code', 'tables', 'toc'])
     for p in posts:
         md.reset()
-        body = md.convert(p['body'])
+        body = count_clicks(md.convert(p['body']))
         alts = [(p['lang'], url_of(p))]
         if p.get('pair') in by_slug:
             alts.append((by_slug[p['pair']]['lang'], url_of(by_slug[p['pair']])))

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make WordPress updates reversible: snapshot, health check, one-click rollback</title>
+<meta name="description" content="A plugin update returned HTTP 500 on my test site. How a snapshot before the update, a check after it and a files-first rollback brought the site back, with real output.">
+<link rel="canonical" href="https://andriyvk.github.io/wordpress-updates-reversible-rollback/"><link rel="alternate" hreflang="en" href="https://andriyvk.github.io/wordpress-updates-reversible-rollback/"><link rel="alternate" hreflang="uk" href="https://andriyvk.github.io/uk/onovlennia-wordpress-z-vidkatom/">
+<meta property="og:title" content="Make WordPress updates reversible: snapshot, health check, one-click rollback">
+<meta property="og:description" content="A plugin update returned HTTP 500 on my test site. How a snapshot before the update, a check after it and a files-first rollback brought the site back, with real output.">
+<meta property="og:url" content="https://andriyvk.github.io/wordpress-updates-reversible-rollback/">
+<meta property="og:type" content="article">
+<link rel="alternate" type="application/rss+xml" title="AndriyVK Tools" href="https://andriyvk.github.io/feed.xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Make WordPress updates reversible: snapshot, health check, one-click rollback", "description": "A plugin update returned HTTP 500 on my test site. How a snapshot before the update, a check after it and a files-first rollback brought the site back, with real output.", "datePublished": "2026-12-28", "inLanguage": "en", "author": {"@type": "Person", "@id": "https://andriyvk.github.io/#author", "name": "AndriyVK", "url": "https://andriyvk.github.io/", "sameAs": ["https://github.com/AndriyVK", "https://dev.to/andriyvk", "https://apify.com/ai_admin"]}, "publisher": {"@type": "Organization", "@id": "https://ladomsoft.com.ua/#org", "name": "LadomSoft", "url": "https://ladomsoft.com.ua/", "founder": {"@id": "https://andriyvk.github.io/#author"}}}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">AndriyVK Tools</a>
+<nav><a href="/uk/onovlennia-wordpress-z-vidkatom/">Українською</a> <a href="https://github.com/AndriyVK/-apify-document-tools">GitHub</a></nav></header>
+<main>
+<article><p class="date">28.12.2026</p><h1>Make WordPress updates reversible: snapshot, health check, one-click rollback</h1><p class="lead">A plugin update returned HTTP 500 on my test site. How a snapshot before the update, a check after it and a files-first rollback brought the site back, with real output.</p><p>You click "Update", WordPress says "Plugin updated successfully", and the home page answers with an error. An update is
+reversible when three things are true: the old files are saved before it starts, someone checks the site after it, and
+going back takes one step. This guide shows how to get all three with a free plugin from the WordPress directory:
+<a href="https://wordpress.org/plugins/undoupdate/" data-goatcounter-click="to/wordpress/undoupdate">UndoUpdate</a>.</p>
+<blockquote>
+<p>Disclosure: I built UndoUpdate. All features are free. The output below is from my test site on 28 December 2026:
+WordPress 7.2, UndoUpdate 0.1.7, and an invented plugin, Gallery Plus, whose new version I broke on purpose.</p>
+</blockquote>
+<h2 id="the-setup">The setup</h2>
+<p>Install UndoUpdate from <strong>Plugins - Add Plugin</strong> and activate it. The next update is already protected. The settings are
+in <strong>Tools - UndoUpdate</strong>.</p>
+<h2 id="step-1-snapshot-before-the-update">Step 1. Snapshot before the update</h2>
+<p>Gallery Plus 3.0.2 works. I updated it to 3.1.0, and the home page started to return HTTP 500. The snapshot had been
+taken before the first file was replaced:</p>
+<pre><code class="language-text">$ wp undoupdate list
+id                      date              reason                                     contents                 size
+20261228-111700-ZBkQQ7  2026-12-28 11:17  Before updating plugin Gallery Plus 3.0.2  gallery-plus + database  24 KB
+</code></pre>
+<p>It holds exactly the files the update replaces, plus a database dump. The same happens before theme and WordPress core
+updates, and when you replace a plugin with an uploaded zip or run <code>wp plugin install &lt;zip&gt; --force</code>. In a bulk update the database is dumped once per run, and every updated item gets its own archive.</p>
+<h2 id="step-2-no-backup-no-update">Step 2. No backup, no update</h2>
+<p>What if the snapshot itself fails, for example on a full disk? I made the snapshot folder impossible to create and started
+the same update again:</p>
+<pre><code class="language-text">Warning: UndoUpdate stopped this update because the backup failed: Cannot create the snapshot folder in uploads.
+Error: No plugins updated (1 failed).
+</code></pre>
+<p>The plugin stayed on 3.0.2, and the home page kept answering 200.</p>
+<h2 id="step-3-check-the-site-not-the-message">Step 3. Check the site, not the message</h2>
+<p>"Updated successfully" means that the files were copied. Whether the site opens is a separate question. After an update
+UndoUpdate loads the home page and the login page. If they return an error, you get a red notice in the dashboard and an
+e-mail with the rollback link.</p>
+<p><img alt="UndoUpdate page after the broken update: the home page returned HTTP 500, the snapshots are listed below" src="/assets/img/undo-alert.png" /></p>
+<p>The same check is available as a command, which is handy at the end of a maintenance script:</p>
+<pre><code class="language-text">$ wp undoupdate health
+Error: The home page returned an error (HTTP 500).
+</code></pre>
+<h2 id="step-4-roll-back-the-files-first">Step 4. Roll back the files first</h2>
+<p>In the dashboard press <strong>Restore</strong> next to the snapshot. If the dashboard does not open, do it over SSH:</p>
+<pre><code class="language-text">$ wp undoupdate restore 20261228-111700-ZBkQQ7
+Success: Restored. The previous state was saved as a new snapshot.
+$ wp undoupdate health
+Success: The site answers normally.
+</code></pre>
+<p>Give it a few seconds between the two commands: PHP can keep running the old code from its cache for a moment.
+Gallery Plus was back on 3.0.2, and the home page answered 200.</p>
+<p><img alt="After the rollback: the snapshot is restored, and the state before it is kept as a new snapshot" src="/assets/img/undo-restored.png" /></p>
+<p>By default a rollback restores files and leaves the database alone. That order is deliberate. The database keeps
+everything that happened after the update: orders, comments, new users. A database rollback returns every table to the
+moment of the snapshot, so on a shop start with the files and see if that is enough. When you do need the old database,
+tick <strong>database</strong> or add <code>--with-db</code>.</p>
+<h2 id="changed-your-mind-undo-the-undo">Changed your mind? Undo the undo</h2>
+<p>Before a restore UndoUpdate saves the current state as one more snapshot. I restored it, and version 3.1.0 came back.
+That makes it safe to compare: go back, look, return.</p>
+<h2 id="a-short-routine-for-update-day">A short routine for update day</h2>
+<ol>
+<li>Update on a weekday morning, when someone can look at the site.</li>
+<li>Update one plugin at a time if the site earns money. Then you know which one to blame.</li>
+<li>After the update open the pages that matter to you: a product, the cart, the contact form.</li>
+<li>If something is wrong, restore the files first.</li>
+<li>Keep a full backup in another place as well. Snapshots protect updates; a lost server needs a full copy.</li>
+</ol>
+<h2 id="where-the-snapshots-live">Where the snapshots live</h2>
+<p>They stay on your server, in a protected folder with a random name inside <code>uploads</code>, and nothing is sent anywhere. The
+5 newest are kept by default, and you can change the number. On Nginx you can also deny web access to the folder with
+one rule:</p>
+<pre><code class="language-nginx">location ~* /undoupdate-[A-Za-z0-9]+/ { deny all; }
+</code></pre>
+<h2 id="try-it-on-your-next-update">Try it on your next update</h2>
+<ol>
+<li>Open <a href="https://wordpress.org/plugins/undoupdate/" data-goatcounter-click="to/wordpress/undoupdate">UndoUpdate in the WordPress directory</a> or search for "UndoUpdate" in your dashboard.</li>
+<li>Activate it and update one plugin.</li>
+<li>Look at <strong>Tools - UndoUpdate</strong>: the snapshot should be there.</li>
+</ol>
+<p>Which plugin on your site are you most nervous about updating?</p>
+<p><strong>About the author.</strong> I am a developer from Ukraine, and I build this plugin myself. I also run <a href="https://ladomsoft.com.ua/" data-goatcounter-click="to/ladomsoft/home">LadomSoft</a>, my own app store with plugins for WordPress and WooCommerce.</p></article>
+</main>
+<footer><p>Every guide is tested on real files. I build the Apify Actors shown here; their source code is open on GitHub. I also run <a href="https://ladomsoft.com.ua/">LadomSoft</a>, my app store.</p>
+<p><a href="https://apify.com/ai_admin">Apify Store</a> · <a href="https://github.com/AndriyVK/-apify-document-tools">GitHub</a> · <a href="/feed.xml">RSS</a></p></footer>
+<script data-goatcounter="https://andriyvk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

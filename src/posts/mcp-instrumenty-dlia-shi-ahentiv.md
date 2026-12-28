@@ -17,15 +17,15 @@ pair: mcp-document-tools-for-ai-agents
 
 | Інструмент | Що робить | Ціна на платних планах (списує Apify) |
 |---|---|---|
-| `convert_document_to_markdown` | PDF (текстові та скани, OCR), зображення, DOCX/DOC, XLSX/XLS, PPTX/PPT, ODT, RTF, HTML у Markdown, таблиці JSON, фрагменти для RAG | $2 за 1000 текстових сторінок, $4 за 1000 сторінок з OCR |
-| `convert_office_to_pdf` | Word, Excel, PowerPoint, OpenDocument, RTF, HTML, зображення у PDF або PDF/A-2b, за бажанням в один файл | $8-8,80 за 1000 документів |
-| `convert_pdf_or_images` | сторінки PDF у PNG/JPG/WebP/TIFF, зображення в PDF, HEIC з iPhone у JPG, зміна розміру | $2-2,20 за 1000 зображень |
-| `transcribe_audio` | аудіо та відео в текст, фрагменти з часом, SRT/VTT (Whisper large-v3) | $6 за 1000 хвилин |
-| `ocr_images` | зображення та скани в текст, рядки з упевненістю та координатами | $4-4,50 за 1000 зображень |
-| `text_to_speech` | текст або PDF/DOCX/HTML у MP3/WAV/OGG та субтитри SRT, є українські голоси | $8-8,80 за 1000 хвилин аудіо |
-| `screenshot_website` | знімки сторінки на всю довжину або PDF сайту чи свого HTML | $4-4,50 за 1000 сторінок |
-| `check_domains` | WHOIS/RDAP (реєстратор, термін), записи DNS, термін сертифіката SSL | $3 за 1000 доменів |
-| `extract_video_frames` | кадри з відео з часовими мітками, зміни сцен, аркуш мініатюр | $2 за 1000 кадрів |
+| [`convert_document_to_markdown`](https://apify.com/ai_admin/document-to-markdown) | PDF (текстові та скани, OCR), зображення, DOCX/DOC, XLSX/XLS, PPTX/PPT, ODT, RTF, HTML у Markdown, таблиці JSON, фрагменти для RAG | $2 за 1000 текстових сторінок, $4 за 1000 сторінок з OCR |
+| [`convert_office_to_pdf`](https://apify.com/ai_admin/office-to-pdf) | Word, Excel, PowerPoint, OpenDocument, RTF, HTML, зображення у PDF або PDF/A-2b, за бажанням в один файл | $8-8,80 за 1000 документів |
+| [`convert_pdf_or_images`](https://apify.com/ai_admin/pdf-image-converter) | сторінки PDF у PNG/JPG/WebP/TIFF, зображення в PDF, HEIC з iPhone у JPG, зміна розміру | $2-2,20 за 1000 зображень |
+| [`transcribe_audio`](https://apify.com/ai_admin/audio-transcriber) | аудіо та відео в текст, фрагменти з часом, SRT/VTT (Whisper large-v3) | $6 за 1000 хвилин |
+| [`ocr_images`](https://apify.com/ai_admin/image-to-text-ocr) | зображення та скани в текст, рядки з упевненістю та координатами | $4-4,50 за 1000 зображень |
+| [`text_to_speech`](https://apify.com/ai_admin/text-to-speech) | текст або PDF/DOCX/HTML у MP3/WAV/OGG та субтитри SRT, є українські голоси | $8-8,80 за 1000 хвилин аудіо |
+| [`screenshot_website`](https://apify.com/ai_admin/website-screenshot) | знімки сторінки на всю довжину або PDF сайту чи свого HTML | $4-4,50 за 1000 сторінок |
+| [`check_domains`](https://apify.com/ai_admin/domain-whois-dns-ssl) | WHOIS/RDAP (реєстратор, термін), записи DNS, термін сертифіката SSL | $3 за 1000 доменів |
+| [`extract_video_frames`](https://apify.com/ai_admin/video-frame-extractor) | кадри з відео з часовими мітками, зміни сцен, аркуш мініатюр | $2 за 1000 кадрів |
 
 Кожен інструмент приймає публічні посилання на файли та ліміт `max_charge_usd` на виклик (типово $1), тож агент у
 циклі не витратить більше, ніж ви дозволили.

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make a scanned PDF searchable with Python: OCR, sideways pages and Ctrl+F</title>
+<meta name="description" content="In a 1966 NASA scan the search finds a word 0 times. After one Python script it finds all 21 mentions, sideways pages included. Code, check and price.">
+<link rel="canonical" href="https://andriyvk.github.io/scanned-pdf-to-searchable-pdf-python/"><link rel="alternate" hreflang="en" href="https://andriyvk.github.io/scanned-pdf-to-searchable-pdf-python/">
+<meta property="og:title" content="Make a scanned PDF searchable with Python: OCR, sideways pages and Ctrl+F">
+<meta property="og:description" content="In a 1966 NASA scan the search finds a word 0 times. After one Python script it finds all 21 mentions, sideways pages included. Code, check and price.">
+<meta property="og:url" content="https://andriyvk.github.io/scanned-pdf-to-searchable-pdf-python/">
+<meta property="og:type" content="article">
+<link rel="alternate" type="application/rss+xml" title="AndriyVK Tools" href="https://andriyvk.github.io/feed.xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Make a scanned PDF searchable with Python: OCR, sideways pages and Ctrl+F", "description": "In a 1966 NASA scan the search finds a word 0 times. After one Python script it finds all 21 mentions, sideways pages included. Code, check and price.", "datePublished": "2026-12-28", "inLanguage": "en", "author": {"@type": "Person", "@id": "https://andriyvk.github.io/#author", "name": "AndriyVK", "url": "https://andriyvk.github.io/", "sameAs": ["https://github.com/AndriyVK", "https://dev.to/andriyvk", "https://apify.com/ai_admin"]}, "publisher": {"@type": "Organization", "@id": "https://ladomsoft.com.ua/#org", "name": "LadomSoft", "url": "https://ladomsoft.com.ua/", "founder": {"@id": "https://andriyvk.github.io/#author"}}, "about": {"@type": "SoftwareApplication", "name": "Image to Text OCR", "url": "https://apify.com/ai_admin/image-to-text-ocr", "sameAs": "https://ladomsoft.com.ua/product/apify-image-to-text-ocr/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web", "author": {"@id": "https://andriyvk.github.io/#author"}, "publisher": {"@id": "https://ladomsoft.com.ua/#org"}}}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">AndriyVK Tools</a>
+<nav><a href="/uk/">Українською</a> <a href="https://github.com/AndriyVK/-apify-document-tools">GitHub</a></nav></header>
+<main>
+<article><p class="date">28.12.2026</p><h1>Make a scanned PDF searchable with Python: OCR, sideways pages and Ctrl+F</h1><p class="lead">In a 1966 NASA scan the search finds a word 0 times. After one Python script it finds all 21 mentions, sideways pages included. Code, check and price.</p><p>A scanned PDF is a set of photos: Ctrl+F finds nothing, and you cannot copy a line. A searchable PDF looks the same but
+has the recognized text under each page. Here is a script that makes one from a link, turns sideways pages upright,
+replaces a bad old text layer and then checks that the words are really there.</p>
+<blockquote>
+<p>Disclosure: I built the tool used here, <a href="https://apify.com/ai_admin/image-to-text-ocr" data-goatcounter-click="to/apify/image-to-text-ocr">Image to Text OCR</a> on Apify. Its
+source code is open: <a href="https://github.com/AndriyVK/-apify-document-tools">AndriyVK/-apify-document-tools</a>.</p>
+</blockquote>
+<h2 id="the-scan">The scan</h2>
+<p>The example is six pages of
+<a href="https://ntrs.nasa.gov/citations/19660015638">Chronological Listing of Lunar Events</a> (B. M. Middlehurst and
+J. M. Burley, 1966), a public report from the NASA archive. It is a good test: a typewriter, dust on the glass, and a
+wide table that was scanned sideways on five pages out of six.</p>
+<p>The file was recognized once before, like many old archives, so it already has a text layer. The search in it is still
+of little use: the word Aristarchus is printed 21 times on these pages, and Ctrl+F finds it 0 times.</p>
+<h2 id="the-script">The script</h2>
+<pre><code class="language-python">import urllib.request
+from apify_client import ApifyClient
+from pypdf import PdfReader
+
+client = ApifyClient(&quot;&lt;YOUR_APIFY_TOKEN&gt;&quot;)
+run = client.actor(&quot;ai_admin/image-to-text-ocr&quot;).call(run_input={
+    &quot;sources&quot;: [{&quot;url&quot;: &quot;https://ntrs.nasa.gov/api/citations/19660015638/downloads/19660015638.pdf&quot;}],
+    &quot;pages&quot;: &quot;3-8&quot;,
+    &quot;languages&quot;: [&quot;eng&quot;],
+    &quot;autoRotate&quot;: True,        # turn sideways pages upright
+    &quot;searchablePdf&quot;: True,     # save a PDF with a text layer
+    &quot;replaceTextLayer&quot;: True,  # drop the old, badly recognized layer
+})
+pages = list(client.dataset(run.default_dataset_id).iterate_items())
+urllib.request.urlretrieve(pages[0][&quot;pdfUrl&quot;], &quot;searchable.pdf&quot;)
+
+for number, page in enumerate(PdfReader(&quot;searchable.pdf&quot;).pages, 1):
+    print(number, page.extract_text().count(&quot;Aristarchus&quot;))
+</code></pre>
+<p>Install the two libraries with <code>pip install apify-client pypdf</code>. The run took about a minute.</p>
+<h2 id="does-the-search-really-work">Does the search really work?</h2>
+<p>I picked a word that is easy to count by eye: Aristarchus, the crater where observers kept seeing lights. The script
+printed how many times the word is found on each page:</p>
+<pre><code class="language-text">1 0
+2 0
+3 5
+4 4
+5 4
+6 8
+</code></pre>
+<p>Then I counted it in the scan itself: 5, 4, 4 and 8 on the same pages. <strong>All 21 mentions are found</strong>, each in its
+place on the page. This is page 6 of the finished PDF, with the found words marked:</p>
+<p><img alt="Page 6 of the searchable PDF: all eight mentions of Aristarchus are found in their places" src="/assets/img/searchable-pdf-found-words.jpg" /></p>
+<p>This is also a check worth keeping for your own archive: take one name you know, count it on a page, compare.</p>
+<h2 id="what-happens-to-the-pages">What happens to the pages</h2>
+<ul>
+<li><strong>Sideways pages are turned upright.</strong> With <code>autoRotate</code> the five table pages came back readable, and <code>rotated</code> in the
+  result says by how many degrees each one was turned: here 90.</li>
+<li><strong>The look stays the same.</strong> The page image is kept, and the text is added as an invisible layer over it.</li>
+<li><strong>The file stays small.</strong> The six pages were 189 KB before and 319 KB after.</li>
+<li><strong>The old layer is replaced on scans.</strong> <code>replaceTextLayer</code> swaps an invisible layer for the new one. Pages with real,
+  visible text stay as they are, so a file that is half scan and half export from Word can go in whole.</li>
+</ul>
+<h2 id="the-text-comes-along">The text comes along</h2>
+<p>The same run returns the text of every page with <code>meanConfidence</code> from 0 to 100. In this scan it is 88-94. Sort your
+archive by this number, and the pages that deserve a look come first. A table is returned as rows of cells in <code>tables</code>.</p>
+<h2 id="other-files-and-languages">Other files and languages</h2>
+<p><code>sources</code> takes several links at once: PDF, JPG, PNG, TIFF, HEIC, and share links from Google Drive and Dropbox. Photos
+of pages become a PDF too. <code>languages</code> takes one or several of 38 languages, for example <code>["ukr", "eng"]</code>.</p>
+<p>Download the finished file in the same script, as above: on Apify's free plan the results of a run are stored for 7 days.</p>
+<h2 id="price">Price</h2>
+<p>One page costs $0.005 on Apify's free plan and from $0.004 on paid ones, and the searchable PDF is included. These six
+pages cost $0.031 on the free plan together with the start of the run. A fair price, with no hidden extras.</p>
+<h2 id="try-it-in-two-minutes">Try it in two minutes</h2>
+<ol>
+<li>Open <a href="https://apify.com/ai_admin/image-to-text-ocr" data-goatcounter-click="to/apify/image-to-text-ocr">Image to Text OCR</a> and press <strong>Try for free</strong>.</li>
+<li>Put a link to your scan into <strong>Image or PDF URLs</strong> and switch on <strong>Searchable PDF</strong>. Switch on <strong>Auto-rotate</strong> for sideways pages and <strong>Replace old text layer</strong> for old archives.</li>
+<li>Press <strong>Start</strong> and open the link in <code>pdfUrl</code>. Apify's free plan includes $5 of usage every month.</li>
+</ol>
+<p>Which paper archive would you search first if Ctrl+F worked in it?</p>
+<p><strong>About the author.</strong> I am a developer from Ukraine, and I build this tool myself. I also run <a href="https://ladomsoft.com.ua/" data-goatcounter-click="to/ladomsoft/home">LadomSoft</a>, my own app store: <a href="https://ladomsoft.com.ua/product/apify-image-to-text-ocr/" data-goatcounter-click="to/ladomsoft/apify-image-to-text-ocr">Image to Text OCR</a> has a page there, in Ukrainian.</p></article>
+</main>
+<footer><p>Every guide is tested on real files. I build the Apify Actors shown here; their source code is open on GitHub. I also run <a href="https://ladomsoft.com.ua/">LadomSoft</a>, my app store.</p>
+<p><a href="https://apify.com/ai_admin">Apify Store</a> · <a href="https://github.com/AndriyVK/-apify-document-tools">GitHub</a> · <a href="/feed.xml">RSS</a></p></footer>
+<script data-goatcounter="https://andriyvk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
