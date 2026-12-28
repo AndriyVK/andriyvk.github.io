@@ -17,7 +17,7 @@ from. All results are from real runs on 16 November 2026.
 
 | Actor | Ukrainian text | Russian text | Invoice: numbers exact | Invoice table | Price per image |
 |---|---|---|---|---|---|
-| **ai_admin/image-to-text-ocr** | **100%** | **100%** | **12 of 12** | **rows, exact** | **$0.004** |
+| **ai_admin/image-to-text-ocr** | **100%** | **100%** | **12 of 12** | **rows, exact** | **$0.004-0.005** |
 | zen-studio/google-lens-ocr | 100% | 100% | 11 of 12 | read column by column | about $0.007 |
 | getascraper/google-lens-ocr | 100% | 100% | 10 of 12 | read column by column | about $0.004 |
 | steadydata/image-ocr-text | Latin gibberish | Latin gibberish | 7 of 12 | no | about $0.004 |
@@ -92,19 +92,20 @@ steadydata got 7 of the 12 numbers and none of the Cyrillic words right.
 
 | Actor | One image | Notes |
 |---|---|---|
-| **mine** | **$0.004** | plus $0.001 per run |
+| **mine** | **$0.004-0.005** | depends on your Apify plan, plus $0.001 per run |
 | getascraper | $0.004 | |
 | steadydata | $0.004 | $0.003 read + $0.001 check, plus a start fee per run |
 | zen-studio | about $0.007 | $0.005 per image plus $0.002 per run, and one run takes one image |
 | gochujang | $0.003 | plus $0.001 per run |
 
-So the price is the same as the Google Lens and steadydata Actors - the difference is what you get for it.
+My price is $0.005 per image on Apify's free plan and from $0.004 on paid ones, the same range as the others - the
+difference is what you get for it.
 
 ## Verdict
 
 - **Exact text in Ukrainian and Russian, with one setting** - mine and the two Google Lens Actors.
 - **Invoice as a real table with exact numbers** - only mine.
-- **Price** - the same $0.004 as getascraper and steadydata, less than zen-studio.
+- **Price** - $0.005 per image on the free plan and from $0.004 on paid ones, less than zen-studio.
 
 While preparing this article, the test results showed me where my Actor could become the best in its category -
 mixed Ukrainian and Russian documents and invoice tables without lines - so I improved it right away, before

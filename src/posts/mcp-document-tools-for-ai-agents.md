@@ -18,12 +18,12 @@ returned when an MCP client called them on 15 November 2026.
 | Tool | What it does | Price on paid plans (billed by Apify) |
 |---|---|---|
 | `convert_document_to_markdown` | PDF (text and scanned, OCR), images, DOCX/DOC, XLSX/XLS, PPTX/PPT, ODT, RTF, HTML to Markdown, JSON tables, RAG chunks | $2 / 1,000 text pages, $4 / 1,000 OCR pages |
-| `convert_office_to_pdf` | Word, Excel, PowerPoint, OpenDocument, RTF, HTML, images to PDF or PDF/A-2b, optional merge | $10 / 1,000 documents |
-| `convert_pdf_or_images` | PDF pages to PNG/JPG/WebP/TIFF, images to PDF, iPhone HEIC to JPG, resize | $2 / 1,000 images |
+| `convert_office_to_pdf` | Word, Excel, PowerPoint, OpenDocument, RTF, HTML, images to PDF or PDF/A-2b, optional merge | $8-8.80 / 1,000 documents |
+| `convert_pdf_or_images` | PDF pages to PNG/JPG/WebP/TIFF, images to PDF, iPhone HEIC to JPG, resize | $2-2.20 / 1,000 images |
 | `transcribe_audio` | Audio and video to text, timestamped segments, SRT/VTT (Whisper large-v3) | $6 / 1,000 minutes |
-| `ocr_images` | Images and scanned PDFs to text, lines with confidence and boxes | $4 / 1,000 images |
-| `text_to_speech` | Text or PDF/DOCX/HTML to MP3/WAV/OGG plus SRT subtitles | $10 / 1,000 audio minutes |
-| `screenshot_website` | Full-page screenshots or PDF of web pages or your own HTML | $4 / 1,000 pages |
+| `ocr_images` | Images and scanned PDFs to text, lines with confidence and boxes | $4-4.50 / 1,000 images |
+| `text_to_speech` | Text or PDF/DOCX/HTML to MP3/WAV/OGG plus SRT subtitles | $8-8.80 / 1,000 audio minutes |
+| `screenshot_website` | Full-page screenshots or PDF of web pages or your own HTML | $4-4.50 / 1,000 pages |
 | `check_domains` | WHOIS/RDAP (registrar, expiry), DNS records, SSL certificate expiry | $3 / 1,000 domains |
 | `extract_video_frames` | Video to frames with timecodes, scene changes, contact sheet | $2 / 1,000 frames |
 

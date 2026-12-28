@@ -97,9 +97,9 @@ For Ukrainian voices the `+` goes before the stressed vowel. The subtitles keep 
 
 ## Price
 
-The voice `uk_UA-mykyta-medium` costs $0.01 for each started minute of each file, plus $0.006 per run with the
-default memory. The memo above is 2 minutes: $0.02 + $0.006. Subtitles are free. Three more Ukrainian voices (`tetiana`, `mykyta`, `oleksa` in `high` quality) cost $0.04
-per minute.
+The voice `uk_UA-mykyta-medium` costs $0.01 on Apify's free plan and from $0.008 on paid ones for each started minute of each file, plus $0.006 per run with the
+default memory. The memo above is 2 minutes: $0.02 + $0.006 on the free plan. Subtitles are free. Three more Ukrainian voices (`tetiana`, `mykyta`, `oleksa` in `high` quality) cost $0.05
+per minute, from $0.04 on paid plans.
 
 ## From n8n, Make or an AI agent
 

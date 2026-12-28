@@ -68,8 +68,8 @@ of speech.
 
 ## Price
 
-Per started minute of audio: **$40 per 1,000 minutes with the `high` voices** (4 cents a minute) and $10 per 1,000
-with `medium`/`low` voices. Ukrainian voices: `tetiana`, `mykyta` and `oleksa` in `high` quality, and `mykyta` in `medium` quality. Each run adds $0.006. The sample above is one started minute - 4.6 cents with the run.
+Per started minute of audio: **$50 per 1,000 minutes with the `high` voices** (5 cents a minute) and $10 per 1,000
+with `medium`/`low` voices on Apify's free plan, from $40 and $8 on paid ones. Ukrainian voices: `tetiana`, `mykyta` and `oleksa` in `high` quality, and `mykyta` in `medium` quality. Each run adds $0.006. The sample above is one started minute - 5.6 cents with the run on the free plan.
 Subtitles are free.
 
 ## From an AI agent

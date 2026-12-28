@@ -64,8 +64,8 @@ rejects files that fail veraPDF, run it on a sample before you convert the whole
 
 ## Price
 
-**$10 per 1,000 documents**, whatever the number of pages; merging is free; a file that fails to convert is not
-charged; each run adds $0.002. The run above cost 2.2 cents.
+**$10 per 1,000 documents on Apify's free plan, from $8 on paid ones**, whatever the number of pages; merging is free; a file that fails to convert is not
+charged; each run adds $0.002. The run above cost 2.2 cents on the free plan.
 
 ## For court and archive files
 
