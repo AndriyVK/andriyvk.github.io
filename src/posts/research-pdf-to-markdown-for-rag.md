@@ -104,6 +104,31 @@ A long table does not fit into one chunk, so it is split between rows, and **the
 the model always sees what the columns mean. I checked it on a table of 70 rows over two pages. With `chunkSize` 1500 it
 became two chunks, both with the header, and no row was lost or doubled. A reader asked about it, thank you.
 
+## Check a document before it reaches your index
+
+A page that was not read is hard to notice later: the model simply answers without it. So check the document at the door.
+Name a word you know, a page for it if you like, and a word that must not appear:
+
+```python
+run = client.actor("ai_admin/document-to-markdown").call(run_input={
+    "sources": [{"url": "https://arxiv.org/pdf/2309.15217"}],
+    "chunkSize": 1500,
+    "removeHeadersFooters": True,
+    "expectedWords": ["Faithfulness", {"word": "WikiEval", "page": 5}],
+    "absentWords": ["Copernicus"],
+    "failOnProblems": True,    # the run ends as FAILED if a check does not pass
+})
+report = client.key_value_store(run.default_key_value_store_id).get_record("REPORT")["value"]
+print("passed:", report["passed"], "- pages ok:", report["ok"], "of", report["pages"])
+```
+
+```text
+passed: True - pages ok: 8 of 8
+```
+
+The second check matters as much as the first: it shows that nothing was added. When something is wrong, `problems` in the
+same report names the file, the page and the reason, and the results stay saved.
+
 ## Your own library
 
 Put as many links into `sources` as you need: arXiv links, share links from Google Drive and Dropbox ("Anyone with the

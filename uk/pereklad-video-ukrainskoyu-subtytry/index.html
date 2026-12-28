@@ -182,7 +182,34 @@ for item in client.dataset(run.default_dataset_id).iterate_items():
 </ol>
 <p>Для записів із шумом є ще звірка за бажанням: звук розпізнає друга модель, і місця, де дві розшифровки розходяться,
 показуються списком, числа першими (тоді розпізнавання оплачується двічі).</p>
-<h2 id="_4">Ціна</h2>
+<h2 id="_4">Кожну розшифровку перевірено</h2>
+<p>Переклад настільки добрий, наскільки добрий текст під ним. Тому кожне відео має <code>status</code> і <code>confidence</code> від 0 до 100, а
+ви можете додати власні перевірки: слово, яке має бути, і слово, якого бути не повинно.</p>
+<pre><code class="language-python">run = client.actor(&quot;ai_admin/social-video-transcript&quot;).call(run_input={
+    &quot;videoUrls&quot;: [
+        &quot;https://www.tiktok.com/@nasa/video/7698805564884733198&quot;,
+        &quot;https://www.facebook.com/NASA/videos/360-degree-view-from-the-cupola/346691430131/&quot;,
+        &quot;https://www.youtube.com/watch?v=jNQXAC9IVRw&quot;,
+    ],
+    &quot;minConfidence&quot;: 60,
+    &quot;expectedWords&quot;: [{&quot;word&quot;: &quot;mobility&quot;, &quot;file&quot;: &quot;7698805564884733198&quot;}],
+    &quot;absentWords&quot;: [&quot;Copernicus&quot;],
+    &quot;failOnProblems&quot;: True,
+})
+for item in client.dataset(run.default_dataset_id).iterate_items():
+    print(item[&quot;platform&quot;], item[&quot;status&quot;], item[&quot;confidence&quot;], item[&quot;transcriptSource&quot;])
+report = client.key_value_store(run.default_key_value_store_id).get_record(&quot;REPORT&quot;)[&quot;value&quot;]
+print(&quot;passed:&quot;, report[&quot;passed&quot;], &quot;- run:&quot;, run.status)
+</code></pre>
+<pre><code class="language-text">tiktok ok 80.3 speech-recognition
+facebook ok 78 speech-recognition
+youtube ok None uploaded-captions
+passed: True - run: SUCCEEDED
+</code></pre>
+<p>Субтитри автора беруться як є, тому оцінка їм не потрібна. Відео з музикою без мовлення позначається <code>no_speech</code>, і в моїх
+перевірках такий звук не дав вигаданих рядків. Якщо перевірку не пройдено, запуск завершується як <code>FAILED</code>, розшифровки зберігаються, а
+<code>REPORT</code> називає відео, яке варто відкрити.</p>
+<h2 id="_5">Ціна</h2>
 <table>
 <thead>
 <tr>
@@ -210,7 +237,7 @@ for item in client.dataset(run.default_dataset_id).iterate_items():
 </tbody>
 </table>
 <p>TikTok на 45 секунд вище з українським перекладом коштує $0,0145 на платному плані разом із запуском. Субтитри безкоштовні.</p>
-<h2 id="_5">Ідеї</h2>
+<h2 id="_6">Ідеї</h2>
 <ul>
 <li><strong>Українські субтитри для іноземних відео</strong> на каналі чи в курсі - без набору жодного рядка.</li>
 <li><strong>Моніторинг того, що кажуть у TikTok і Reels</strong> про бренд чи тему, вашою мовою.</li>
@@ -220,7 +247,7 @@ for item in client.dataset(run.default_dataset_id).iterate_items():
 <p>Попередня стаття про цей самий інструмент - із субтитрами і шумним звуком:
 <a href="/uk/subtytry-youtube-ukrainskoyu/">Субтитри YouTube українською</a>.</p>
 <p>Які відео ви переклали б першими - TikTok, Reels чи YouTube? Напишіть у коментарях.</p>
-<h2 id="_6">Спробувати за дві хвилини</h2>
+<h2 id="_7">Спробувати за дві хвилини</h2>
 <ol>
 <li>Відкрийте <a href="https://apify.com/ai_admin/social-video-transcript" data-goatcounter-click="to/apify/social-video-transcript">Video Transcript &amp; Translation</a> і натисніть <strong>Try for free</strong>.</li>
 <li>Поле вводу вже заповнене робочим прикладом: натисніть <strong>Start</strong> або вставте посилання на власні відео.</li>

@@ -108,6 +108,31 @@ Markdown, і рядками клітинок у `tables`. Таблиця 1, са
 фрагменті**: модель завжди бачить, що означають стовпці. Перевірено на таблиці із 70 рядків на двох сторінках: з
 `chunkSize` 1500 вийшло два фрагменти, обидва із заголовками, жоден рядок не загубився й не повторився.
 
+## Перевірте документ, перш ніж він потрапить у базу
+
+Сторінку, яку не прочитано, потім важко помітити: модель просто відповість без неї. Тож перевіряйте документ на вході.
+Назвіть слово, яке ви знаєте, за бажання його сторінку, і слово, якого там бути не повинно:
+
+```python
+run = client.actor("ai_admin/document-to-markdown").call(run_input={
+    "sources": [{"url": "https://arxiv.org/pdf/2309.15217"}],
+    "chunkSize": 1500,
+    "removeHeadersFooters": True,
+    "expectedWords": ["Faithfulness", {"word": "WikiEval", "page": 5}],
+    "absentWords": ["Copernicus"],
+    "failOnProblems": True,    # якщо перевірку не пройдено, запуск завершиться як FAILED
+})
+report = client.key_value_store(run.default_key_value_store_id).get_record("REPORT")["value"]
+print("passed:", report["passed"], "- pages ok:", report["ok"], "of", report["pages"])
+```
+
+```text
+passed: True - pages ok: 8 of 8
+```
+
+Друга перевірка така ж важлива, як перша: вона показує, що нічого зайвого не додано. Коли щось не так, `problems` у тому
+самому звіті називає файл, сторінку й причину, а результати зберігаються.
+
 ## Ваша власна бібліотека
 
 Додайте в `sources` стільки посилань, скільки потрібно: arXiv, посилання «Поділитися» з Google Drive і Dropbox («Усі, хто

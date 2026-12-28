@@ -93,6 +93,41 @@ Ukrainian and Russian): if a word looks like a misheard city name, that part is 
   disagree are listed with their times; each minute is charged twice.
 - **Failed files are free.**
 
+## Checked for words nobody said
+
+A transcript is only useful if you can trust it. So I check two things: that the words are found, and that **no words are
+added**. Speech recognition easily writes phrases over knocks, a hum or music, and in a text you cannot see that nobody
+said them. Here are three recordings: clear speech, the same speech drowned in louder noise, and plain knocking.
+
+```python
+BASE = "https://andriyvk.github.io/assets/files/"
+run = client.actor("ai_admin/audio-transcriber").call(run_input={
+    "sources": [
+        {"url": "https://api.apify.com/v2/key-value-stores/FloomuI2DrQCJazY8/records/speech-en.mp3"},
+        {"url": BASE + "noisy-speech.mp3"},
+        {"url": BASE + "knocks.mp3"},
+    ],
+    "minConfidence": 60,
+    "failOnProblems": True,
+})
+for item in client.dataset(run.default_dataset_id).iterate_items():
+    print(item["fileName"], item["status"], item["confidence"], len(item["text"]))
+```
+
+```text
+speech-en.mp3 ok 88.5 754
+noisy-speech.mp3 no_speech None 0
+knocks.mp3 no_speech None 0
+```
+
+The speech is transcribed, and the other two come back empty and marked, with no invented lines. In my tests knocks, a hum, wind,
+noise and music without singing gave 0 lines, while counting aloud from 1 to 20 came back whole. You can play the files
+yourself: [noisy speech](/assets/files/noisy-speech.mp3), [knocks](/assets/files/knocks.mp3).
+
+Each recording gets a `status` (`ok`, `low_confidence`, `no_speech`, `silent`, `incomplete`) and a `confidence` from 0
+to 100, so you know which ones to listen to. For a pipeline there are `expectedWords` and `absentWords`, and with
+`failOnProblems` the run ends as `FAILED` when a check does not pass, while the results stay saved.
+
 ## Price
 
 | What | Paid plans (Bronze) | Free plan | Gold and higher |

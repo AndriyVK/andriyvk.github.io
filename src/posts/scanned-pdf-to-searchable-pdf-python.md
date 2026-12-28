@@ -68,7 +68,7 @@ place on the page. This is page 6 of the finished PDF, with the found words mark
 ![Page 6 of the searchable PDF: all eight mentions of Aristarchus are found in their places](/assets/img/searchable-pdf-found-words.jpg)
 
 Both columns matter. The exact counts show that every page was read and no word was doubled; the zeros show that the
-absent name was not made up. Keep both checks for your own archive: one name you know and one that must be absent,
+absent name was not made up. I test this on photos without text, noise and patterns as well: they gave no words at all. Keep both checks for your own archive: one name you know and one that must be absent,
 counted page by page. A reader suggested the second one, thank you.
 
 ## What happens to the pages

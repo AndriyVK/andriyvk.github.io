@@ -91,6 +91,24 @@ as rows of cells in <code>tables</code>. Table 1, exactly as returned:</p>
 <p>A long table does not fit into one chunk, so it is split between rows, and <strong>the header row is repeated in each chunk</strong>:
 the model always sees what the columns mean. I checked it on a table of 70 rows over two pages. With <code>chunkSize</code> 1500 it
 became two chunks, both with the header, and no row was lost or doubled. A reader asked about it, thank you.</p>
+<h2 id="check-a-document-before-it-reaches-your-index">Check a document before it reaches your index</h2>
+<p>A page that was not read is hard to notice later: the model simply answers without it. So check the document at the door.
+Name a word you know, a page for it if you like, and a word that must not appear:</p>
+<pre><code class="language-python">run = client.actor(&quot;ai_admin/document-to-markdown&quot;).call(run_input={
+    &quot;sources&quot;: [{&quot;url&quot;: &quot;https://arxiv.org/pdf/2309.15217&quot;}],
+    &quot;chunkSize&quot;: 1500,
+    &quot;removeHeadersFooters&quot;: True,
+    &quot;expectedWords&quot;: [&quot;Faithfulness&quot;, {&quot;word&quot;: &quot;WikiEval&quot;, &quot;page&quot;: 5}],
+    &quot;absentWords&quot;: [&quot;Copernicus&quot;],
+    &quot;failOnProblems&quot;: True,    # the run ends as FAILED if a check does not pass
+})
+report = client.key_value_store(run.default_key_value_store_id).get_record(&quot;REPORT&quot;)[&quot;value&quot;]
+print(&quot;passed:&quot;, report[&quot;passed&quot;], &quot;- pages ok:&quot;, report[&quot;ok&quot;], &quot;of&quot;, report[&quot;pages&quot;])
+</code></pre>
+<pre><code class="language-text">passed: True - pages ok: 8 of 8
+</code></pre>
+<p>The second check matters as much as the first: it shows that nothing was added. When something is wrong, <code>problems</code> in the
+same report names the file, the page and the reason, and the results stay saved.</p>
 <h2 id="your-own-library">Your own library</h2>
 <p>Put as many links into <code>sources</code> as you need: arXiv links, share links from Google Drive and Dropbox ("Anyone with the
 link"), scans, Word files. <code>pageRange</code> takes only the pages you want, for example <code>"1-8"</code> to skip the appendix. In n8n

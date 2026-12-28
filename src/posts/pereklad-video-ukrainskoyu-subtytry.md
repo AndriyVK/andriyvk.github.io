@@ -94,6 +94,40 @@ for item in client.dataset(run.default_dataset_id).iterate_items():
 Для записів із шумом є ще звірка за бажанням: звук розпізнає друга модель, і місця, де дві розшифровки розходяться,
 показуються списком, числа першими (тоді розпізнавання оплачується двічі).
 
+## Кожну розшифровку перевірено
+
+Переклад настільки добрий, наскільки добрий текст під ним. Тому кожне відео має `status` і `confidence` від 0 до 100, а
+ви можете додати власні перевірки: слово, яке має бути, і слово, якого бути не повинно.
+
+```python
+run = client.actor("ai_admin/social-video-transcript").call(run_input={
+    "videoUrls": [
+        "https://www.tiktok.com/@nasa/video/7698805564884733198",
+        "https://www.facebook.com/NASA/videos/360-degree-view-from-the-cupola/346691430131/",
+        "https://www.youtube.com/watch?v=jNQXAC9IVRw",
+    ],
+    "minConfidence": 60,
+    "expectedWords": [{"word": "mobility", "file": "7698805564884733198"}],
+    "absentWords": ["Copernicus"],
+    "failOnProblems": True,
+})
+for item in client.dataset(run.default_dataset_id).iterate_items():
+    print(item["platform"], item["status"], item["confidence"], item["transcriptSource"])
+report = client.key_value_store(run.default_key_value_store_id).get_record("REPORT")["value"]
+print("passed:", report["passed"], "- run:", run.status)
+```
+
+```text
+tiktok ok 80.3 speech-recognition
+facebook ok 78 speech-recognition
+youtube ok None uploaded-captions
+passed: True - run: SUCCEEDED
+```
+
+Субтитри автора беруться як є, тому оцінка їм не потрібна. Відео з музикою без мовлення позначається `no_speech`, і в моїх
+перевірках такий звук не дав вигаданих рядків. Якщо перевірку не пройдено, запуск завершується як `FAILED`, розшифровки зберігаються, а
+`REPORT` називає відео, яке варто відкрити.
+
 ## Ціна
 
 | Що | Платні плани | Безкоштовний план |

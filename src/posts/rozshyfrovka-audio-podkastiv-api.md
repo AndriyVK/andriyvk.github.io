@@ -95,6 +95,41 @@ for item in client.dataset(run.default_dataset_id).iterate_items():
   розходяться, показуються списком із часом; кожна хвилина оплачується двічі.
 - **Невдалі файли безкоштовні.**
 
+## Перевірено на слова, яких ніхто не казав
+
+Розшифровка корисна, лише коли їй можна довіряти. Тому я перевіряю дві речі: що слова знайдено і що **зайвих слів не
+додано**. Розпізнавання мовлення легко пише фрази на стукіт, гудіння чи музику, а з тексту не видно, що цього ніхто не
+казав. Ось три записи: чітке мовлення, те саме мовлення під гучнішим за нього шумом і просто стукіт.
+
+```python
+BASE = "https://andriyvk.github.io/assets/files/"
+run = client.actor("ai_admin/audio-transcriber").call(run_input={
+    "sources": [
+        {"url": "https://api.apify.com/v2/key-value-stores/FloomuI2DrQCJazY8/records/speech-en.mp3"},
+        {"url": BASE + "noisy-speech.mp3"},
+        {"url": BASE + "knocks.mp3"},
+    ],
+    "minConfidence": 60,
+    "failOnProblems": True,
+})
+for item in client.dataset(run.default_dataset_id).iterate_items():
+    print(item["fileName"], item["status"], item["confidence"], len(item["text"]))
+```
+
+```text
+speech-en.mp3 ok 88.5 754
+noisy-speech.mp3 no_speech None 0
+knocks.mp3 no_speech None 0
+```
+
+Мовлення розшифровано, а два інші записи повернулися порожніми й позначеними, без вигаданих рядків. У моїх перевірках стукіт,
+гудіння, вітер, шум і музика без співу дали 0 рядків, а лічба вголос українською від 1 до 15 збереглася повністю. Файли
+можна послухати: [мовлення під шумом](/assets/files/noisy-speech.mp3), [стукіт](/assets/files/knocks.mp3).
+
+Кожен запис отримує `status` (`ok`, `low_confidence`, `no_speech`, `silent`, `incomplete`) і `confidence` від 0 до 100,
+тож видно, що варто послухати. Для автоматичної перевірки є `expectedWords` і `absentWords`, а з `failOnProblems` запуск
+завершується як `FAILED`, якщо перевірку не пройдено; результати при цьому зберігаються.
+
 ## Ціна
 
 | Що | Платні плани (Bronze) | Безкоштовний план | Gold і вище |

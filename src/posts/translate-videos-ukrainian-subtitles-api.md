@@ -90,6 +90,40 @@ What that means in practice:
 For noisy recordings there is also an optional cross-check: the audio is recognised by a second model and the places
 where the two disagree are listed, figures first (recognition is then charged twice).
 
+## Each transcript is checked
+
+A translation is as good as the text under it. So every video comes with a `status` and a `confidence` from 0 to 100,
+and you can add your own checks: a word that must be there and one that must not.
+
+```python
+run = client.actor("ai_admin/social-video-transcript").call(run_input={
+    "videoUrls": [
+        "https://www.tiktok.com/@nasa/video/7698805564884733198",
+        "https://www.facebook.com/NASA/videos/360-degree-view-from-the-cupola/346691430131/",
+        "https://www.youtube.com/watch?v=jNQXAC9IVRw",
+    ],
+    "minConfidence": 60,
+    "expectedWords": [{"word": "mobility", "file": "7698805564884733198"}],
+    "absentWords": ["Copernicus"],
+    "failOnProblems": True,
+})
+for item in client.dataset(run.default_dataset_id).iterate_items():
+    print(item["platform"], item["status"], item["confidence"], item["transcriptSource"])
+report = client.key_value_store(run.default_key_value_store_id).get_record("REPORT")["value"]
+print("passed:", report["passed"], "- run:", run.status)
+```
+
+```text
+tiktok ok 80.3 speech-recognition
+facebook ok 78 speech-recognition
+youtube ok None uploaded-captions
+passed: True - run: SUCCEEDED
+```
+
+The author's own captions are taken as they are, so they need no confidence. A video with music and no speech is marked
+`no_speech`, and in my tests such sound gave no invented lines. If a check does not pass, the run ends as `FAILED`, the transcripts stay
+saved, and `REPORT` says which video to open.
+
 ## Price
 
 | What | Paid plans | Free plan |

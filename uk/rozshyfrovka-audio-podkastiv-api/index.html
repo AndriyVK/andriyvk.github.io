@@ -86,7 +86,34 @@ for item in client.dataset(run.default_dataset_id).iterate_items():
   розходяться, показуються списком із часом; кожна хвилина оплачується двічі.</li>
 <li><strong>Невдалі файли безкоштовні.</strong></li>
 </ul>
-<h2 id="_4">Ціна</h2>
+<h2 id="_4">Перевірено на слова, яких ніхто не казав</h2>
+<p>Розшифровка корисна, лише коли їй можна довіряти. Тому я перевіряю дві речі: що слова знайдено і що <strong>зайвих слів не
+додано</strong>. Розпізнавання мовлення легко пише фрази на стукіт, гудіння чи музику, а з тексту не видно, що цього ніхто не
+казав. Ось три записи: чітке мовлення, те саме мовлення під гучнішим за нього шумом і просто стукіт.</p>
+<pre><code class="language-python">BASE = &quot;https://andriyvk.github.io/assets/files/&quot;
+run = client.actor(&quot;ai_admin/audio-transcriber&quot;).call(run_input={
+    &quot;sources&quot;: [
+        {&quot;url&quot;: &quot;https://api.apify.com/v2/key-value-stores/FloomuI2DrQCJazY8/records/speech-en.mp3&quot;},
+        {&quot;url&quot;: BASE + &quot;noisy-speech.mp3&quot;},
+        {&quot;url&quot;: BASE + &quot;knocks.mp3&quot;},
+    ],
+    &quot;minConfidence&quot;: 60,
+    &quot;failOnProblems&quot;: True,
+})
+for item in client.dataset(run.default_dataset_id).iterate_items():
+    print(item[&quot;fileName&quot;], item[&quot;status&quot;], item[&quot;confidence&quot;], len(item[&quot;text&quot;]))
+</code></pre>
+<pre><code class="language-text">speech-en.mp3 ok 88.5 754
+noisy-speech.mp3 no_speech None 0
+knocks.mp3 no_speech None 0
+</code></pre>
+<p>Мовлення розшифровано, а два інші записи повернулися порожніми й позначеними, без вигаданих рядків. У моїх перевірках стукіт,
+гудіння, вітер, шум і музика без співу дали 0 рядків, а лічба вголос українською від 1 до 15 збереглася повністю. Файли
+можна послухати: <a href="/assets/files/noisy-speech.mp3">мовлення під шумом</a>, <a href="/assets/files/knocks.mp3">стукіт</a>.</p>
+<p>Кожен запис отримує <code>status</code> (<code>ok</code>, <code>low_confidence</code>, <code>no_speech</code>, <code>silent</code>, <code>incomplete</code>) і <code>confidence</code> від 0 до 100,
+тож видно, що варто послухати. Для автоматичної перевірки є <code>expectedWords</code> і <code>absentWords</code>, а з <code>failOnProblems</code> запуск
+завершується як <code>FAILED</code>, якщо перевірку не пройдено; результати при цьому зберігаються.</p>
+<h2 id="_5">Ціна</h2>
 <table>
 <thead>
 <tr>
@@ -119,7 +146,7 @@ for item in client.dataset(run.default_dataset_id).iterate_items():
 </table>
 <p>Субтитри, час слів і підсумок входять у ціну. Справедлива ціна, без прихованих доплат: файл на 45 секунд з
 українським перекладом, субтитрами, часом слів і підсумком - це 2 хвилини, $0,012 на Bronze.</p>
-<h2 id="_5">Ідеї</h2>
+<h2 id="_6">Ідеї</h2>
 <ul>
 <li><strong>Протоколи нарад</strong> з рішеннями й завданнями - прямо із запису.</li>
 <li><strong>Архіви подкастів</strong> як текст для пошуку, один запис на випуск, готово для RAG.</li>
@@ -129,7 +156,7 @@ for item in client.dataset(run.default_dataset_id).iterate_items():
   <a href="/uk/pereklad-video-ukrainskoyu-subtytry/">Переклад відео українською та ще 20 мовами</a>.</li>
 </ul>
 <p>Що б ви розшифрували першим - наради, інтерв'ю чи подкасти? Напишіть у коментарях.</p>
-<h2 id="_6">Спробувати за дві хвилини</h2>
+<h2 id="_7">Спробувати за дві хвилини</h2>
 <ol>
 <li>Відкрийте <a href="https://apify.com/ai_admin/audio-transcriber" data-goatcounter-click="to/apify/audio-transcriber">Audio &amp; Video Transcriber</a> і натисніть <strong>Try for free</strong>.</li>
 <li>Поле вводу вже заповнене робочим прикладом: натисніть <strong>Start</strong> або вставте посилання на власні файли.</li>
