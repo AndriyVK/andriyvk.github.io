@@ -76,13 +76,13 @@ The record also has `pages`, one line per page: how the text was read and how ma
 file with two text pages, a scan and a blank sheet:
 
 ```text
-page 1  text  4235 characters
-page 2  text  4851 characters
-page 3  ocr   3842 characters
-page 4  text     0 characters
+page 1  text   4235 characters
+page 2  text   4851 characters
+page 3  ocr    3842 characters
+page 4  blank     0 characters
 ```
 
-Text pages, scans and blank sheets are told apart, and a page with a picture and almost no text is named in `warnings`.
+Text pages, scans and blank sheets each have their own mark, and a page with a picture and almost no text is named in `warnings`.
 One look shows whether the whole document reached your index.
 
 ## Tables stay tables

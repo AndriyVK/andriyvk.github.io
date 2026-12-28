@@ -74,12 +74,12 @@ for doc in client.dataset(run.default_dataset_id).iterate_items():
 <p><code>page</code> і <code>pageEnd</code> - сторінки, де фрагмент починається й закінчується, тож відповідь може послатися на точне місце в
 PDF. У записі є ще поле <code>pages</code>, рядок на кожну сторінку: як прочитано текст і скільки знаків вийшло. Ось тестовий
 файл із двома сторінками тексту, сканом і порожнім аркушем:</p>
-<pre><code class="language-text">page 1  text  4235 characters
-page 2  text  4851 characters
-page 3  ocr   3842 characters
-page 4  text     0 characters
+<pre><code class="language-text">page 1  text   4235 characters
+page 2  text   4851 characters
+page 3  ocr    3842 characters
+page 4  blank     0 characters
 </code></pre>
-<p>Сторінки з текстом, скани й порожні аркуші розрізняються, а сторінку з рисунком і майже без тексту названо в <code>warnings</code>.
+<p>Сторінки з текстом, скани й порожні аркуші мають кожен свою позначку, а сторінку з рисунком і майже без тексту названо в <code>warnings</code>.
 Одного погляду досить, щоб побачити, чи весь документ потрапив у вашу базу.</p>
 <h2 id="_5">Таблиці лишаються таблицями</h2>
 <p>У статтях таблиці зазвичай розкреслено кількома горизонтальними лініями. Усі чотири таблиці цієї статті повернулися і в

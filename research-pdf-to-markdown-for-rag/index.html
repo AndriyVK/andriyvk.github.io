@@ -71,12 +71,12 @@ bibliography out of the vector database:</p>
 <p><code>page</code> and <code>pageEnd</code> hold the pages where a chunk starts and ends, so an answer can point to the exact place in the PDF.
 The record also has <code>pages</code>, one line per page: how the text was read and how many characters it gave. Here is a test
 file with two text pages, a scan and a blank sheet:</p>
-<pre><code class="language-text">page 1  text  4235 characters
-page 2  text  4851 characters
-page 3  ocr   3842 characters
-page 4  text     0 characters
+<pre><code class="language-text">page 1  text   4235 characters
+page 2  text   4851 characters
+page 3  ocr    3842 characters
+page 4  blank     0 characters
 </code></pre>
-<p>Text pages, scans and blank sheets are told apart, and a page with a picture and almost no text is named in <code>warnings</code>.
+<p>Text pages, scans and blank sheets each have their own mark, and a page with a picture and almost no text is named in <code>warnings</code>.
 One look shows whether the whole document reached your index.</p>
 <h2 id="tables-stay-tables">Tables stay tables</h2>
 <p>Papers usually draw tables with a few horizontal rules. All four tables of this one came back both in the Markdown and
