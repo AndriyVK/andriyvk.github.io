@@ -74,7 +74,8 @@ counted page by page. A reader suggested the second one, thank you.
 ## What happens to the pages
 
 - **Sideways pages are turned upright.** With `autoRotate` the five table pages came back readable, and `rotated` in the
-  result says by how many degrees each one was turned: here 90.
+  result says by how many degrees each one was turned: here 90. I also took ten table pages, five from this scan and five
+  clean ones, and turned each to all four sides: **40 of 40 came back upright**.
 - **The look stays the same.** The page image is kept, and the text is added as an invisible layer over it.
 - **The file stays small.** The six pages were 189 KB before and 319 KB after.
 - **The old layer is replaced on scans.** `replaceTextLayer` swaps an invisible layer for the new one. Pages with real,
@@ -87,43 +88,69 @@ archive by this number, and the pages that deserve a look come first. A table is
 
 ## Check every page in CI
 
-Each page is its own record with `meanConfidence`, the text and the page number, so a pipeline can check it without a
-person. Add this to the end of the script. It prints one line per page and exits with code 1 when a page needs a look,
-and that stops the build in GitHub Actions, GitLab CI or any other runner:
+The tool can judge each page itself. Give it the lowest confidence you accept, the words you know and a word that must
+not be there. Here is a complete script for GitHub Actions, GitLab CI or any other runner:
 
 ```python
 import sys
+from apify_client import ApifyClient
 
-MIN_CONFIDENCE, MIN_CHARACTERS = 80, 20
-WORDS = {"Aristarchus": [0, 0, 5, 4, 4, 8], "Copernicus": [0, 0, 0, 0, 0, 0]}
-
-failed = 0
-for n, page in enumerate(pages):
-    confidence, text = page.get("meanConfidence") or 0, page.get("text") or ""
-    problems = [f"{w}: {text.count(w)}, expected {c[n]}" for w, c in WORDS.items() if text.count(w) != c[n]]
-    if confidence < MIN_CONFIDENCE:
-        problems.append("low confidence")
-    if len(text) < MIN_CHARACTERS:
-        problems.append("almost no text")
-    failed += bool(problems)
-    print(page["page"], confidence, len(text), "; ".join(problems) or "ok")
-sys.exit(1 if failed else 0)
+client = ApifyClient("<YOUR_APIFY_TOKEN>")
+run = client.actor("ai_admin/image-to-text-ocr").call(run_input={
+    "sources": [{"url": "https://ntrs.nasa.gov/api/citations/19660015638/downloads/19660015638.pdf"}],
+    "pages": "3-8",
+    "languages": ["eng"],
+    "autoRotate": True,
+    "minConfidence": 80,
+    "expectedWords": [
+        {"word": "Aristarchus", "page": 5, "count": 5},
+        {"word": "Aristarchus", "page": 6, "count": 4},
+        {"word": "Aristarchus", "page": 7, "count": 4},
+        {"word": "Aristarchus", "page": 8, "count": 8},
+    ],
+    "absentWords": ["Copernicus"],
+    "failOnProblems": True,    # the run itself ends as FAILED
+})
+report = client.key_value_store(run.default_key_value_store_id).get_record("REPORT")["value"]
+print("passed:", report["passed"], "- pages ok:", report["ok"], "of", report["pages"])
+for p in report["problems"]:
+    print(p["page"], p["status"], p.get("word", ""), p.get("found", p.get("confidence")))
+sys.exit(0 if report["passed"] else 1)
 ```
 
-For this file all six pages pass:
+The six pages pass, and the exit code is 0:
 
 ```text
-3 94 1844 ok
-4 89.7 662 ok
-5 92.8 748 ok
-6 87.8 709 ok
-7 90.1 742 ok
-8 91.4 850 ok
+passed: True - pages ok: 6 of 6
 ```
 
-I emptied one page on purpose to see the check work: `5 0 0 Aristarchus: 0, expected 5; low confidence; almost no text`,
-and the exit code was 1. For your own files keep the confidence and the number of characters, and put your words into
-`WORDS`.
+To see the check work, I switched `autoRotate` off, so the sideways pages were read lying on their side. The run ended as
+`FAILED`, the exit code was 1, and the report names every page:
+
+```text
+passed: False - pages ok: 1 of 6
+4 low_confidence  30.6
+5 low_confidence  47.9
+6 low_confidence  45.6
+7 low_confidence  40.1
+8 low_confidence  38.8
+5 word_count Aristarchus 0
+6 word_count Aristarchus 0
+7 word_count Aristarchus 0
+8 word_count Aristarchus 0
+```
+
+All results stay saved after a failed check, so you can open the pages and look.
+
+Each page in the result has the same mark in `status`:
+
+- `ok` - the page is read;
+- `blank` - an empty sheet, which is not a problem;
+- `low_confidence` - the text is there, but look at it;
+- `unread` - something is on the page, but no text came out.
+
+So an empty sheet and a page that was not read never look the same. Word counts are exact: a missed word and a doubled
+one both stop the build.
 
 ## Other files and languages
 

@@ -76,7 +76,7 @@ page 2  text   4851 characters
 page 3  ocr    3842 characters
 page 4  blank     0 characters
 </code></pre>
-<p>Text pages, scans and blank sheets each have their own mark, and a page with a picture and almost no text is named in <code>warnings</code>.
+<p>Each line also has a <code>status</code>, and scanned pages have <code>confidence</code> from 0 to 100. Text pages, scans and blank sheets each have their own mark, and a page with a picture and almost no text is named in <code>warnings</code>.
 One look shows whether the whole document reached your index.</p>
 <h2 id="tables-stay-tables">Tables stay tables</h2>
 <p>Papers usually draw tables with a few horizontal rules. All four tables of this one came back both in the Markdown and
@@ -88,6 +88,9 @@ as rows of cells in <code>tables</code>. Table 1, exactly as returned:</p>
 | GPT Ranking | 0.54 | 0.40 | 0.52 |
 </code></pre>
 <p>Every number matches the PDF.</p>
+<p>A long table does not fit into one chunk, so it is split between rows, and <strong>the header row is repeated in each chunk</strong>:
+the model always sees what the columns mean. I checked it on a table of 70 rows over two pages. With <code>chunkSize</code> 1500 it
+became two chunks, both with the header, and no row was lost or doubled. A reader asked about it, thank you.</p>
 <h2 id="your-own-library">Your own library</h2>
 <p>Put as many links into <code>sources</code> as you need: arXiv links, share links from Google Drive and Dropbox ("Anyone with the
 link"), scans, Word files. <code>pageRange</code> takes only the pages you want, for example <code>"1-8"</code> to skip the appendix. In n8n

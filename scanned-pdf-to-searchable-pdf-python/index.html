@@ -74,7 +74,8 @@ counted page by page. A reader suggested the second one, thank you.</p>
 <h2 id="what-happens-to-the-pages">What happens to the pages</h2>
 <ul>
 <li><strong>Sideways pages are turned upright.</strong> With <code>autoRotate</code> the five table pages came back readable, and <code>rotated</code> in the
-  result says by how many degrees each one was turned: here 90.</li>
+  result says by how many degrees each one was turned: here 90. I also took ten table pages, five from this scan and five
+  clean ones, and turned each to all four sides: <strong>40 of 40 came back upright</strong>.</li>
 <li><strong>The look stays the same.</strong> The page image is kept, and the text is added as an invisible layer over it.</li>
 <li><strong>The file stays small.</strong> The six pages were 189 KB before and 319 KB after.</li>
 <li><strong>The old layer is replaced on scans.</strong> <code>replaceTextLayer</code> swaps an invisible layer for the new one. Pages with real,
@@ -84,37 +85,59 @@ counted page by page. A reader suggested the second one, thank you.</p>
 <p>The same run returns the text of every page with <code>meanConfidence</code> from 0 to 100. In this scan it is 88-94. Sort your
 archive by this number, and the pages that deserve a look come first. A table is returned as rows of cells in <code>tables</code>.</p>
 <h2 id="check-every-page-in-ci">Check every page in CI</h2>
-<p>Each page is its own record with <code>meanConfidence</code>, the text and the page number, so a pipeline can check it without a
-person. Add this to the end of the script. It prints one line per page and exits with code 1 when a page needs a look,
-and that stops the build in GitHub Actions, GitLab CI or any other runner:</p>
+<p>The tool can judge each page itself. Give it the lowest confidence you accept, the words you know and a word that must
+not be there. Here is a complete script for GitHub Actions, GitLab CI or any other runner:</p>
 <pre><code class="language-python">import sys
+from apify_client import ApifyClient
 
-MIN_CONFIDENCE, MIN_CHARACTERS = 80, 20
-WORDS = {&quot;Aristarchus&quot;: [0, 0, 5, 4, 4, 8], &quot;Copernicus&quot;: [0, 0, 0, 0, 0, 0]}
-
-failed = 0
-for n, page in enumerate(pages):
-    confidence, text = page.get(&quot;meanConfidence&quot;) or 0, page.get(&quot;text&quot;) or &quot;&quot;
-    problems = [f&quot;{w}: {text.count(w)}, expected {c[n]}&quot; for w, c in WORDS.items() if text.count(w) != c[n]]
-    if confidence &lt; MIN_CONFIDENCE:
-        problems.append(&quot;low confidence&quot;)
-    if len(text) &lt; MIN_CHARACTERS:
-        problems.append(&quot;almost no text&quot;)
-    failed += bool(problems)
-    print(page[&quot;page&quot;], confidence, len(text), &quot;; &quot;.join(problems) or &quot;ok&quot;)
-sys.exit(1 if failed else 0)
+client = ApifyClient(&quot;&lt;YOUR_APIFY_TOKEN&gt;&quot;)
+run = client.actor(&quot;ai_admin/image-to-text-ocr&quot;).call(run_input={
+    &quot;sources&quot;: [{&quot;url&quot;: &quot;https://ntrs.nasa.gov/api/citations/19660015638/downloads/19660015638.pdf&quot;}],
+    &quot;pages&quot;: &quot;3-8&quot;,
+    &quot;languages&quot;: [&quot;eng&quot;],
+    &quot;autoRotate&quot;: True,
+    &quot;minConfidence&quot;: 80,
+    &quot;expectedWords&quot;: [
+        {&quot;word&quot;: &quot;Aristarchus&quot;, &quot;page&quot;: 5, &quot;count&quot;: 5},
+        {&quot;word&quot;: &quot;Aristarchus&quot;, &quot;page&quot;: 6, &quot;count&quot;: 4},
+        {&quot;word&quot;: &quot;Aristarchus&quot;, &quot;page&quot;: 7, &quot;count&quot;: 4},
+        {&quot;word&quot;: &quot;Aristarchus&quot;, &quot;page&quot;: 8, &quot;count&quot;: 8},
+    ],
+    &quot;absentWords&quot;: [&quot;Copernicus&quot;],
+    &quot;failOnProblems&quot;: True,    # the run itself ends as FAILED
+})
+report = client.key_value_store(run.default_key_value_store_id).get_record(&quot;REPORT&quot;)[&quot;value&quot;]
+print(&quot;passed:&quot;, report[&quot;passed&quot;], &quot;- pages ok:&quot;, report[&quot;ok&quot;], &quot;of&quot;, report[&quot;pages&quot;])
+for p in report[&quot;problems&quot;]:
+    print(p[&quot;page&quot;], p[&quot;status&quot;], p.get(&quot;word&quot;, &quot;&quot;), p.get(&quot;found&quot;, p.get(&quot;confidence&quot;)))
+sys.exit(0 if report[&quot;passed&quot;] else 1)
 </code></pre>
-<p>For this file all six pages pass:</p>
-<pre><code class="language-text">3 94 1844 ok
-4 89.7 662 ok
-5 92.8 748 ok
-6 87.8 709 ok
-7 90.1 742 ok
-8 91.4 850 ok
+<p>The six pages pass, and the exit code is 0:</p>
+<pre><code class="language-text">passed: True - pages ok: 6 of 6
 </code></pre>
-<p>I emptied one page on purpose to see the check work: <code>5 0 0 Aristarchus: 0, expected 5; low confidence; almost no text</code>,
-and the exit code was 1. For your own files keep the confidence and the number of characters, and put your words into
-<code>WORDS</code>.</p>
+<p>To see the check work, I switched <code>autoRotate</code> off, so the sideways pages were read lying on their side. The run ended as
+<code>FAILED</code>, the exit code was 1, and the report names every page:</p>
+<pre><code class="language-text">passed: False - pages ok: 1 of 6
+4 low_confidence  30.6
+5 low_confidence  47.9
+6 low_confidence  45.6
+7 low_confidence  40.1
+8 low_confidence  38.8
+5 word_count Aristarchus 0
+6 word_count Aristarchus 0
+7 word_count Aristarchus 0
+8 word_count Aristarchus 0
+</code></pre>
+<p>All results stay saved after a failed check, so you can open the pages and look.</p>
+<p>Each page in the result has the same mark in <code>status</code>:</p>
+<ul>
+<li><code>ok</code> - the page is read;</li>
+<li><code>blank</code> - an empty sheet, which is not a problem;</li>
+<li><code>low_confidence</code> - the text is there, but look at it;</li>
+<li><code>unread</code> - something is on the page, but no text came out.</li>
+</ul>
+<p>So an empty sheet and a page that was not read never look the same. Word counts are exact: a missed word and a doubled
+one both stop the build.</p>
 <h2 id="other-files-and-languages">Other files and languages</h2>
 <p><code>sources</code> takes several links at once: PDF, JPG, PNG, TIFF, HEIC, and share links from Google Drive and Dropbox. Photos
 of pages become a PDF too. <code>languages</code> takes one or several of 38 languages, for example <code>["ukr", "eng"]</code>.</p>
