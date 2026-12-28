@@ -144,7 +144,7 @@ All results stay saved after a failed check, so you can open the pages and look.
 
 Each page in the result has the same mark in `status`:
 
-- `ok` - the page is read;
+- `ok` - text was read, and its confidence is not below your limit;
 - `blank` - an empty sheet, which is not a problem;
 - `low_confidence` - the text is there, but look at it;
 - `unread` - something is on the page, but no text came out.

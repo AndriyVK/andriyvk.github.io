@@ -131,7 +131,7 @@ sys.exit(0 if report[&quot;passed&quot;] else 1)
 <p>All results stay saved after a failed check, so you can open the pages and look.</p>
 <p>Each page in the result has the same mark in <code>status</code>:</p>
 <ul>
-<li><code>ok</code> - the page is read;</li>
+<li><code>ok</code> - text was read, and its confidence is not below your limit;</li>
 <li><code>blank</code> - an empty sheet, which is not a problem;</li>
 <li><code>low_confidence</code> - the text is there, but look at it;</li>
 <li><code>unread</code> - something is on the page, but no text came out.</li>
