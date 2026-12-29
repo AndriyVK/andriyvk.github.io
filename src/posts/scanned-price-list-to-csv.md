@@ -53,6 +53,30 @@ I prepared the page to look like a flatbed scan: tilted by about half a degree, 
 
 The same table is in `tables` as rows of cells, ready for a CSV file, a database or a shop import.
 
+## Dots between the name and the price
+
+![Price list with rows of dots between names and prices](/assets/img/price-list-dots.jpg)
+
+Many price lists have no table at all: a name, a row of dots, a price. This one also comes back as a table. On
+[a scan with 20 goods](https://andriyvk.github.io/assets/files/price-list-dots.jpg) **all 20 prices stood in a column of their own, each with the right value**:
+
+```text
+| Пряжа бавовна біла 50 г | 88,10 |
+| --- | --- |
+| Пряжа меринос сіра 100 г | 480,45 |
+| Гачок алюмінієвий 3,0 мм | 357,60 |
+| Спиці кругові 4,0 мм | 429,00 |
+```
+
+The code is the same, only the link changes.
+
+## A full page: 480 cells
+
+Real price lists are dense, so I also ran [a page with 60 rows and 8 columns](https://andriyvk.github.io/assets/files/price-list-480-cells.jpg).
+All 60 rows came back with their 8 cells. Of the 236 prices and stock figures 235 match the original, and the last one is named
+in `warnings`: `1 or 11`. Only five numbers of the page are named there, so the check takes a minute, not an evening.
+Both pages were read in one run on 29 December 2026.
+
 ## Codes: tell it the alphabet
 
 The letters A, B, C, E, H, K, M, O, P, T and X look the same in Latin and Cyrillic, yet a shop database treats them as

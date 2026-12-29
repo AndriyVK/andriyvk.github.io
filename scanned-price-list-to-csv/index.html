@@ -55,6 +55,22 @@ print(doc[&quot;warnings&quot;])
 | HK-2030 | Гачок алюмінієвий 3,0 мм | шт | 42,00 | 60 |
 </code></pre>
 <p>The same table is in <code>tables</code> as rows of cells, ready for a CSV file, a database or a shop import.</p>
+<h2 id="dots-between-the-name-and-the-price">Dots between the name and the price</h2>
+<p><img alt="Price list with rows of dots between names and prices" src="/assets/img/price-list-dots.jpg" /></p>
+<p>Many price lists have no table at all: a name, a row of dots, a price. This one also comes back as a table. On
+<a href="https://andriyvk.github.io/assets/files/price-list-dots.jpg">a scan with 20 goods</a> <strong>all 20 prices stood in a column of their own, each with the right value</strong>:</p>
+<pre><code class="language-text">| Пряжа бавовна біла 50 г | 88,10 |
+| --- | --- |
+| Пряжа меринос сіра 100 г | 480,45 |
+| Гачок алюмінієвий 3,0 мм | 357,60 |
+| Спиці кругові 4,0 мм | 429,00 |
+</code></pre>
+<p>The code is the same, only the link changes.</p>
+<h2 id="a-full-page-480-cells">A full page: 480 cells</h2>
+<p>Real price lists are dense, so I also ran <a href="https://andriyvk.github.io/assets/files/price-list-480-cells.jpg">a page with 60 rows and 8 columns</a>.
+All 60 rows came back with their 8 cells. Of the 236 prices and stock figures 235 match the original, and the last one is named
+in <code>warnings</code>: <code>1 or 11</code>. Only five numbers of the page are named there, so the check takes a minute, not an evening.
+Both pages were read in one run on 29 December 2026.</p>
 <h2 id="codes-tell-it-the-alphabet">Codes: tell it the alphabet</h2>
 <p>The letters A, B, C, E, H, K, M, O, P, T and X look the same in Latin and Cyrillic, yet a shop database treats them as
 different. Set <strong>Alphabet of article codes</strong> to Latin or Cyrillic, and the codes come back in that alphabet. The codes
