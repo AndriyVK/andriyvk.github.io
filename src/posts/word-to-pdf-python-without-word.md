@@ -92,7 +92,7 @@ minutes, from 2 to 57 pages.
 |---|---|
 | Files converted | **102 of 102** |
 | Words found in the PDF | **279,470 of 279,474** |
-| Same number of pages as in Word, give or take one | 92 of 102 |
+| Same number of pages as in Word, give or take one | 82 of 102 |
 | Table cells in the right order, pairs of neighbours checked | **783 of 783** |
 
 Words split between two lines were joined before counting. **The check paid off:** in one report the rows of a table came out
