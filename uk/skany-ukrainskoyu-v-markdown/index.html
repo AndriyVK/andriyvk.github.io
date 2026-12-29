@@ -77,6 +77,14 @@ for item in client.dataset(run.default_dataset_id).iterate_items():
 | Total | 600 | 1,234.50 |
 </code></pre>
 <p>Значення клітинок зберігаються як записані: <code>96,50</code> лишається <code>96,50</code>.</p>
+<p><strong>Числа, які можна додавати.</strong> Увімкніть <code>parseNumbers</code>, і в <code>numbers</code> поруч із текстом клітинки з'явиться значення, а сам текст не
+зміниться. Ось три клітинки з двох таблиць:</p>
+<pre><code class="language-json">{&quot;text&quot;: &quot;96,50&quot;, &quot;value&quot;: 96.5, &quot;format&quot;: &quot;1.234,56&quot;, &quot;decidedBy&quot;: &quot;cell&quot;}
+{&quot;text&quot;: &quot;1.234&quot;, &quot;value&quot;: 1234, &quot;format&quot;: &quot;1.234,56&quot;, &quot;decidedBy&quot;: &quot;column&quot;}
+{&quot;text&quot;: &quot;1,234&quot;, &quot;value&quot;: null, &quot;ambiguous&quot;: true, &quot;candidates&quot;: [1234, 1.234]}
+</code></pre>
+<p>Перше число саме показує свій запис. Для другого вирішили інші ціни в стовпці. У третьому випадку ніщо не підказує, чи 1,234 - це
+тисяча, чи трохи більше одиниці, тож <strong>інструмент не вгадує</strong>: дає обидва прочитання й лишає вибір вам.</p>
 <h2 id="-ocr">Одне важливе налаштування - мови OCR</h2>
 <p>Багато кириличних літер виглядають точно як латинські. З <code>"ocrLanguages": ["ukr", "eng"]</code> інструмент звіряє такі слова
 з українським словником Tesseract, тож «Арматура» лишається кирилицею, а <code>Excel</code>, <code>API</code> чи <code>copy</code> - як є. Для
