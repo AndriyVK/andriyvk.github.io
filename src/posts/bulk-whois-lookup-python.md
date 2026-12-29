@@ -128,4 +128,4 @@ certificate are one price. The eight addresses above are $0.0285. A fair price, 
 
 How do you keep track of your domains now: a spreadsheet, a calendar or the registrar's e-mails?
 
-**About the author.** I am a developer from Ukraine, and I build this tool myself. I also run [LadomSoft](https://ladomsoft.com.ua/), my own app store: [Domain WHOIS, DNS & SSL Checker](https://ladomsoft.com.ua/product/apify-domain-whois-dns-ssl/) has a page there, in Ukrainian.
+**About the author.** I am a developer from Ukraine, and I build this tool myself. I also run [LadomSoft](https://ladomsoft.com.ua/), my own app store: [Domain WHOIS, DNS & SSL Checker](https://ladomsoft.com.ua/product/apify-domain-whois-dns-ssl/) has a page there, and there is [a short guide without code](https://ladomsoft.com.ua/perevirka-domeniv-sertyfikativ-mahazynu/), both in Ukrainian.
