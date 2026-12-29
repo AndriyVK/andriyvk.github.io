@@ -1,0 +1,120 @@
+title: Convert Word to PDF in Python without Word: DOCX, DOC and ODT in one run, every word checked
+description: A script turns Word files into PDF on any system, no Word needed. Then it checks that no word was lost and none was added. Tested on 102 real Word files.
+date: 2026-12-29
+lang: en
+slug: word-to-pdf-python-without-word
+---
+Python libraries that call Word need Word on the same computer, so they do not run on a Linux server or in a container.
+Here is a script that converts DOCX, old DOC and ODT files from links, on any system, and then checks the result: is every
+word still there, and was nothing added?
+
+I ran the same check on 102 real Word files: **all 102 were converted, and 286,147 of 286,151 words were found in the PDFs**.
+
+> Disclosure: I built the tool used here, [Office to PDF](https://apify.com/ai_admin/office-to-pdf) on Apify. Its source
+> code is open: [AndriyVK/-apify-document-tools](https://github.com/AndriyVK/-apify-document-tools).
+
+## The script
+
+```python
+from apify_client import ApifyClient
+
+BASE = "https://andriyvk.github.io/assets/files/"
+FILES = ["quotation.docx", "agreement.doc", "notes.odt"]
+client = ApifyClient("<YOUR_APIFY_TOKEN>")
+run = client.actor("ai_admin/office-to-pdf").call(run_input={
+    "sources": [{"url": BASE + name} for name in FILES],
+    "mergeIntoOne": True,   # also one PDF with all documents, free
+})
+items = list(client.dataset(run.default_dataset_id).iterate_items())
+for item in items:
+    print(item.get("fileName", "merged"), item["pages"])   # the file is in item["pdfUrl"]
+```
+
+Install the library with `pip install apify-client pypdf`. The samples are mine, with an invented company, so the script runs as is:
+
+```text
+quotation.docx 1
+agreement.doc 1
+notes.odt 1
+merged 3
+```
+
+![Three PDF pages: a quotation with a table, an agreement in Ukrainian and meeting notes](/assets/img/word-to-pdf-three-files.png)
+
+Tables, lists, headers and footers stay in place, and Ukrainian text stays text you can search and copy.
+
+## Is every word still there?
+
+A converted file can look fine and still miss a row of a table. So compare the words. This part reads the words of the DOCX
+and of the PDF and prints two sets, the lost ones and the added ones:
+
+```python
+import io, re, urllib.request, zipfile
+from pypdf import PdfReader
+
+def words(text):
+    return set(re.findall(r"[^\W\d_]{3,}", text.lower()))
+
+def load(url):
+    return io.BytesIO(urllib.request.urlopen(url).read())
+
+docx = zipfile.ZipFile(load(BASE + FILES[0]))
+source = ""
+for name in docx.namelist():
+    if re.match(r"word/(document|header|footer)\d*\.xml", name):
+        xml = docx.read(name).decode().replace("</w:p>", " ")
+        source += re.sub(r"<[^>]+>", "", xml) + " "
+
+pdf = PdfReader(load(items[0]["pdfUrl"]))
+result = " ".join(page.extract_text() for page in pdf.pages)
+
+print("lost:", words(source) - words(result))
+print("added:", words(result) - words(source))
+```
+
+```text
+lost: set()
+added: set()
+```
+
+Both sets are empty. The second one matters as much as the first: it shows that nothing was made up on the way.
+
+## 102 real Word files
+
+Samples are easy, so I took 102 files that people had written in Word and shared on archive.org: reports, tenders, books,
+minutes, from 2 to 57 pages.
+
+| Check | Result |
+|---|---|
+| Files converted | **102 of 102** |
+| Words found in the PDF | **286,147 of 286,151** |
+| Same number of pages as in Word, give or take one | 91 of 102 |
+
+Words split between two lines were joined before counting. **The check paid off:** in one report the rows of a table came out
+empty, because their height was fixed and smaller than the cell margins. The tool now frees such rows by itself, and the table
+is whole.
+
+Page breaks stay close because Calibri and Cambria are replaced by fonts with the same letter widths.
+
+## What else it takes
+
+- **Old and open formats:** DOC, RTF, ODT and TXT, not only DOCX. Excel and PowerPoint files go into the same list.
+- **Share links as they are:** Google Drive, Google Docs and Dropbox links from the "Copy link" button.
+- **PDF/A for archives:** add `"pdfA": True`. More about it in
+  [Word, Excel and PowerPoint to PDF/A](/office-to-pdf-a-archive/).
+- **No surprise in the bill:** a file that cannot be opened gets an `error` field and is free.
+
+## Price
+
+One document costs $0.01 on Apify's free plan and from $0.008 on paid ones, whatever the number of pages, plus $0.002 for a
+run. The three files above cost $0.032 on the free plan, and the merged PDF is free. A fair price, with no hidden extras.
+
+## Try it in two minutes
+
+1. Open [Office to PDF](https://apify.com/ai_admin/office-to-pdf) and press **Try for free**.
+2. The input is already filled with a working example: press **Start**, or put in links to your own files.
+3. Open the link in `pdfUrl`. Apify's free plan includes $5 of usage every month.
+
+Which document always breaks when you convert it?
+
+**About the author.** I am a developer from Ukraine, and I build this tool myself. I also run [LadomSoft](https://ladomsoft.com.ua/), my own app store: [Office to PDF & PDF/A](https://ladomsoft.com.ua/product/apify-office-to-pdf/) has a page there, in Ukrainian.

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convert Word to PDF in Python without Word: DOCX, DOC and ODT in one run, every word checked</title>
+<meta name="description" content="A script turns Word files into PDF on any system, no Word needed. Then it checks that no word was lost and none was added. Tested on 102 real Word files.">
+<link rel="canonical" href="https://andriyvk.github.io/word-to-pdf-python-without-word/"><link rel="alternate" hreflang="en" href="https://andriyvk.github.io/word-to-pdf-python-without-word/">
+<meta property="og:title" content="Convert Word to PDF in Python without Word: DOCX, DOC and ODT in one run, every word checked">
+<meta property="og:description" content="A script turns Word files into PDF on any system, no Word needed. Then it checks that no word was lost and none was added. Tested on 102 real Word files.">
+<meta property="og:url" content="https://andriyvk.github.io/word-to-pdf-python-without-word/">
+<meta property="og:type" content="article">
+<link rel="alternate" type="application/rss+xml" title="AndriyVK Tools" href="https://andriyvk.github.io/feed.xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Convert Word to PDF in Python without Word: DOCX, DOC and ODT in one run, every word checked", "description": "A script turns Word files into PDF on any system, no Word needed. Then it checks that no word was lost and none was added. Tested on 102 real Word files.", "datePublished": "2026-12-29", "inLanguage": "en", "author": {"@type": "Person", "@id": "https://andriyvk.github.io/#author", "name": "AndriyVK", "url": "https://andriyvk.github.io/", "sameAs": ["https://github.com/AndriyVK", "https://dev.to/andriyvk", "https://apify.com/ai_admin"]}, "publisher": {"@type": "Organization", "@id": "https://ladomsoft.com.ua/#org", "name": "LadomSoft", "url": "https://ladomsoft.com.ua/", "founder": {"@id": "https://andriyvk.github.io/#author"}}, "about": {"@type": "SoftwareApplication", "name": "Office to PDF", "url": "https://apify.com/ai_admin/office-to-pdf", "sameAs": "https://ladomsoft.com.ua/product/apify-office-to-pdf/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web", "author": {"@id": "https://andriyvk.github.io/#author"}, "publisher": {"@id": "https://ladomsoft.com.ua/#org"}}}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">AndriyVK Tools</a>
+<nav><a href="/uk/">Українською</a> <a href="https://github.com/AndriyVK/-apify-document-tools">GitHub</a></nav></header>
+<main>
+<article><p class="date">29.12.2026</p><h1>Convert Word to PDF in Python without Word: DOCX, DOC and ODT in one run, every word checked</h1><p class="lead">A script turns Word files into PDF on any system, no Word needed. Then it checks that no word was lost and none was added. Tested on 102 real Word files.</p><p>Python libraries that call Word need Word on the same computer, so they do not run on a Linux server or in a container.
+Here is a script that converts DOCX, old DOC and ODT files from links, on any system, and then checks the result: is every
+word still there, and was nothing added?</p>
+<p>I ran the same check on 102 real Word files: <strong>all 102 were converted, and 286,147 of 286,151 words were found in the PDFs</strong>.</p>
+<blockquote>
+<p>Disclosure: I built the tool used here, <a href="https://apify.com/ai_admin/office-to-pdf" data-goatcounter-click="to/apify/office-to-pdf">Office to PDF</a> on Apify. Its source
+code is open: <a href="https://github.com/AndriyVK/-apify-document-tools">AndriyVK/-apify-document-tools</a>.</p>
+</blockquote>
+<h2 id="the-script">The script</h2>
+<pre><code class="language-python">from apify_client import ApifyClient
+
+BASE = &quot;https://andriyvk.github.io/assets/files/&quot;
+FILES = [&quot;quotation.docx&quot;, &quot;agreement.doc&quot;, &quot;notes.odt&quot;]
+client = ApifyClient(&quot;&lt;YOUR_APIFY_TOKEN&gt;&quot;)
+run = client.actor(&quot;ai_admin/office-to-pdf&quot;).call(run_input={
+    &quot;sources&quot;: [{&quot;url&quot;: BASE + name} for name in FILES],
+    &quot;mergeIntoOne&quot;: True,   # also one PDF with all documents, free
+})
+items = list(client.dataset(run.default_dataset_id).iterate_items())
+for item in items:
+    print(item.get(&quot;fileName&quot;, &quot;merged&quot;), item[&quot;pages&quot;])   # the file is in item[&quot;pdfUrl&quot;]
+</code></pre>
+<p>Install the library with <code>pip install apify-client pypdf</code>. The samples are mine, with an invented company, so the script runs as is:</p>
+<pre><code class="language-text">quotation.docx 1
+agreement.doc 1
+notes.odt 1
+merged 3
+</code></pre>
+<p><img alt="Three PDF pages: a quotation with a table, an agreement in Ukrainian and meeting notes" src="/assets/img/word-to-pdf-three-files.png" /></p>
+<p>Tables, lists, headers and footers stay in place, and Ukrainian text stays text you can search and copy.</p>
+<h2 id="is-every-word-still-there">Is every word still there?</h2>
+<p>A converted file can look fine and still miss a row of a table. So compare the words. This part reads the words of the DOCX
+and of the PDF and prints two sets, the lost ones and the added ones:</p>
+<pre><code class="language-python">import io, re, urllib.request, zipfile
+from pypdf import PdfReader
+
+def words(text):
+    return set(re.findall(r&quot;[^\W\d_]{3,}&quot;, text.lower()))
+
+def load(url):
+    return io.BytesIO(urllib.request.urlopen(url).read())
+
+docx = zipfile.ZipFile(load(BASE + FILES[0]))
+source = &quot;&quot;
+for name in docx.namelist():
+    if re.match(r&quot;word/(document|header|footer)\d*\.xml&quot;, name):
+        xml = docx.read(name).decode().replace(&quot;&lt;/w:p&gt;&quot;, &quot; &quot;)
+        source += re.sub(r&quot;&lt;[^&gt;]+&gt;&quot;, &quot;&quot;, xml) + &quot; &quot;
+
+pdf = PdfReader(load(items[0][&quot;pdfUrl&quot;]))
+result = &quot; &quot;.join(page.extract_text() for page in pdf.pages)
+
+print(&quot;lost:&quot;, words(source) - words(result))
+print(&quot;added:&quot;, words(result) - words(source))
+</code></pre>
+<pre><code class="language-text">lost: set()
+added: set()
+</code></pre>
+<p>Both sets are empty. The second one matters as much as the first: it shows that nothing was made up on the way.</p>
+<h2 id="102-real-word-files">102 real Word files</h2>
+<p>Samples are easy, so I took 102 files that people had written in Word and shared on archive.org: reports, tenders, books,
+minutes, from 2 to 57 pages.</p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Files converted</td>
+<td><strong>102 of 102</strong></td>
+</tr>
+<tr>
+<td>Words found in the PDF</td>
+<td><strong>286,147 of 286,151</strong></td>
+</tr>
+<tr>
+<td>Same number of pages as in Word, give or take one</td>
+<td>91 of 102</td>
+</tr>
+</tbody>
+</table>
+<p>Words split between two lines were joined before counting. <strong>The check paid off:</strong> in one report the rows of a table came out
+empty, because their height was fixed and smaller than the cell margins. The tool now frees such rows by itself, and the table
+is whole.</p>
+<p>Page breaks stay close because Calibri and Cambria are replaced by fonts with the same letter widths.</p>
+<h2 id="what-else-it-takes">What else it takes</h2>
+<ul>
+<li><strong>Old and open formats:</strong> DOC, RTF, ODT and TXT, not only DOCX. Excel and PowerPoint files go into the same list.</li>
+<li><strong>Share links as they are:</strong> Google Drive, Google Docs and Dropbox links from the "Copy link" button.</li>
+<li><strong>PDF/A for archives:</strong> add <code>"pdfA": True</code>. More about it in
+  <a href="/office-to-pdf-a-archive/">Word, Excel and PowerPoint to PDF/A</a>.</li>
+<li><strong>No surprise in the bill:</strong> a file that cannot be opened gets an <code>error</code> field and is free.</li>
+</ul>
+<h2 id="price">Price</h2>
+<p>One document costs $0.01 on Apify's free plan and from $0.008 on paid ones, whatever the number of pages, plus $0.002 for a
+run. The three files above cost $0.032 on the free plan, and the merged PDF is free. A fair price, with no hidden extras.</p>
+<h2 id="try-it-in-two-minutes">Try it in two minutes</h2>
+<ol>
+<li>Open <a href="https://apify.com/ai_admin/office-to-pdf" data-goatcounter-click="to/apify/office-to-pdf">Office to PDF</a> and press <strong>Try for free</strong>.</li>
+<li>The input is already filled with a working example: press <strong>Start</strong>, or put in links to your own files.</li>
+<li>Open the link in <code>pdfUrl</code>. Apify's free plan includes $5 of usage every month.</li>
+</ol>
+<p>Which document always breaks when you convert it?</p>
+<p><strong>About the author.</strong> I am a developer from Ukraine, and I build this tool myself. I also run <a href="https://ladomsoft.com.ua/" data-goatcounter-click="to/ladomsoft/home">LadomSoft</a>, my own app store: <a href="https://ladomsoft.com.ua/product/apify-office-to-pdf/" data-goatcounter-click="to/ladomsoft/apify-office-to-pdf">Office to PDF &amp; PDF/A</a> has a page there, in Ukrainian.</p></article>
+</main>
+<footer><p>Every guide is tested on real files. I build the Apify Actors shown here; their source code is open on GitHub. I also run <a href="https://ladomsoft.com.ua/">LadomSoft</a>, my app store.</p>
+<p><a href="https://apify.com/ai_admin">Apify Store</a> · <a href="https://github.com/AndriyVK/-apify-document-tools">GitHub</a> · <a href="/feed.xml">RSS</a></p></footer>
+<script data-goatcounter="https://andriyvk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -67,6 +67,9 @@ rejects files that fail veraPDF, run it on a sample before you convert the whole
 **$10 per 1,000 documents on Apify's free plan, from $8 on paid ones**, whatever the number of pages; merging is free; a file that fails to convert is not
 charged; each run adds $0.002. The run above cost 2.2 cents on the free plan.
 
+Need plain PDF from a folder of Word files? See
+[Convert Word to PDF in Python without Word](/word-to-pdf-python-without-word/): the same tool, checked word by word on 102 files.
+
 ## For court and archive files
 
 PDF/A is about how a file is stored. If a court or an agency also asks for a qualified electronic signature, sign the
