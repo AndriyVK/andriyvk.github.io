@@ -89,7 +89,7 @@ Here are three cells from two tables:
 {"text": "1,234", "value": null, "ambiguous": true, "candidates": [1234, 1.234]}
 ```
 
-The first number tells its format itself. For the second one the other prices in the column decided. In the third table nothing
+The first number tells its format itself. For the second one the other prices in the column decided. In the last case nothing
 tells whether 1,234 is a thousand or a bit over one, so **the tool does not guess**: it gives both readings and leaves the choice to
 you. A reader suggested it, thank you.
 

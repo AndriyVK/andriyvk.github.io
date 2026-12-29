@@ -77,7 +77,8 @@ counted page by page. A reader suggested the second one, thank you.
   result says by how many degrees each one was turned: here 90. I also took ten table pages, five from this scan and five
   clean ones, and turned each to all four sides: **40 of 40 came back upright**.
 - **Faded lines get a second reading.** Pale text below a clear paragraph is found, read with its own contrast and put in its
-  place. Numbers from such lines that are not certain are listed in `warnings`, so a doubtful sum never looks like a sure one.
+  place. Numbers from such lines that are not certain are listed in `warnings`, so you know which ones to
+  check.
 - **The look stays the same.** The page image is kept, and the text is added as an invisible layer over it.
 - **The file stays small.** The six pages were 189 KB before and 319 KB after.
 - **The old layer is replaced on scans.** `replaceTextLayer` swaps an invisible layer for the new one. Pages with real,
