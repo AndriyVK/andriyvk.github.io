@@ -1,6 +1,7 @@
 import json, re, sys, urllib.request
 SITE = 'https://andriyvk.github.io'
 TAGS = {
+    'heic-to-jpg-python-bulk': ['python', 'iphone', 'webdev', 'tutorial'],
     'word-to-pdf-python-without-word': ['python', 'pdf', 'automation', 'tutorial'],
     'crumpled-receipt-qr-code-ocr-python': ['python', 'ocr', 'qrcode', 'tutorial'],
     'wordpress-updates-reversible-rollback': ['wordpress', 'webdev', 'tutorial', 'devops'],

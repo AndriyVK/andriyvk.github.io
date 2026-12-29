@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convert HEIC to JPG in Python in bulk: true iPhone colours and no GPS in the files</title>
+<meta name="description" content="iPhone photos often come out paler as JPG, and may tell where they were taken. A script that converts a batch, keeps the colours and leaves the place out, with a check.">
+<link rel="canonical" href="https://andriyvk.github.io/heic-to-jpg-python-bulk/"><link rel="alternate" hreflang="en" href="https://andriyvk.github.io/heic-to-jpg-python-bulk/">
+<meta property="og:title" content="Convert HEIC to JPG in Python in bulk: true iPhone colours and no GPS in the files">
+<meta property="og:description" content="iPhone photos often come out paler as JPG, and may tell where they were taken. A script that converts a batch, keeps the colours and leaves the place out, with a check.">
+<meta property="og:url" content="https://andriyvk.github.io/heic-to-jpg-python-bulk/">
+<meta property="og:type" content="article">
+<link rel="alternate" type="application/rss+xml" title="AndriyVK Tools" href="https://andriyvk.github.io/feed.xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Convert HEIC to JPG in Python in bulk: true iPhone colours and no GPS in the files", "description": "iPhone photos often come out paler as JPG, and may tell where they were taken. A script that converts a batch, keeps the colours and leaves the place out, with a check.", "datePublished": "2026-12-29", "inLanguage": "en", "author": {"@type": "Person", "@id": "https://andriyvk.github.io/#author", "name": "AndriyVK", "url": "https://andriyvk.github.io/", "sameAs": ["https://github.com/AndriyVK", "https://dev.to/andriyvk", "https://apify.com/ai_admin"]}, "publisher": {"@type": "Organization", "@id": "https://ladomsoft.com.ua/#org", "name": "LadomSoft", "url": "https://ladomsoft.com.ua/", "founder": {"@id": "https://andriyvk.github.io/#author"}}, "about": {"@type": "SoftwareApplication", "name": "PDF to Image & Image Converter", "url": "https://apify.com/ai_admin/pdf-image-converter", "sameAs": "https://ladomsoft.com.ua/product/apify-pdf-image-converter/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web", "author": {"@id": "https://andriyvk.github.io/#author"}, "publisher": {"@id": "https://ladomsoft.com.ua/#org"}}}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">AndriyVK Tools</a>
+<nav><a href="/uk/">Українською</a> <a href="https://github.com/AndriyVK/-apify-document-tools">GitHub</a></nav></header>
+<main>
+<article><p class="date">29.12.2026</p><h1>Convert HEIC to JPG in Python in bulk: true iPhone colours and no GPS in the files</h1><p class="lead">iPhone photos often come out paler as JPG, and may tell where they were taken. A script that converts a batch, keeps the colours and leaves the place out, with a check.</p><p>A folder of iPhone photos has to become JPG for a site or a shop. Two things go wrong without a word: the colours turn paler,
+and the place where the photo was taken can travel along inside the file. Here is a script that converts the whole batch,
+keeps the colours, leaves the place out, and then checks the files.</p>
+<p>On 161 real files <strong>all 161 came out in the right size and the right way up, the colours stayed, and the place, which was inside 84 of
+them, was in none</strong>.</p>
+<blockquote>
+<p>Disclosure: I built the tool used here, <a href="https://apify.com/ai_admin/pdf-image-converter" data-goatcounter-click="to/apify/pdf-image-converter">PDF to Image &amp; Image Converter</a> on
+Apify. Its source code is open: <a href="https://github.com/AndriyVK/-apify-document-tools">AndriyVK/-apify-document-tools</a>.</p>
+</blockquote>
+<h2 id="why-the-colours-fade">Why the colours fade</h2>
+<p><img alt="Drawn mug, bag and toy: paler colours above, full colours below" src="/assets/img/heic-colours.png" /></p>
+<p>An iPhone saves photos in a wide colour space, Display P3. The numbers in the file mean richer colours than the same numbers in
+an ordinary JPG. If a converter copies the numbers and drops the note about the colour space, reds and greens fade. The tool
+converts the colours to sRGB first, so the photo on the site stays close to what the phone showed.</p>
+<h2 id="the-script">The script</h2>
+<pre><code class="language-python">from apify_client import ApifyClient
+
+BASE = &quot;https://andriyvk.github.io/assets/files/&quot;
+client = ApifyClient(&quot;&lt;YOUR_APIFY_TOKEN&gt;&quot;)
+run = client.actor(&quot;ai_admin/pdf-image-converter&quot;).call(run_input={
+    &quot;sources&quot;: [{&quot;url&quot;: BASE + name} for name in (&quot;mug.heic&quot;, &quot;bag.heic&quot;, &quot;toy.heic&quot;)],
+    &quot;outputFormat&quot;: &quot;jpg&quot;,
+    &quot;quality&quot;: 85,
+    &quot;maxWidth&quot;: 1200,     # 0 keeps the size
+    &quot;keepDate&quot;: True,     # the date of the photo stays, the place never does
+})
+items = list(client.dataset(run.default_dataset_id).iterate_items())
+</code></pre>
+<p>Install the library with <code>pip install apify-client pillow</code>. The three samples are mine: the products are drawn, and the coordinates
+inside point to the middle of an ocean. <code>zipAll</code> adds one ZIP with everything, free.</p>
+<h2 id="check-no-place-inside-the-photo-upright">Check: no place inside, the photo upright</h2>
+<pre><code class="language-python">import io, urllib.request
+from PIL import Image
+
+def show(name, data):
+    exif = Image.open(io.BytesIO(data)).getexif()
+    print(name, &quot;place:&quot;, bool(exif.get_ifd(0x8825)), &quot;date:&quot;, exif.get_ifd(0x8769).get(36867))
+
+for item in items:
+    file = item[&quot;files&quot;][0]
+    show(file[&quot;key&quot;], urllib.request.urlopen(file[&quot;url&quot;]).read())
+</code></pre>
+<pre><code class="language-text">0001-mug.jpg place: False date: 2026:12:20 10:30:00
+0002-bag.jpg place: False date: 2026:12:21 10:31:00
+0003-toy.jpg place: False date: 2026:12:22 10:32:00
+</code></pre>
+<p><code>place</code> is False for every file. The bag was saved lying on its side, as phones do, and came out upright.</p>
+<h2 id="161-files-from-the-open-web">161 files from the open web</h2>
+<p>I ran the code of the tool on 161 files named HEIC or HEIF from an open archive, most of them from iPhones of 22 models:</p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Converted, with the right size and the right way up</td>
+<td><strong>161 of 161</strong></td>
+</tr>
+<tr>
+<td>Files with the place inside, before</td>
+<td>84</td>
+</tr>
+<tr>
+<td>Files with the place inside, after</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>Colour difference on the 129 wide-colour photos, without the conversion</td>
+<td>18.2 of 255</td>
+</tr>
+<tr>
+<td>The same, with it</td>
+<td><strong>2.1</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The difference is measured on the most changed 1% of each photo; 2 is what JPG compression alone does.</p>
+<h2 id="what-else-it-takes">What else it takes</h2>
+<ul>
+<li><strong>AVIF, PNG, WebP, TIFF, GIF and BMP</strong> go into the same list, and PDF pages too.</li>
+<li><strong>Other outputs:</strong> WebP for a site, PNG, TIFF, or one PDF with all photos.</li>
+<li><strong>Share links as they are:</strong> Google Drive and Dropbox links from the "Copy link" button.</li>
+<li><strong>A file that cannot be opened</strong> gets an <code>error</code> field and is free.</li>
+</ul>
+<h2 id="price">Price</h2>
+<p>One image costs $0.0025 on Apify's free plan and from $0.002 on paid ones, plus $0.001 for a run. The three samples cost
+$0.0085, and a hundred photos about 25 cents. A fair price, with no hidden extras.</p>
+<h2 id="try-it-in-two-minutes">Try it in two minutes</h2>
+<ol>
+<li>Open <a href="https://apify.com/ai_admin/pdf-image-converter" data-goatcounter-click="to/apify/pdf-image-converter">PDF to Image &amp; Image Converter</a> and press <strong>Try for free</strong>.</li>
+<li>Put links to your photos into <strong>File URLs</strong> and choose <strong>jpg</strong> as the output format.</li>
+<li>Press <strong>Start</strong> and download the files or the ZIP. Apify's free plan includes $5 of usage every month.</li>
+</ol>
+<p>Did your product photos ever look duller on the site than on the phone?</p>
+<p><strong>About the author.</strong> I am a developer from Ukraine, and I build this tool myself. I also run <a href="https://ladomsoft.com.ua/" data-goatcounter-click="to/ladomsoft/home">LadomSoft</a>, my own app store: <a href="https://ladomsoft.com.ua/product/apify-pdf-image-converter/" data-goatcounter-click="to/ladomsoft/apify-pdf-image-converter">PDF to Image &amp; Image Converter</a> has a page there, and there is <a href="https://ladomsoft.com.ua/pdf-kataloh-heic-u-foto-dlia-mahazynu/" data-goatcounter-click="to/ladomsoft/pdf-kataloh-heic-u-foto-dlia-mahazynu">a short guide for shop owners</a>, both in Ukrainian.</p></article>
+</main>
+<footer><p>Every guide is tested on real files. I build the Apify Actors shown here; their source code is open on GitHub. I also run <a href="https://ladomsoft.com.ua/">LadomSoft</a>, my app store.</p>
+<p><a href="https://apify.com/ai_admin">Apify Store</a> · <a href="https://github.com/AndriyVK/-apify-document-tools">GitHub</a> · <a href="/feed.xml">RSS</a></p></footer>
+<script data-goatcounter="https://andriyvk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
