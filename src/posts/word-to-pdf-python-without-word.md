@@ -122,4 +122,4 @@ run. The three files above cost $0.032 on the free plan, and the merged PDF is f
 
 Which document always breaks when you convert it?
 
-**About the author.** I am a developer from Ukraine, and I build this tool myself. I also run [LadomSoft](https://ladomsoft.com.ua/), my own app store: [Office to PDF & PDF/A](https://ladomsoft.com.ua/product/apify-office-to-pdf/) has a page there, in Ukrainian.
+**About the author.** I am a developer from Ukraine, and I build this tool myself. I also run [LadomSoft](https://ladomsoft.com.ua/), my own app store: [Office to PDF & PDF/A](https://ladomsoft.com.ua/product/apify-office-to-pdf/) has a page there, and there is [a short guide to a folder of Word files](https://ladomsoft.com.ua/dohovory-z-word-u-pdf-pachkoiu/), both in Ukrainian.
