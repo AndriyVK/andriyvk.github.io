@@ -16,7 +16,9 @@ them, was in none**.
 
 ## Why the colours fade
 
-![Pepper, sweater, gerbera and toy dinosaur: in each photo the left half has faded colours, the right half has the colours kept](/assets/img/heic-colours-photos.jpg)
+![Knitwear, gerberas, macaw feathers and terry towels: in each photo the colours are faded left of the line and kept right of it](/assets/img/heic-colours-faded-kept.jpg)
+
+*Generated photos. Left of the line the colour profile is dropped, right of it the same file is converted by the tool.*
 
 An iPhone saves photos in a wide colour space, Display P3. The numbers in the file mean richer colours than the same numbers in
 an ordinary JPG. If a converter copies the numbers and drops the note about the colour space, reds and greens fade. The tool
