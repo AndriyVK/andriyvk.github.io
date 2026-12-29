@@ -161,4 +161,6 @@ asyncio.run(main())
 - [Українська озвучка тексту через API](/uk/ukrainska-ozvuchka-tekstu-api/)
 - [Субтитри YouTube українською](/uk/subtytry-youtube-ukrainskoyu/)
 
+Що це дає у щоденній роботі, без коду: [документи, звук і сайти для Claude або Cursor](https://ladomsoft.com.ua/mcp-instrumenty-dlia-shi-ahentiv/). Усі інструменти з описом українською - у розділі [AI-модулі](https://ladomsoft.com.ua/product-category/ai-moduli-apify/).
+
 **Про автора.** Я розробник з України, інструменти з цієї статті роблю сам. Ще в мене є магазин застосунків [LadomSoft](https://ladomsoft.com.ua/): там кожен інструмент має сторінку українською, а поруч - плагіни для інтернет-магазинів.

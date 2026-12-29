@@ -157,4 +157,6 @@ for item in client.dataset(run.default_dataset_id).iterate_items():
 - [Скани українською в Markdown для ШІ](/uk/skany-ukrainskoyu-v-markdown/)
 - [Word, Excel і PowerPoint у PDF/A для архіву та суду](/uk/office-v-pdf-a-sud-arkhiv/)
 
+Маєте один договір чи рахунок і не хочете коду? [Як знову зробити зі скану текст, який можна правити](https://ladomsoft.com.ua/skany-ukrainskoyu-v-markdown/).
+
 **Про автора.** Я розробник з України, цей інструмент роблю сам. Ще в мене є магазин застосунків [LadomSoft](https://ladomsoft.com.ua/): там є [сторінка Document to Markdown for AI українською](https://ladomsoft.com.ua/product/apify-document-to-markdown/), а поруч - плагіни для інтернет-магазинів.

@@ -79,4 +79,6 @@ tsinnyky.pdf готово
 
 Яку сторінку свого магазину ви зберегли б першою?
 
+Потрібні цінники для полиці без коду? Покроково, для власника магазину: [цінники для друку й копії сторінок сайту в PDF](https://ladomsoft.com.ua/znimky-storinok-tsinnyky-pdf-mahazynu/).
+
 **Про автора.** Я розробник з України, цей інструмент роблю сам. Ще в мене є магазин застосунків [LadomSoft](https://ladomsoft.com.ua/): там є [сторінка Website Screenshot & URL/HTML to PDF українською](https://ladomsoft.com.ua/product/apify-website-screenshot/), а поруч - плагіни для інтернет-магазинів.

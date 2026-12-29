@@ -113,4 +113,6 @@ for item in client.dataset(run.default_dataset_id).iterate_items():
 2. Поле вводу вже заповнене робочим прикладом: натисніть **Start** або впишіть власні пошукові запити.
 3. Безкоштовний план Apify щомісяця дає $5 на використання - цього досить, щоб перевірити інструмент на своїх даних.
 
+Стежите за своєю назвою, а не за темою? [Хто пише про ваш бренд: новини одним списком](https://ladomsoft.com.ua/monitorynh-novyn-google-news/).
+
 **Про автора.** Я розробник з України, цей інструмент роблю сам. Ще в мене є магазин застосунків [LadomSoft](https://ladomsoft.com.ua/): там є [сторінка Google News Scraper українською](https://ladomsoft.com.ua/product/apify-google-news-scraper/), а поруч - плагіни для інтернет-магазинів.

@@ -77,4 +77,6 @@ duration: 45.8 s   1080 x 1920   frames: 27   sceneCount: 27   run: 37 s
 
 Який TikTok ви першим передали б ШІ?
 
+Хочете швидко побачити, що було в ролику, без коду? Дивіться [ролик TikTok на одному аркуші](https://ladomsoft.com.ua/kadry-z-tiktok-dlia-shi/).
+
 **Про автора.** Я розробник з України, цей інструмент роблю сам. Ще в мене є магазин застосунків [LadomSoft](https://ladomsoft.com.ua/): там є [сторінка Video Frame Extractor українською](https://ladomsoft.com.ua/product/apify-video-frame-extractor/), а поруч - плагіни для інтернет-магазинів.

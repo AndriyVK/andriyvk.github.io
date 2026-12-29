@@ -80,4 +80,6 @@ all-files.zip 152799
 
 Що у вас зараз лежить у PDF, хоча мало б бути на сторінці товару?
 
+Фото з iPhone не приймає ваш сайт? Те саме без коду: [HEIC у JPG для картки товару](https://ladomsoft.com.ua/pdf-kataloh-heic-u-foto-dlia-mahazynu/).
+
 **Про автора.** Я розробник з України, цей інструмент роблю сам. Ще в мене є магазин застосунків [LadomSoft](https://ladomsoft.com.ua/): там є [сторінка PDF to Image & Image Converter українською](https://ladomsoft.com.ua/product/apify-pdf-image-converter/), а поруч - плагіни для інтернет-магазинів.

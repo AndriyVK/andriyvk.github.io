@@ -111,4 +111,7 @@ location ~* /undoupdate-[A-Za-z0-9]+/ { deny all; }
 
 Which plugin on your site are you most nervous about updating?
 
+Do you run a shop and cannot lose orders during a rollback? [UndoUpdate Pro](https://ladomsoft.com.ua/product/ladom-undoupdate-pro/) (the page is in
+Ukrainian) rolls a failed update back by itself and restores the shop database without losing orders.
+
 **About the author.** I am a developer from Ukraine, and I build this plugin myself. I also run [LadomSoft](https://ladomsoft.com.ua/), my own app store with plugins for WordPress and WooCommerce.

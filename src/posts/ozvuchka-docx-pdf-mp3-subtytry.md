@@ -118,4 +118,6 @@ WhatsApp, Viber, «Монобанк», «Приват 24», PDF і Google Drive.
 
 Який документ ви озвучили б першим?
 
+Як це використати в магазині: [інструкція для покупця, яку можна слухати](https://ladomsoft.com.ua/ozvuchka-docx-pdf-mp3-subtytry/).
+
 **Про автора.** Я розробник з України, цей інструмент роблю сам. Ще в мене є магазин застосунків [LadomSoft](https://ladomsoft.com.ua/): там є [сторінка Text to Speech (TTS) українською](https://ladomsoft.com.ua/product/apify-text-to-speech/), а поруч - плагіни для інтернет-магазинів.

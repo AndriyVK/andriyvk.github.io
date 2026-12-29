@@ -76,4 +76,6 @@ print(doc["warnings"])
 
 Що ви завантажили б у магазин першим: прайс чи накладну?
 
+Таблиця готова, а товари ще не в магазині? [Як завантажити прайс постачальника у WooCommerce](https://ladomsoft.com.ua/prais-postachalnyka-zi-skanu-u-tovary/).
+
 **Про автора.** Я розробник з України, цей інструмент роблю сам. Ще в мене є магазин застосунків [LadomSoft](https://ladomsoft.com.ua/): там є [сторінка Document to Markdown for AI українською](https://ladomsoft.com.ua/product/apify-document-to-markdown/), а поруч - плагіни для інтернет-магазинів.
