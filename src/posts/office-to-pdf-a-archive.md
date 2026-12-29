@@ -51,6 +51,8 @@ merged.pdf     3 pages  34,927 bytes  documents: 2
 A file that says «PDF/A» is not always one, so I opened the Word result:
 
 - **The PDF/A label is there:** the XMP metadata says `pdfaid:part 2`, `pdfaid:conformance B` - PDF/A-2b.
+- **An independent checker agrees:** I converted 102 real Word files with `pdfA` and ran them through [veraPDF](https://verapdf.org/),
+  the open tool made for this check. All 102 passed as PDF/A-2b.
 - **All fonts are embedded** (`pdffonts`: `emb yes` for every font). This is what PDF/A is about: the file looks the
   same on any computer, in ten years too.
 - **The Cyrillic text is real text,** not a picture: `pdftotext` gives back «Звіт про постачання», «Склад у Львові
@@ -67,7 +69,7 @@ then convert the whole folder.
 charged; each run adds $0.002. The run above cost 2.2 cents on the free plan. A fair price, with no hidden extras.
 
 Need plain PDF from a folder of Word files? See
-[Convert Word to PDF in Python without Word](/word-to-pdf-python-without-word/): the same tool, checked word by word on 102 files.
+[Convert Word to PDF in Python without Word](/word-to-pdf-python-without-word/): the same tool, checked by words and numbers on 102 files.
 
 ## For court and archive files
 

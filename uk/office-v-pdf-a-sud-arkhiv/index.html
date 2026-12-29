@@ -57,6 +57,8 @@ merged.pdf     3 pages  34,927 bytes  documents: 2
 <p>Файл із написом «PDF/A» не завжди ним є, тож я відкрив результат із Word:</p>
 <ul>
 <li><strong>Позначка PDF/A є:</strong> у метаданих XMP - <code>pdfaid:part 2</code>, <code>pdfaid:conformance B</code>, тобто PDF/A-2b.</li>
+<li><strong>Незалежна перевірка згодна:</strong> я перетворив із <code>pdfA</code> 102 справжні файли Word і перевірив їх у <a href="https://verapdf.org/">veraPDF</a>,
+  відкритій програмі саме для такої перевірки. Усі 102 пройшли як PDF/A-2b.</li>
 <li><strong>Усі шрифти вбудовані</strong> (<code>pdffonts</code>: <code>emb yes</code> для кожного). У цьому й суть PDF/A: файл виглядає однаково на будь-
   якому комп'ютері, і через десять років теж.</li>
 <li><strong>Кирилиця - справжній текст,</strong> а не картинка: <code>pdftotext</code> повертає «Звіт про постачання», «Склад у Львові отримав

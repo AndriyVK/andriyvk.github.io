@@ -8,7 +8,7 @@ Python libraries that call Word need Word on the same computer, so they do not r
 Here is a script that converts DOCX, old DOC and ODT files from links, on any system, and then checks the result: is every
 word still there, and was nothing added?
 
-I ran the same check on 102 real Word files: **all 102 were converted, and 279,470 of 279,474 words were found in the PDFs**.
+I ran the same check on 102 real Word files: **all 102 were converted, and 279,472 of 279,474 words were found in the PDFs**.
 
 > Disclosure: I built the tool used here, [Office to PDF](https://apify.com/ai_admin/office-to-pdf) on Apify. Its source
 > code is open: [AndriyVK/-apify-document-tools](https://github.com/AndriyVK/-apify-document-tools).
@@ -91,19 +91,26 @@ minutes, from 2 to 57 pages.
 | Check | Result |
 |---|---|
 | Files converted | **102 of 102** |
-| Words found in the PDF | **279,470 of 279,474** |
-| Same number of pages as in Word, give or take one | 82 of 102 |
-| Table cells in the right order, pairs of neighbours checked | **783 of 783** |
+| Words found in the PDF | **279,472 of 279,474** |
+| Numbers found in the PDF | **14,463 of 14,473** |
+| Same number of pages as in Word, give or take one | **94 of 102** |
+| Table cells in the right order, pairs of neighbours checked | **864 of 864** |
+| PDF/A-2b, checked with the open tool veraPDF | **102 of 102** |
 
-Words split between two lines were joined before counting. **The check paid off:** in one report the rows of a table came out
-empty, because their height was fixed and smaller than the cell margins. The tool now frees such rows by itself, and the table
+Words split between two lines were joined before counting. The two missing words are Arabic: they are on the page, only my script
+reads their letters in another form. Of the ten numbers, seven are one field that a file keeps with two different values: the tool
+prints the one the DOCX standard asks for and names both in `warnings`. The other three are parts of one web address that is longer
+than the sheet is wide.
+
+**The check paid off:** in one report the rows of a table came out empty, because their height was fixed and smaller than the cell margins. The tool now frees such rows by itself, and the table
 is whole.
 
 **Could two cells trade places?** A reader asked, and counting words would not show it. So I compared the places on the page
 too: cells of a row must go from left to right as in Word, and rows from top to bottom. In the tables of these files, and in a test
 file with its own marker in each of its cells, no cell had moved. A copy with two cells swapped on purpose was caught.
 
-Page breaks stay close because Calibri and Cambria are replaced by fonts with the same letter widths.
+Page breaks stay close because Calibri and Cambria are replaced by fonts with the same letter widths, and Aptos, Segoe UI, Verdana and
+other Office fonts by the closest free ones.
 
 ## What else it takes
 

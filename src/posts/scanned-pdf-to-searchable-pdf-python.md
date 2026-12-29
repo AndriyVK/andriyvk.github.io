@@ -153,7 +153,8 @@ Each page in the result has the same mark in `status`:
 - `unread` - something is on the page, but no text came out.
 
 So an empty sheet and a page that was not read never look the same. Word counts are exact: a missed word and a doubled
-one both stop the build.
+one both stop the build. When the right number may vary, give a range instead of `count`: `{"word": "Total", "min": 3, "max": 5}`, or
+only one of the two.
 
 ## Other files and languages
 

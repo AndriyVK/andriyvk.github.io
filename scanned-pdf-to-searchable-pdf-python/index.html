@@ -140,7 +140,8 @@ sys.exit(0 if report[&quot;passed&quot;] else 1)
 <li><code>unread</code> - something is on the page, but no text came out.</li>
 </ul>
 <p>So an empty sheet and a page that was not read never look the same. Word counts are exact: a missed word and a doubled
-one both stop the build.</p>
+one both stop the build. When the right number may vary, give a range instead of <code>count</code>: <code>{"word": "Total", "min": 3, "max": 5}</code>, or
+only one of the two.</p>
 <h2 id="other-files-and-languages">Other files and languages</h2>
 <p><code>sources</code> takes several links at once: PDF, JPG, PNG, TIFF, HEIC, and share links from Google Drive and Dropbox. Photos
 of pages become a PDF too. <code>languages</code> takes one or several of 38 languages, for example <code>["ukr", "eng"]</code>.</p>
