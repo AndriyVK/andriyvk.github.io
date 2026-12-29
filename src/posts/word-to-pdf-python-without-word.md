@@ -81,7 +81,7 @@ added: {}
 ```
 
 Both are empty. Change one price in the PDF from 24.50 to 245.0, and the check answers `lost: {'24.50': 1}` and `added: {'245.0': 1}`.
-Counting and numbers are here thanks to a reader, Kamal Mosadegh: my first version compared words only, each of them once.
+Counting and numbers are here thanks to a reader: my first version compared words only, each of them once.
 
 ## 102 real Word files
 
