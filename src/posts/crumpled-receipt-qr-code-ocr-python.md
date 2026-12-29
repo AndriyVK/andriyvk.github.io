@@ -144,4 +144,4 @@ hidden extras.
 
 What is the worst receipt in your wallet right now, and would you try it?
 
-**About the author.** I am a developer from Ukraine, and I build this tool myself. I also run [LadomSoft](https://ladomsoft.com.ua/), my own app store: [Image to Text OCR](https://ladomsoft.com.ua/product/apify-image-to-text-ocr/) has a page there, in Ukrainian.
+**About the author.** I am a developer from Ukraine, and I build this tool myself. I also run [LadomSoft](https://ladomsoft.com.ua/), my own app store: [Image to Text OCR](https://ladomsoft.com.ua/product/apify-image-to-text-ocr/) has a page there, and there is [a short guide to crumpled receipts](https://ladomsoft.com.ua/zimiatyi-chek-qr-kod/), both in Ukrainian.
