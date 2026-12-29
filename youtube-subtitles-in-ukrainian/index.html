@@ -63,6 +63,9 @@ for item in client.dataset(run.default_dataset_id).iterate_items():
 <p>Each translated cue keeps the timing of the original one, so the file lines up with the video without any editing.
 The translation is natural Ukrainian («довгі хоботи», not a word-for-word copy), and even the elephant sound
 <code>(baaaaaaaaaaahhh!!)</code> became <code>(бааааааааа!!)</code>.</p>
+<p><strong>Lines that fit a phone screen.</strong> Set <code>maxSubtitleChars</code>, for example 42, and long lines are cut into short ones at commas
+and the ends of sentences. In a 45-second TikTok, 11 lines of up to 143 characters became 24 lines of up to 42, with the same words. A
+reader suggested it, thank you.</p>
 <h2 id="captions-or-speech-recognition">Captions or speech recognition</h2>
 <ul>
 <li><strong>The video has captions</strong> (uploaded or YouTube's automatic ones): they are used. Fast, any length, one flat

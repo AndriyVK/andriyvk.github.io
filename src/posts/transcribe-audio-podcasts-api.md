@@ -89,6 +89,8 @@ When a name must be exact, put it into `vocabulary`.
 - **Free extras:** SRT and VTT subtitles, every word with its time, and the summary with key points and action items.
 - **Translation into 21 languages**, transcript and subtitles. If the audio is already in that language, nothing is
   translated and nothing is charged - the output says so in a note.
+- **Short subtitle lines:** `maxSubtitleChars`, for example 42, cuts long lines at commas and the ends of sentences; the times
+  come from the words.
 - **Your own terms:** `vocabulary` takes names and spellings that appear in the recording.
 - **Cross-check for noisy audio:** the recording is recognised again by the second model and the places where the two
   disagree are listed with their times; each minute is charged twice.

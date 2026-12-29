@@ -63,6 +63,10 @@ Each translated cue keeps the timing of the original one, so the file lines up w
 The translation is natural Ukrainian («довгі хоботи», not a word-for-word copy), and even the elephant sound
 `(baaaaaaaaaaahhh!!)` became `(бааааааааа!!)`.
 
+**Lines that fit a phone screen.** Set `maxSubtitleChars`, for example 42, and long lines are cut into short ones at commas
+and the ends of sentences. In a 45-second TikTok, 11 lines of up to 143 characters became 24 lines of up to 42, with the same words. A
+reader suggested it, thank you.
+
 ## Captions or speech recognition
 
 - **The video has captions** (uploaded or YouTube's automatic ones): they are used. Fast, any length, one flat
