@@ -89,6 +89,7 @@ expired certificate, and the fourth is a name I made up.</p>
 <p>Registration comes from RDAP, with WHOIS as the fallback. For a subdomain you get the registration of its parent
 domain, named in <code>registrableDomain</code>. SPF and DMARC are separate fields, so you can see at a glance which domains are
 ready to send mail.</p>
+<p>A long list of domains to go through once? <a href="/bulk-whois-lookup-python/">Bulk WHOIS lookup: a text file in, a CSV out</a>.</p>
 <h2 id="run-it-every-morning">Run it every morning</h2>
 <p>Save the input as a Task in Apify and add a Schedule. In n8n or Make, call the Actor from the Apify node with the same
 input and send the lines to your chat. For an AI agent, <code>https://mcp.apify.com?tools=ai_admin/domain-whois-dns-ssl</code>

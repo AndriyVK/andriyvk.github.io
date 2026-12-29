@@ -55,6 +55,8 @@ Registration comes from RDAP, with WHOIS as the fallback. For a subdomain you ge
 domain, named in `registrableDomain`. SPF and DMARC are separate fields, so you can see at a glance which domains are
 ready to send mail.
 
+A long list of domains to go through once? [Bulk WHOIS lookup: a text file in, a CSV out](/bulk-whois-lookup-python/).
+
 ## Run it every morning
 
 Save the input as a Task in Apify and add a Schedule. In n8n or Make, call the Actor from the Apify node with the same

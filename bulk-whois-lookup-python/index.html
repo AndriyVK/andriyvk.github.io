@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bulk WHOIS lookup in Python: a list of domains to a CSV with registrar, expiry and SSL</title>
+<meta name="description" content="Put your domains into a text file and get a CSV: taken or free, registrar, dates, SSL certificate. Checked on 300 addresses against DNS, no wrong answers.">
+<link rel="canonical" href="https://andriyvk.github.io/bulk-whois-lookup-python/"><link rel="alternate" hreflang="en" href="https://andriyvk.github.io/bulk-whois-lookup-python/">
+<meta property="og:title" content="Bulk WHOIS lookup in Python: a list of domains to a CSV with registrar, expiry and SSL">
+<meta property="og:description" content="Put your domains into a text file and get a CSV: taken or free, registrar, dates, SSL certificate. Checked on 300 addresses against DNS, no wrong answers.">
+<meta property="og:url" content="https://andriyvk.github.io/bulk-whois-lookup-python/">
+<meta property="og:type" content="article">
+<link rel="alternate" type="application/rss+xml" title="AndriyVK Tools" href="https://andriyvk.github.io/feed.xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Bulk WHOIS lookup in Python: a list of domains to a CSV with registrar, expiry and SSL", "description": "Put your domains into a text file and get a CSV: taken or free, registrar, dates, SSL certificate. Checked on 300 addresses against DNS, no wrong answers.", "datePublished": "2026-12-29", "inLanguage": "en", "author": {"@type": "Person", "@id": "https://andriyvk.github.io/#author", "name": "AndriyVK", "url": "https://andriyvk.github.io/", "sameAs": ["https://github.com/AndriyVK", "https://dev.to/andriyvk", "https://apify.com/ai_admin"]}, "publisher": {"@type": "Organization", "@id": "https://ladomsoft.com.ua/#org", "name": "LadomSoft", "url": "https://ladomsoft.com.ua/", "founder": {"@id": "https://andriyvk.github.io/#author"}}, "about": {"@type": "SoftwareApplication", "name": "Domain WHOIS, DNS & SSL Checker", "url": "https://apify.com/ai_admin/domain-whois-dns-ssl", "sameAs": "https://ladomsoft.com.ua/product/apify-domain-whois-dns-ssl/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web", "author": {"@id": "https://andriyvk.github.io/#author"}, "publisher": {"@id": "https://ladomsoft.com.ua/#org"}}}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">AndriyVK Tools</a>
+<nav><a href="/uk/">Українською</a> <a href="https://github.com/AndriyVK/-apify-document-tools">GitHub</a></nav></header>
+<main>
+<article><p class="date">29.12.2026</p><h1>Bulk WHOIS lookup in Python: a list of domains to a CSV with registrar, expiry and SSL</h1><p class="lead">Put your domains into a text file and get a CSV: taken or free, registrar, dates, SSL certificate. Checked on 300 addresses against DNS, no wrong answers.</p><p>One domain is easy to look up by hand. Fifty are not: each registry has its own server, its own wording and its own limit of
+requests. Here is a script that takes a text file with domains and writes a CSV: taken or free, registrar, dates, certificate.</p>
+<p>I ran it on 300 addresses, 240 popular sites and 60 names I made up: <strong>no site was called free and no made-up name was called taken</strong>.</p>
+<blockquote>
+<p>Disclosure: I built the tool used here, <a href="https://apify.com/ai_admin/domain-whois-dns-ssl" data-goatcounter-click="to/apify/domain-whois-dns-ssl">Domain WHOIS, DNS &amp; SSL Checker</a>
+on Apify. Its source code is open: <a href="https://github.com/AndriyVK/-apify-document-tools">AndriyVK/-apify-document-tools</a>.</p>
+</blockquote>
+<h2 id="the-list">The list</h2>
+<p>Save it as <code>domains.txt</code>. Full links are fine too, the tool takes the domain out of them:</p>
+<pre><code class="language-text">wikipedia.org
+https://www.github.io/about
+yahoo.co.jp
+europa.eu
+about.me
+prozorro.gov.ua
+expired.badssl.com
+my-little-shop-2027.com
+</code></pre>
+<h2 id="the-script">The script</h2>
+<pre><code class="language-python">import csv
+from apify_client import ApifyClient
+
+client = ApifyClient(&quot;&lt;YOUR_APIFY_TOKEN&gt;&quot;)
+run = client.actor(&quot;ai_admin/domain-whois-dns-ssl&quot;).call(run_input={
+    &quot;domains&quot;: open(&quot;domains.txt&quot;).read().split(),
+})
+items = list(client.dataset(run.default_dataset_id).iterate_items())
+state = {True: &quot;taken&quot;, False: &quot;free&quot;, None: &quot;unknown&quot;}
+
+with open(&quot;domains.csv&quot;, &quot;w&quot;, newline=&quot;&quot;, encoding=&quot;utf-8-sig&quot;) as f:
+    table = csv.writer(f)
+    table.writerow([&quot;domain&quot;, &quot;state&quot;, &quot;registrar&quot;, &quot;created&quot;, &quot;expires&quot;, &quot;certificate, days left&quot;])
+    for d in items:
+        reg, ssl = d.get(&quot;registration&quot;) or {}, d.get(&quot;ssl&quot;) or {}
+        days = ssl.get(&quot;daysLeft&quot;) if ssl.get(&quot;valid&quot;) else ssl.get(&quot;verifyError&quot;)
+        table.writerow([d.get(&quot;domain&quot;, d[&quot;input&quot;]), state[reg.get(&quot;registered&quot;)], reg.get(&quot;registrar&quot;),
+                        reg.get(&quot;createdDate&quot;), reg.get(&quot;expiresDate&quot;), days])
+</code></pre>
+<p>Install the library with <code>pip install apify-client</code>. The result, lines in the order the answers came:</p>
+<pre><code class="language-text">domain,state,registrar,created,expires,&quot;certificate, days left&quot;
+my-little-shop-2027.com,free,,,,
+github.io,taken,MarkMonitor Inc.,2013-03-08,2027-03-08,59
+about.me,taken,&quot;NameCheap, Inc.&quot;,2008-04-29,2034-04-29,58
+wikipedia.org,taken,MarkMonitor Inc.,2001-01-13,2028-01-13,64
+europa.eu,taken,ClearMedia NV,,,59
+prozorro.gov.ua,taken,,2015-11-10,2027-11-10,39
+yahoo.co.jp,taken,,2019-09-27,2027-09-30,54
+expired.badssl.com,taken,MarkMonitor Inc.,2015-04-07,2027-04-07,certificate has expired
+</code></pre>
+<p>The last line is a public test site whose certificate expired on purpose. An empty date means that the registry does not
+publish it: <code>.eu</code>, for example, never shows when a domain ends.</p>
+<h2 id="taken-free-or-unknown">Taken, free or unknown</h2>
+<p>Many lookup scripts have two answers, and that is where they go wrong: a registry that says "too many requests" looks like
+a taken domain. Here there is a third one. If the registry gave no clear answer, <code>registered</code> is <code>null</code>, and <code>warnings</code> says why.</p>
+<p>Before you buy a name or let one go, compare the answer with a second source. This part asks DNS and prints only what does not fit:</p>
+<pre><code class="language-python">import json, urllib.request
+
+def in_dns(name):
+    url = f&quot;https://dns.google/resolve?type=NS&amp;name={name}&quot;
+    return bool(json.load(urllib.request.urlopen(url)).get(&quot;Answer&quot;))
+
+for d in items:
+    reg = (d.get(&quot;registration&quot;) or {}).get(&quot;registered&quot;)
+    name = d.get(&quot;registrableDomain&quot;, d.get(&quot;domain&quot;))
+    if name and reg is False and in_dns(name):
+        print(&quot;look again:&quot;, name)
+    if reg is None:
+        print(&quot;not known:&quot;, d[&quot;input&quot;], d.get(&quot;warnings&quot;))
+</code></pre>
+<p>For the list above it prints nothing.</p>
+<h2 id="300-addresses-in-one-run">300 addresses in one run</h2>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Popular sites found as taken</td>
+<td><strong>236 of 240</strong></td>
+</tr>
+<tr>
+<td>Marked as unknown, with the reason</td>
+<td>4, in <code>.ao</code>, <code>.cy</code>, <code>.gr</code> and <code>.vn</code></td>
+</tr>
+<tr>
+<td>Made-up names found as free, in 20 zones</td>
+<td><strong>60 of 60</strong></td>
+</tr>
+<tr>
+<td>Sites called free, or made-up names called taken</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>Certificates read</td>
+<td>195, of them 10 not trusted, each with the reason</td>
+</tr>
+<tr>
+<td>Time</td>
+<td>2 minutes 46 seconds</td>
+</tr>
+</tbody>
+</table>
+<p>The sites are a random sample from the first 20,000 of the public Tranco list. In the four zones of the second line the
+registries have no public service for programs; DNS and the certificate are still checked there.</p>
+<p>The run was worth it for the details: 11 certificates had less than 30 days left, and so did 5 domains.</p>
+<h2 id="what-else-is-in-each-record">What else is in each record</h2>
+<ul>
+<li><strong>DNS:</strong> A, MX, NS, TXT and more, with SPF and DMARC as separate fields, so you see which domains are ready to send mail.</li>
+<li><strong>Days left</strong> for the domain and for the certificate, handy for a daily check:
+  <a href="/domain-and-ssl-expiry-check-python/">a script that reports only what needs attention</a>.</li>
+<li><strong>Status codes, nameservers, DNSSEC</strong> and the abuse e-mail of the registrar, where the registry gives them.</li>
+</ul>
+<h2 id="price">Price</h2>
+<p>One domain costs $0.0035 on the free plan and $0.0025-0.003 on paid plans, a run adds $0.0005. Registration, DNS and
+certificate are one price. The eight addresses above are $0.0285. A fair price, with no hidden extras.</p>
+<h2 id="try-it-in-two-minutes">Try it in two minutes</h2>
+<ol>
+<li>Open <a href="https://apify.com/ai_admin/domain-whois-dns-ssl" data-goatcounter-click="to/apify/domain-whois-dns-ssl">Domain WHOIS, DNS &amp; SSL Checker</a> and press <strong>Try for free</strong>.</li>
+<li>Paste your list into <strong>Domains</strong> and press <strong>Start</strong>. The table can be downloaded as CSV or Excel.</li>
+<li>Apify's free plan includes $5 of usage every month.</li>
+</ol>
+<p>How do you keep track of your domains now: a spreadsheet, a calendar or the registrar's e-mails?</p>
+<p><strong>About the author.</strong> I am a developer from Ukraine, and I build this tool myself. I also run <a href="https://ladomsoft.com.ua/" data-goatcounter-click="to/ladomsoft/home">LadomSoft</a>, my own app store: <a href="https://ladomsoft.com.ua/product/apify-domain-whois-dns-ssl/" data-goatcounter-click="to/ladomsoft/apify-domain-whois-dns-ssl">Domain WHOIS, DNS &amp; SSL Checker</a> has a page there, in Ukrainian.</p></article>
+</main>
+<footer><p>Every guide is tested on real files. I build the Apify Actors shown here; their source code is open on GitHub. I also run <a href="https://ladomsoft.com.ua/">LadomSoft</a>, my app store.</p>
+<p><a href="https://apify.com/ai_admin">Apify Store</a> · <a href="https://github.com/AndriyVK/-apify-document-tools">GitHub</a> · <a href="/feed.xml">RSS</a></p></footer>
+<script data-goatcounter="https://andriyvk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

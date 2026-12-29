@@ -6,6 +6,7 @@ TAGS = {
     'crumpled-receipt-qr-code-ocr-python': ['python', 'ocr', 'qrcode', 'tutorial'],
     'wordpress-updates-reversible-rollback': ['wordpress', 'webdev', 'tutorial', 'devops'],
     'scanned-pdf-to-searchable-pdf-python': ['python', 'ocr', 'pdf', 'tutorial'],
+    'bulk-whois-lookup-python': ['python', 'devops', 'webdev', 'tutorial'],
     'domain-and-ssl-expiry-check-python': ['python', 'devops', 'webdev', 'monitoring'],
     'scanned-price-list-to-csv': ['ocr', 'python', 'automation', 'tutorial'],
     'research-pdf-to-markdown-for-rag': ['rag', 'pdf', 'python', 'ai'],
