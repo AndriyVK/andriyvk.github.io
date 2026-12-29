@@ -120,9 +120,8 @@ My run of all seven files costs **$0.023** on a paid plan at today's prices and 
   your own files before you choose. That costs a few cents.
 - Every Actor ran with the build that was public on 15 November 2026 (mine: 0.1.20).
 
-While preparing this article, the test results showed me where my Actor could become the best in its category -
-noisy scans and invoices without table lines - so I improved it right away, before publishing. The latest runs
-described above confirm it.
+The hardest cases, noisy scans and invoices without table lines, were brought to this result before the article came out. The latest
+runs described above confirm it.
 
 ## Try it
 

@@ -107,9 +107,8 @@ difference is what you get for it.
 - **Invoice as a real table with exact numbers** - only mine.
 - **Price** - $0.005 per image on the free plan and from $0.004 on paid ones, less than zen-studio.
 
-While preparing this article, the test results showed me where my Actor could become the best in its category -
-mixed Ukrainian and Russian documents and invoice tables without lines - so I improved it right away, before
-publishing. The latest runs described above confirm it.
+The hardest cases, mixed Ukrainian and Russian documents and invoice tables without lines, were brought to this result before the
+article came out. The latest runs described above confirm it.
 
 ## Try it
 

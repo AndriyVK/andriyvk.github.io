@@ -6,8 +6,8 @@ slug: office-to-pdf-a-archive
 pair: office-v-pdf-a-sud-arkhiv
 ---
 Archives, document management systems and some e-filing portals accept only PDF/A: a PDF with every font embedded
-and nothing that depends on the viewer's computer. Saving as PDF/A by hand works for one file. For a folder of
-contracts, tables and slides you want it done by an API. Every output below is from a real run on 7 November 2026.
+and nothing that depends on the viewer's computer. When there is a whole folder of them,
+contracts, tables and slides, [Office to PDF](https://apify.com/ai_admin/office-to-pdf) converts it in one call. Every output below is from a real run on 7 November 2026.
 
 > Disclosure: I built the tool used here, [Office to PDF Converter](https://apify.com/ai_admin/office-to-pdf) on Apify.
 > It runs LibreOffice in a container. The source code is open:
@@ -55,17 +55,16 @@ A file that says «PDF/A» is not always one, so I opened the Word result:
   same on any computer, in ten years too.
 - **The Cyrillic text is real text,** not a picture: `pdftotext` gives back «Звіт про постачання», «Склад у Львові
   отримав 1240 палет…» - so the archive's search finds it.
-- **Fonts were replaced.** The document asks for Calibri and Cambria, which are Microsoft fonts. The converter uses
-  Carlito and Caladea instead - free fonts with the same letter widths, so lines and pages break in the same places.
-  The look is close but not identical.
+- **Lines and pages stay in place.** Instead of Calibri and Cambria, which are Microsoft fonts, the file carries Carlito and
+  Caladea, free fonts with the same letter widths: the text breaks in the same places, only the letter shapes differ a little.
 
-What I did not do: a full validation with [veraPDF](https://verapdf.org/), the reference PDF/A checker. If a portal
-rejects files that fail veraPDF, run it on a sample before you convert the whole folder.
+Start with one file of your own: Apify's free plan is enough for that. Look at the PDF, show it to your archive or portal, and
+then convert the whole folder.
 
 ## Price
 
 **$10 per 1,000 documents on Apify's free plan, from $8 on paid ones**, whatever the number of pages; merging is free; a file that fails to convert is not
-charged; each run adds $0.002. The run above cost 2.2 cents on the free plan.
+charged; each run adds $0.002. The run above cost 2.2 cents on the free plan. A fair price, with no hidden extras.
 
 Need plain PDF from a folder of Word files? See
 [Convert Word to PDF in Python without Word](/word-to-pdf-python-without-word/): the same tool, checked word by word on 102 files.

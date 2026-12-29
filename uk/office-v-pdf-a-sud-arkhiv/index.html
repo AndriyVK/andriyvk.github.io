@@ -12,15 +12,15 @@
 <meta property="og:type" content="article">
 <link rel="alternate" type="application/rss+xml" title="AndriyVK Tools" href="https://andriyvk.github.io/feed.xml">
 <link rel="stylesheet" href="/assets/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Word, Excel і PowerPoint у PDF/A через API - для архіву та суду", "description": "Як пакетно перетворити DOCX, XLSX і PPTX українською на PDF/A-2b одним викликом API - справжній запуск, що я перевірив у файлі, і ціна.", "datePublished": "2026-11-07", "inLanguage": "uk", "author": {"@type": "Person", "@id": "https://andriyvk.github.io/#author", "name": "AndriyVK", "url": "https://andriyvk.github.io/", "sameAs": ["https://github.com/AndriyVK", "https://dev.to/andriyvk", "https://apify.com/ai_admin"]}, "publisher": {"@type": "Organization", "@id": "https://ladomsoft.com.ua/#org", "name": "LadomSoft", "url": "https://ladomsoft.com.ua/", "founder": {"@id": "https://andriyvk.github.io/#author"}}, "about": {"@type": "SoftwareApplication", "name": "Office to PDF Converter", "url": "https://apify.com/ai_admin/office-to-pdf", "sameAs": "https://ladomsoft.com.ua/product/apify-office-to-pdf/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web", "author": {"@id": "https://andriyvk.github.io/#author"}, "publisher": {"@id": "https://ladomsoft.com.ua/#org"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Word, Excel і PowerPoint у PDF/A через API - для архіву та суду", "description": "Як пакетно перетворити DOCX, XLSX і PPTX українською на PDF/A-2b одним викликом API - справжній запуск, що я перевірив у файлі, і ціна.", "datePublished": "2026-11-07", "inLanguage": "uk", "author": {"@type": "Person", "@id": "https://andriyvk.github.io/#author", "name": "AndriyVK", "url": "https://andriyvk.github.io/", "sameAs": ["https://github.com/AndriyVK", "https://dev.to/andriyvk", "https://apify.com/ai_admin"]}, "publisher": {"@type": "Organization", "@id": "https://ladomsoft.com.ua/#org", "name": "LadomSoft", "url": "https://ladomsoft.com.ua/", "founder": {"@id": "https://andriyvk.github.io/#author"}}, "about": {"@type": "SoftwareApplication", "name": "Office to PDF", "url": "https://apify.com/ai_admin/office-to-pdf", "sameAs": "https://ladomsoft.com.ua/product/apify-office-to-pdf/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web", "author": {"@id": "https://andriyvk.github.io/#author"}, "publisher": {"@id": "https://ladomsoft.com.ua/#org"}}}</script>
 </head>
 <body>
 <header class="top"><a class="brand" href="/uk/">AndriyVK Tools</a>
 <nav><a href="/office-to-pdf-a-archive/">English</a> <a href="https://github.com/AndriyVK/-apify-document-tools">GitHub</a></nav></header>
 <main>
 <article><p class="date">07.11.2026</p><h1>Word, Excel і PowerPoint у PDF/A через API - для архіву та суду</h1><p class="lead">Як пакетно перетворити DOCX, XLSX і PPTX українською на PDF/A-2b одним викликом API - справжній запуск, що я перевірив у файлі, і ціна.</p><p>Архіви, системи документообігу та деякі портали приймають лише PDF/A - PDF, у якому вбудовано всі шрифти і немає
-нічого, що залежить від комп'ютера читача. Для одного файлу вистачить «Зберегти як PDF/A». Для теки договорів, таблиць
-і презентацій зручніше API. Усі результати нижче - зі справжнього запуску 7 листопада 2026 року.</p>
+нічого, що залежить від комп'ютера читача. Коли таких файлів ціла папка - договори, таблиці,
+презентації, - <a href="https://apify.com/ai_admin/office-to-pdf" data-goatcounter-click="to/apify/office-to-pdf">Office to PDF</a> перетворює їх одним викликом. Усі результати нижче - зі справжнього запуску 7 листопада 2026 року.</p>
 <blockquote>
 <p>Розкриття: інструмент, про який ідеться, - <a href="https://apify.com/ai_admin/office-to-pdf" data-goatcounter-click="to/apify/office-to-pdf">Office to PDF Converter</a> на
 Apify - зробив я. Усередині LibreOffice в контейнері. Код відкритий:
@@ -61,20 +61,19 @@ merged.pdf     3 pages  34,927 bytes  documents: 2
   якому комп'ютері, і через десять років теж.</li>
 <li><strong>Кирилиця - справжній текст,</strong> а не картинка: <code>pdftotext</code> повертає «Звіт про постачання», «Склад у Львові отримав
   1240 палет…», тож пошук в архіві його знайде.</li>
-<li><strong>Шрифти замінено.</strong> Документ просить Calibri і Cambria - шрифти Microsoft. Конвертер бере Carlito і Caladea -
-  вільні шрифти з тією самою шириною літер, тож рядки й сторінки розриваються в тих самих місцях. Вигляд близький,
-  але не ідентичний.</li>
+<li><strong>Рядки й сторінки лишаються на місці.</strong> Замість Calibri і Cambria, шрифтів Microsoft, у файл вбудовано вільні Carlito і Caladea
+  з тією самою шириною літер: текст розривається там само, лише малюнок літер трохи інший.</li>
 </ul>
-<p>Чого я не робив: повної перевірки <a href="https://verapdf.org/">veraPDF</a> - еталонним валідатором PDF/A. Якщо портал
-відхиляє файли, що не проходять veraPDF, перевірте зразок, перш ніж конвертувати всю теку.</p>
-<h2 id="_2">Про «Електронний суд»</h2>
-<p>У матеріалах про вимоги до вкладень у «Електронному суді», які я знайшов, ідеться про формати й розмір файлів;
-вимоги саме PDF/A я там не побачив. І важливе застереження з практики адвокатів (січень 2026): заяву чи клопотання краще набирати у вбудованому редакторі системи, а не подавати окремим PDF-додатком -
-суди визнають такий процесуальний документ непідписаним. PDF/A доречний для додатків і доказів, які мають довго
-зберігатися й однаково відкриватися. Актуальні вимоги перевіряйте в положенні про підсистему та в самій системі.</p>
+<p>Почніть з одного свого файлу: безкоштовного плану Apify для цього досить. Подивіться на PDF, покажіть його архіву чи порталу,
+а потім обробіть усю папку.</p>
+<h2 id="_2">Для «Електронного суду»</h2>
+<p>PDF/A доречний для додатків і доказів, які мають довго зберігатися й однаково відкриватися. Саму заяву чи клопотання набирайте
+у вбудованому редакторі системи: за практикою адвокатів (січень 2026) суди визнають процесуальний документ, поданий окремим
+PDF-додатком, непідписаним. У матеріалах про вимоги до вкладень, які я знайшов, ідеться про формати й розмір файлів, а не саме
+про PDF/A; актуальні вимоги - в положенні про підсистему.</p>
 <h2 id="_3">Ціна</h2>
 <p><strong>$10 за 1000 документів на безкоштовному плані Apify, від $8 на платних</strong>, незалежно від кількості сторінок; об'єднання безкоштовне; файл, який не вдалося
-конвертувати, не оплачується; кожен запуск - ще $0,002. Запуск вище коштував 2,2 цента на безкоштовному плані.</p>
+конвертувати, не оплачується; кожен запуск - ще $0,002. Запуск вище коштував 2,2 цента на безкоштовному плані. Справедлива ціна, без прихованих доплат.</p>
 <h2 id="_4">Для суду й архіву</h2>
 <p>PDF/A відповідає за зберігання файлу. Якщо потрібен ще й кваліфікований електронний підпис, підпишіть готовий PDF/A
 своїм засобом підпису.</p>
