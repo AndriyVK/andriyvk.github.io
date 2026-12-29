@@ -48,14 +48,17 @@ merged 3
 </code></pre>
 <p><img alt="Three PDF pages: a quotation with a table, an agreement in Ukrainian and meeting notes" src="/assets/img/word-to-pdf-three-files.png" /></p>
 <p>Tables, lists, headers and footers stay in place, and Ukrainian text stays text you can search and copy.</p>
-<h2 id="is-every-word-still-there">Is every word still there?</h2>
-<p>A converted file can look fine and still miss a row of a table. So compare the words. This part reads the words of the DOCX
-and of the PDF and prints two sets, the lost ones and the added ones:</p>
+<h2 id="is-every-word-and-number-still-there">Is every word and number still there?</h2>
+<p>A converted file can look fine and still miss a row of a table. So compare the words and the numbers, and count them: a name that
+stood twice must stand twice. This part reads the DOCX and the PDF and prints two lists, what was lost and what was added:</p>
 <pre><code class="language-python">import io, re, urllib.request, zipfile
+from collections import Counter
 from pypdf import PdfReader
 
-def words(text):
-    return set(re.findall(r&quot;[^\W\d_]{3,}&quot;, text.lower()))
+def tokens(text):
+    words = re.findall(r&quot;[^\W\d_]{3,}&quot;, text.lower())
+    numbers = re.findall(r&quot;\d+(?:[.,:/-]\d+)*&quot;, text)   # 121.50 and 29.12.2026 stay whole
+    return Counter(words + numbers)
 
 def load(url):
     return io.BytesIO(urllib.request.urlopen(url).read())
@@ -70,13 +73,14 @@ for name in docx.namelist():
 pdf = PdfReader(load(items[0][&quot;pdfUrl&quot;]))
 result = &quot; &quot;.join(page.extract_text() for page in pdf.pages)
 
-print(&quot;lost:&quot;, words(source) - words(result))
-print(&quot;added:&quot;, words(result) - words(source))
+print(&quot;lost:&quot;, dict(tokens(source) - tokens(result)))
+print(&quot;added:&quot;, dict(tokens(result) - tokens(source)))
 </code></pre>
-<pre><code class="language-text">lost: set()
-added: set()
+<pre><code class="language-text">lost: {}
+added: {}
 </code></pre>
-<p>Both sets are empty. The second one matters as much as the first: it shows that nothing was made up on the way.</p>
+<p>Both are empty. Change one price in the PDF from 24.50 to 245.0, and the check answers <code>lost: {'24.50': 1}</code> and <code>added: {'245.0': 1}</code>.
+Counting and numbers are here thanks to a reader, Kamal Mosadegh: my first version compared words only, each of them once.</p>
 <h2 id="102-real-word-files">102 real Word files</h2>
 <p>Samples are easy, so I took 102 files that people had written in Word and shared on archive.org: reports, tenders, books,
 minutes, from 2 to 57 pages.</p>
@@ -106,7 +110,7 @@ minutes, from 2 to 57 pages.</p>
 </tr>
 </tbody>
 </table>
-<p>Words split between two lines were joined before counting. <strong>The check paid off:</strong> in one report the rows of a table came out
+<p>Words split between two lines were joined before counting, and a word had to stand in the PDF as many times as in the file. <strong>The check paid off:</strong> in one report the rows of a table came out
 empty, because their height was fixed and smaller than the cell margins. The tool now frees such rows by itself, and the table
 is whole.</p>
 <p><strong>Could two cells trade places?</strong> A reader asked, and counting words would not show it. So I compared the places on the page

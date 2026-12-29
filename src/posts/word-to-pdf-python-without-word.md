@@ -43,17 +43,20 @@ merged 3
 
 Tables, lists, headers and footers stay in place, and Ukrainian text stays text you can search and copy.
 
-## Is every word still there?
+## Is every word and number still there?
 
-A converted file can look fine and still miss a row of a table. So compare the words. This part reads the words of the DOCX
-and of the PDF and prints two sets, the lost ones and the added ones:
+A converted file can look fine and still miss a row of a table. So compare the words and the numbers, and count them: a name that
+stood twice must stand twice. This part reads the DOCX and the PDF and prints two lists, what was lost and what was added:
 
 ```python
 import io, re, urllib.request, zipfile
+from collections import Counter
 from pypdf import PdfReader
 
-def words(text):
-    return set(re.findall(r"[^\W\d_]{3,}", text.lower()))
+def tokens(text):
+    words = re.findall(r"[^\W\d_]{3,}", text.lower())
+    numbers = re.findall(r"\d+(?:[.,:/-]\d+)*", text)   # 121.50 and 29.12.2026 stay whole
+    return Counter(words + numbers)
 
 def load(url):
     return io.BytesIO(urllib.request.urlopen(url).read())
@@ -68,16 +71,17 @@ for name in docx.namelist():
 pdf = PdfReader(load(items[0]["pdfUrl"]))
 result = " ".join(page.extract_text() for page in pdf.pages)
 
-print("lost:", words(source) - words(result))
-print("added:", words(result) - words(source))
+print("lost:", dict(tokens(source) - tokens(result)))
+print("added:", dict(tokens(result) - tokens(source)))
 ```
 
 ```text
-lost: set()
-added: set()
+lost: {}
+added: {}
 ```
 
-Both sets are empty. The second one matters as much as the first: it shows that nothing was made up on the way.
+Both are empty. Change one price in the PDF from 24.50 to 245.0, and the check answers `lost: {'24.50': 1}` and `added: {'245.0': 1}`.
+Counting and numbers are here thanks to a reader, Kamal Mosadegh: my first version compared words only, each of them once.
 
 ## 102 real Word files
 
@@ -91,7 +95,7 @@ minutes, from 2 to 57 pages.
 | Same number of pages as in Word, give or take one | 92 of 102 |
 | Table cells in the right order, pairs of neighbours checked | **783 of 783** |
 
-Words split between two lines were joined before counting. **The check paid off:** in one report the rows of a table came out
+Words split between two lines were joined before counting, and a word had to stand in the PDF as many times as in the file. **The check paid off:** in one report the rows of a table came out
 empty, because their height was fixed and smaller than the cell margins. The tool now frees such rows by itself, and the table
 is whole.
 
