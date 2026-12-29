@@ -8,7 +8,7 @@ Python libraries that call Word need Word on the same computer, so they do not r
 Here is a script that converts DOCX, old DOC and ODT files from links, on any system, and then checks the result: is every
 word still there, and was nothing added?
 
-I ran the same check on 102 real Word files: **all 102 were converted, and 286,147 of 286,151 words were found in the PDFs**.
+I ran the same check on 102 real Word files: **all 102 were converted, and 279,470 of 279,474 words were found in the PDFs**.
 
 > Disclosure: I built the tool used here, [Office to PDF](https://apify.com/ai_admin/office-to-pdf) on Apify. Its source
 > code is open: [AndriyVK/-apify-document-tools](https://github.com/AndriyVK/-apify-document-tools).
@@ -87,12 +87,17 @@ minutes, from 2 to 57 pages.
 | Check | Result |
 |---|---|
 | Files converted | **102 of 102** |
-| Words found in the PDF | **286,147 of 286,151** |
-| Same number of pages as in Word, give or take one | 91 of 102 |
+| Words found in the PDF | **279,470 of 279,474** |
+| Same number of pages as in Word, give or take one | 92 of 102 |
+| Table cells in the right order, pairs of neighbours checked | **783 of 783** |
 
 Words split between two lines were joined before counting. **The check paid off:** in one report the rows of a table came out
 empty, because their height was fixed and smaller than the cell margins. The tool now frees such rows by itself, and the table
 is whole.
+
+**Could two cells trade places?** A reader asked, and counting words would not show it. So I compared the places on the page
+too: cells of a row must go from left to right as in Word, and rows from top to bottom. In the tables of these files, and in a test
+file with its own marker in each of its cells, no cell had moved. A copy with two cells swapped on purpose was caught.
 
 Page breaks stay close because Calibri and Cambria are replaced by fonts with the same letter widths.
 
