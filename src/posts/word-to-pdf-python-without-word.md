@@ -95,7 +95,7 @@ minutes, from 2 to 57 pages.
 | Same number of pages as in Word, give or take one | 92 of 102 |
 | Table cells in the right order, pairs of neighbours checked | **783 of 783** |
 
-Words split between two lines were joined before counting, and a word had to stand in the PDF as many times as in the file. **The check paid off:** in one report the rows of a table came out
+Words split between two lines were joined before counting. **The check paid off:** in one report the rows of a table came out
 empty, because their height was fixed and smaller than the cell margins. The tool now frees such rows by itself, and the table
 is whole.
 
