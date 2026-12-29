@@ -16,7 +16,7 @@ them, was in none**.
 
 ## Why the colours fade
 
-![Drawn mug, bag and toy: paler colours above, full colours below](/assets/img/heic-colours.png)
+![Pepper, sweater, gerbera and toy dinosaur: in each photo the left half has faded colours, the right half has the colours kept](/assets/img/heic-colours-photos.jpg)
 
 An iPhone saves photos in a wide colour space, Display P3. The numbers in the file mean richer colours than the same numbers in
 an ordinary JPG. If a converter copies the numbers and drops the note about the colour space, reds and greens fade. The tool
