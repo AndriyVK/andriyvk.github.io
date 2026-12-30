@@ -120,6 +120,8 @@ other Office fonts by the closest free ones.
   [Word, Excel and PowerPoint to PDF/A](/office-to-pdf-a-archive/).
 - **No surprise in the bill:** a file that cannot be opened gets an `error` field and is free.
 
+Web pages for the same folder? See [Webpage to PDF in Python](/webpage-to-pdf-python/): a list of links into clean PDFs.
+
 ## Price
 
 One document costs $0.01 on Apify's free plan and from $0.008 on paid ones, whatever the number of pages, plus $0.002 for a

@@ -1,6 +1,7 @@
 import json, re, sys, urllib.request
 SITE = 'https://andriyvk.github.io'
 TAGS = {
+    'webpage-to-pdf-python': ['python', 'pdf', 'webdev', 'tutorial'],
     'heic-to-jpg-python-bulk': ['python', 'iphone', 'webdev', 'tutorial'],
     'word-to-pdf-python-without-word': ['python', 'pdf', 'automation', 'tutorial'],
     'crumpled-receipt-qr-code-ocr-python': ['python', 'ocr', 'qrcode', 'tutorial'],
