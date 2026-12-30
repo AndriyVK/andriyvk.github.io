@@ -87,7 +87,7 @@ The server answered as `apify-document-tools` 0.3.0 and listed all nine tools.
 
 The input is a one-page scan with no text layer (a delivery report with a small table). The call took 8.6 seconds
 from the client's side, of which the conversion itself was 0.68 s; the rest is starting the run on Apify. The agent
-got this back (shortened):
+gets this back (shortened, the current version, 30 December 2026):
 
 ```json
 {
@@ -96,11 +96,11 @@ got this back (shortened):
   "textPages": 0,
   "ocrPages": 1,
   "warnings": [],
-  "characters": 300,
+  "characters": 298,
   "tables": [[["Товар", "Кількість", "Ціна"],
               ["Цемент", "420", "96,50"],
               ["Арматура", "180", "412,00"]]],
-  "markdown": "Звіт про постачання\n\nСклад у Львові отримав 1240 палет будівельних матеріалів протягом\n\nтретього кварталу. ..."
+  "markdown": "Звіт про постачання\n\nСклад у Львові отримав 1240 палет будівельних матеріалів протягом третього кварталу. ..."
 }
 ```
 
@@ -108,8 +108,7 @@ Two things matter for an agent here. First, `ocrPages: 1` and `textPages: 0` tel
 knows how far to trust it. Second, the table comes back twice: as a Markdown table inside the text and as rows of
 cells in `tables`, so the agent can do arithmetic on it without parsing Markdown.
 
-One small flaw is visible: the OCR split one sentence into two paragraphs (`протягом\n\nтретього`). For an LLM this does
-not change the meaning, but if you index the text for search, join lines inside paragraphs first.
+A sentence that runs over two lines on the scan comes back whole, in one paragraph, so the text can go straight into a search index.
 
 ### Call 2: check two domains
 

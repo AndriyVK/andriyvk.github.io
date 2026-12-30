@@ -128,25 +128,24 @@ asyncio.run(main())
 <h3 id="call-1-a-scanned-ukrainian-page-to-markdown">Call 1: a scanned Ukrainian page to Markdown</h3>
 <p>The input is a one-page scan with no text layer (a delivery report with a small table). The call took 8.6 seconds
 from the client's side, of which the conversion itself was 0.68 s; the rest is starting the run on Apify. The agent
-got this back (shortened):</p>
+gets this back (shortened, the current version, 30 December 2026):</p>
 <pre><code class="language-json">{
   &quot;fileName&quot;: &quot;scan-uk.pdf&quot;,
   &quot;sourcePages&quot;: 1,
   &quot;textPages&quot;: 0,
   &quot;ocrPages&quot;: 1,
   &quot;warnings&quot;: [],
-  &quot;characters&quot;: 300,
+  &quot;characters&quot;: 298,
   &quot;tables&quot;: [[[&quot;Товар&quot;, &quot;Кількість&quot;, &quot;Ціна&quot;],
               [&quot;Цемент&quot;, &quot;420&quot;, &quot;96,50&quot;],
               [&quot;Арматура&quot;, &quot;180&quot;, &quot;412,00&quot;]]],
-  &quot;markdown&quot;: &quot;Звіт про постачання\n\nСклад у Львові отримав 1240 палет будівельних матеріалів протягом\n\nтретього кварталу. ...&quot;
+  &quot;markdown&quot;: &quot;Звіт про постачання\n\nСклад у Львові отримав 1240 палет будівельних матеріалів протягом третього кварталу. ...&quot;
 }
 </code></pre>
 <p>Two things matter for an agent here. First, <code>ocrPages: 1</code> and <code>textPages: 0</code> tell it the text came from OCR, so it
 knows how far to trust it. Second, the table comes back twice: as a Markdown table inside the text and as rows of
 cells in <code>tables</code>, so the agent can do arithmetic on it without parsing Markdown.</p>
-<p>One small flaw is visible: the OCR split one sentence into two paragraphs (<code>протягом\n\nтретього</code>). For an LLM this does
-not change the meaning, but if you index the text for search, join lines inside paragraphs first.</p>
+<p>A sentence that runs over two lines on the scan comes back whole, in one paragraph, so the text can go straight into a search index.</p>
 <h3 id="call-2-check-two-domains">Call 2: check two domains</h3>
 <p><code>check_domains</code> with <code>["andriyvk.github.io", "dev.to"]</code> took 4.6 seconds. For each domain the agent gets the
 registration (registrar, created and expiry dates, days left), DNS records and the SSL certificate. A shortened piece:</p>
