@@ -136,11 +136,12 @@ to 100, so you know which ones to listen to. For a pipeline there are `expectedW
 | What | Paid plans (Bronze) | Free plan | Gold and higher |
 |---|---|---|---|
 | One started minute of audio | $0.006 | $0.007 | $0.005 |
+| One run, any number of files | $0.002 | $0.002 | $0.002 |
 | Translation, per minute | one more audio minute | | |
 | Cross-check, per minute | one more audio minute | | |
 
 Subtitles, word times and the summary are included. A fair price, with no hidden extras: a 45-second file with its
-Ukrainian translation, subtitles, word times and summary is 2 minutes, $0.012 on Bronze.
+Ukrainian translation, subtitles, word times and summary is 2 minutes and one run, $0.014 on Bronze.
 
 ## Ideas
 
