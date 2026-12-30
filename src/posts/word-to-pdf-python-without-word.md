@@ -105,6 +105,12 @@ than the sheet is wide.
 **The check paid off:** in one report the rows of a table came out empty, because their height was fixed and smaller than the cell margins. The tool now frees such rows by itself, and the table
 is whole.
 
+**Arabic, Persian and other right-to-left text: compare it by eye.** Here a script reports losses that never happened. The page is
+right, but `pypdf` hands many of the words back in reverse, and vowel marks cut words into pieces. I tried it on three Word files with
+Arabic and Persian text: `unicodedata.normalize("NFKC", text)`, the usual advice for letters in another form, did not change the count,
+and two other PDF readers did better but not well enough. So keep the script for the rest of the document, and open the pages with
+such text.
+
 **Could two cells trade places?** A reader asked, and counting words would not show it. So I compared the places on the page
 too: cells of a row must go from left to right as in Word, and rows from top to bottom. In the tables of these files, and in a test
 file with its own marker in each of its cells, no cell had moved. A copy with two cells swapped on purpose was caught.
