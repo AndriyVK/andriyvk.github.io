@@ -49,14 +49,19 @@ A converted file can look fine and still miss a row of a table. So compare the w
 stood twice must stand twice. This part reads the DOCX and the PDF and prints two lists, what was lost and what was added:
 
 ```python
-import io, re, urllib.request, zipfile
+import html, io, re, unicodedata, urllib.request, zipfile
 from collections import Counter
 from pypdf import PdfReader
 
+def right_to_left(char):   # Arabic, Persian, Urdu, Hebrew
+    return unicodedata.bidirectional(char) in ("R", "AL")
+
 def tokens(text):
+    letters = [c for c in unicodedata.normalize("NFKC", text) if right_to_left(c) and c.isalpha() and c != "\u0640"]
+    text = "".join(" " if right_to_left(c) else c for c in text)
     words = re.findall(r"[^\W\d_]{3,}", text.lower())
     numbers = re.findall(r"\d+(?:[.,:/-]\d+)*", text)   # 121.50 and 29.12.2026 stay whole
-    return Counter(words + numbers)
+    return Counter(words + numbers + letters)
 
 def load(url):
     return io.BytesIO(urllib.request.urlopen(url).read())
@@ -64,9 +69,10 @@ def load(url):
 docx = zipfile.ZipFile(load(BASE + FILES[0]))
 source = ""
 for name in docx.namelist():
-    if re.match(r"word/(document|header|footer)\d*\.xml", name):
-        xml = docx.read(name).decode().replace("</w:p>", " ")
-        source += re.sub(r"<[^>]+>", "", xml) + " "
+    if re.match(r"word/(document|header|footer|footnotes|endnotes)\d*\.xml", name):
+        xml = re.sub(r"</w:p>|<w:(br|tab)\b[^>]*>", " ", docx.read(name).decode())
+        xml = re.sub(r"(?s)<mc:Fallback>.*?</mc:Fallback>|<w:instrText.*?</w:instrText>", "", xml)   # not printed
+        source += html.unescape(re.sub(r"<[^>]+>", "", xml)) + " "
 
 pdf = PdfReader(load(items[0]["pdfUrl"]))
 result = " ".join(page.extract_text() for page in pdf.pages)
@@ -97,19 +103,20 @@ minutes, from 2 to 57 pages.
 | Table cells in the right order, pairs of neighbours checked | **864 of 864** |
 | PDF/A-2b, checked with the open tool veraPDF | **102 of 102** |
 
-Words split between two lines were joined before counting. The two missing words are Arabic: they are on the page, only my script
-reads their letters in another form. Of the ten numbers, seven are one field that a file keeps with two different values: the tool
+Words split between two lines were joined before counting. The two missing words are Arabic: they are on the page, only the first
+version of my script read their letters in another form. Of the ten numbers, seven are one field that a file keeps with two different values: the tool
 prints the one the DOCX standard asks for and names both in `warnings`. The other three are parts of one web address that is longer
 than the sheet is wide.
 
 **The check paid off:** in one report the rows of a table came out empty, because their height was fixed and smaller than the cell margins. The tool now frees such rows by itself, and the table
 is whole.
 
-**Arabic, Persian and other right-to-left text: compare it by eye.** Here a script reports losses that never happened. The page is
-right, but `pypdf` hands many of the words back in reverse, and vowel marks cut words into pieces. I tried it on three Word files with
-Arabic and Persian text: `unicodedata.normalize("NFKC", text)`, the usual advice for letters in another form, did not change the count,
-and two other PDF readers did better but not well enough. So keep the script for the rest of the document, and open the pages with
-such text.
+**Arabic, Persian, Urdu and Hebrew are counted by letter.** `pypdf` hands many of these words back in reverse, and vowel marks cut
+them into pieces, so a count of words reports losses that never happened: in 19 Word files with such text it called 22,976 of 26,855
+words lost. `unicodedata.normalize("NFKC", text)` alone, the usual advice, does not help. Letters do not depend on the direction:
+**153,053 of 153,074 found, and in 17 of the 19 files every single one**. Take one word out of the source, and its letters show up in
+`added`. A header is printed on every page, so its letters show up there too. The count does not see the order of the letters, so
+open one such page as well.
 
 **Could two cells trade places?** A reader asked, and counting words would not show it. So I compared the places on the page
 too: cells of a row must go from left to right as in Word, and rows from top to bottom. In the tables of these files, and in a test
