@@ -116,7 +116,8 @@ them into pieces, so a count of words reports losses that never happened: in 19 
 words lost. `unicodedata.normalize("NFKC", text)` alone, the usual advice, does not help. Letters do not depend on the direction:
 **153,064 of 153,074 found, and in 17 of the 19 files every single one**. Take one word out of the source, and its letters show up in
 `added`. A header is printed on every page, so its letters show up there too. The count does not see the order of the letters, so
-open one such page as well. In the PDF all Arabic text of such a file comes from one font, with the marks of the Quran in their places.
+open one such page as well. When a file has marks of the Quran, the tool
+prints its Arabic text in one font, so the marks stay in their places.
 
 **Could two cells trade places?** A reader asked, and counting words would not show it. So I compared the places on the page
 too: cells of a row must go from left to right as in Word, and rows from top to bottom. In the tables of these files, and in a test
