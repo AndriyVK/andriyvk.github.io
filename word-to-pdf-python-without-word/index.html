@@ -133,7 +133,9 @@ is whole.</p>
 <p><strong>Arabic, Persian, Urdu and Hebrew are counted by letter.</strong> <code>pypdf</code> hands many of these words back in reverse, and vowel marks cut
 them into pieces, so a count of words reports losses that never happened: in 19 Word files with such text it called 22,993 of 26,855
 words lost. <code>unicodedata.normalize("NFKC", text)</code> alone, the usual advice, does not help. Letters do not depend on the direction:
-<strong>153,064 of 153,074 found, and in 17 of the 19 files every single one</strong>. Take one word out of the source, and its letters show up in
+<strong>153,064 of 153,074 found, and in 17 of the 19 files every single one</strong>. The ten are traced: seven are a word the author typed
+in place of the line above the footnotes, which the tool names in <code>warnings</code>, and three are on the page, only <code>pypdf</code> reads them in
+another form. Take one word out of the source, and its letters show up in
 <code>added</code>. A header is printed on every page, so its letters show up there too. The count does not see the order of the letters, so
 open one such page as well. When a file has marks of the Quran, the tool
 prints its Arabic text in one font, so the marks stay in their places.</p>
